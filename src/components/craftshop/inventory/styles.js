@@ -1,17 +1,17 @@
+import { contentSurface } from "@/common/basic/contentStyles";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
+    ${contentSurface}
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 20px;
     gap: 20px;
 `;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$jc}) => $jc || "center"};
     align-items: ${({$ai}) => $ai || "center"};
     gap: ${({$gap}) => $gap};
@@ -29,7 +29,7 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const QuoteWrapper = styled.div`
@@ -37,9 +37,9 @@ export const QuoteWrapper = styled.div`
     flex-direction: column;
     width: 100%;
     padding: 15px 20px;
-    background-color: #fcf9e5ff;
+    background-color: var(--color-secondary-subtle);
     gap: 5px;
-    border-left: 3px solid #C6BC73;
+    border-left: 3px solid var(--color-primary);
 `;
 
 export const Icon = styled.img.attrs((props) => {
@@ -54,34 +54,7 @@ export const ItemImage = styled.img`
     object-fit: contain;
 `;
 
-export const TabWrapper = styled.div`
-    position: relative;
-    display: flex;
-    border-bottom: 1px solid #cacaca;
-    width: 100%;
-`;
-
-export const NavigateText = styled.div`
-    text-align: center;
-    font-size: 14px;
-    font-weight: ${({ $active }) => ($active ? "600" : "400")};
-    padding: 10px 25px;
-    cursor: pointer;
-    color: ${({ $active }) => ($active ? "black" : "#666")};
-    background-color: ${({ $active }) => ($active ? "#f6f6f6" : "white")};
-    border-top-left-radius: 7px;
-    border-top-right-radius: 7px;
-`;
-
-export const Underline = styled.div`
-    position: absolute;
-    bottom: 0;
-    height: 2px;
-    width: ${({ $width }) => $width}px;
-    background: black;
-    transition: transform 0.3s ease;
-    transform: translateX(${({ $offset }) => $offset}px);
-`;
+export { TabList as TabWrapper, Tab as NavigateText } from "@/common/basic/NavigationControls";
 
 export const ShopItemWrapper = styled.div`
     display: flex;
@@ -97,13 +70,13 @@ export const ShopItem = styled.div`
     justify-content: space-between;
     width: 194px;
     padding: 10px 15px;
-    border: 1px solid #eee;
-    border-radius: 8px;
-    transition: all 0.2s ease;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
     cursor: pointer;
     gap: 10px;
     
-    &: hover {
+    &:hover {
         box-shadow: 0 0 16px rgba(0, 0, 0, 0.1);
         scale: 1.03;
     }

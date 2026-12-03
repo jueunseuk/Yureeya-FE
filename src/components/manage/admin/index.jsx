@@ -1,3 +1,4 @@
+import { TableRegion } from "@/common/basic/TableRegion";
 import * as S from "./styles";
 import * as BC from "@/common/basic/BasicComponent";
 import * as A from "@/apis/admin";
@@ -85,50 +86,52 @@ const AdminManagement = () => {
         <BC.VerticalWrapper $jc={"flex-start"} style={{maxHeight: "500px", border: "1px solid #878787", marginTop: "10px", overflow: "auto"}}>
             <BC.HorizontalWrapper $gap={"15px"} style={{width: "50%", padding: "5px 0"}}>
                 <BC.Icon src={search}/>
-                <BC.Input type="search" $w={"70%"} style={{padding: "5px", border: "none", borderBottom: "1px solid black", background: "linear-gradient(0deg, #F8F8F8, white 30%)"}}
+                <BC.Input type="search" $w={"70%"} style={{padding: "5px", border: "none", borderBottom: "1px solid var(--color-border-strong)", background: "linear-gradient(0deg, var(--color-background), var(--color-surface) 30%)"}}
                     placeholder="닉네임으로 검색.."
                     onChange={handleSearch}
                 />
             </BC.HorizontalWrapper>
-            <S.Table>
-                <colgroup>
-                    <col style={{ width: "10%" }} />
-                    <col style={{ width: "15%" }} />
-                    <col style={{ width: "15%" }} />
-                    <col style={{ width: "30%" }} />
-                    <col style={{ width: "30%" }} />
-                </colgroup>
-                <thead>
-                    <S.FirstRow>
-                        <S.Column style={{fontWeight: "600", fontSize: "14px"}}>프로필</S.Column>
-                        <S.Column style={{fontWeight: "600", fontSize: "14px"}}>닉네임</S.Column>
-                        <S.Column style={{fontWeight: "600", fontSize: "14px"}}>가입일</S.Column>
-                        <S.Column style={{fontWeight: "600", fontSize: "14px"}}>권한</S.Column>
-                        <S.Column style={{fontWeight: "600", fontSize: "14px"}}>계정 상태</S.Column>
-                    </S.FirstRow>
-                </thead>
-                <tbody>
-                    {filteredData.map((user, idx) => (
-                        <S.Row key={user.userId}>
-                            <S.Column><UserProfileImage user={user} width={"30px"} height={"30px"} radius={"30px"}/></S.Column>
-                            <S.Column style={{width: "10%"}}>{user.nickname}</S.Column>
-                            <S.Column>{formatDate(user.createdAt, 1)}</S.Column>
-                            <S.Column>
-                                <BC.HorizontalWrapper $gap={"10px"}>
-                                    <BC.Text $weight={"600"}>{user.role}</BC.Text>
-                                    <S.Button onClick={() => handleUserRole(user, "MEMBER")}>강등</S.Button>
-                                </BC.HorizontalWrapper>
-                            </S.Column>
-                            <S.Column>
-                                <BC.HorizontalWrapper $gap={"10px"}>
-                                    <BC.Text $color={getUserStatusColor(user.status)} $weight={"600"}>{getUserStatus(user.status)}</BC.Text>
-                                    <S.Button $size={"12px"} onClick={() => handleUserInActive(user)}>{user.status === "ACTIVE" ? "차단" : "해제"}</S.Button>
-                                </BC.HorizontalWrapper>
-                            </S.Column>
-                        </S.Row>
-                    ))}
-                </tbody>
-            </S.Table>
+            <TableRegion>
+                <S.Table>
+                    <colgroup>
+                        <col style={{ width: "10%" }} />
+                        <col style={{ width: "15%" }} />
+                        <col style={{ width: "15%" }} />
+                        <col style={{ width: "30%" }} />
+                        <col style={{ width: "30%" }} />
+                    </colgroup>
+                    <thead>
+                        <S.FirstRow>
+                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>프로필</S.Column>
+                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>닉네임</S.Column>
+                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>가입일</S.Column>
+                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>권한</S.Column>
+                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>계정 상태</S.Column>
+                        </S.FirstRow>
+                    </thead>
+                    <tbody>
+                        {filteredData.map((user, idx) => (
+                            <S.Row key={user.userId}>
+                                <S.Column><UserProfileImage user={user} width={"30px"} height={"30px"} radius={"30px"}/></S.Column>
+                                <S.Column style={{width: "10%"}}>{user.nickname}</S.Column>
+                                <S.Column>{formatDate(user.createdAt, 1)}</S.Column>
+                                <S.Column>
+                                    <BC.HorizontalWrapper $gap={"10px"}>
+                                        <BC.Text $weight={"600"}>{user.role}</BC.Text>
+                                        <S.Button onClick={() => handleUserRole(user, "MEMBER")}>강등</S.Button>
+                                    </BC.HorizontalWrapper>
+                                </S.Column>
+                                <S.Column>
+                                    <BC.HorizontalWrapper $gap={"10px"}>
+                                        <BC.Text $color={getUserStatusColor(user.status)} $weight={"600"}>{getUserStatus(user.status)}</BC.Text>
+                                        <S.Button $size={"12px"} onClick={() => handleUserInActive(user)}>{user.status === "ACTIVE" ? "차단" : "해제"}</S.Button>
+                                    </BC.HorizontalWrapper>
+                                </S.Column>
+                            </S.Row>
+                        ))}
+                    </tbody>
+                </S.Table>
+            </TableRegion>
         </BC.VerticalWrapper>
     );
 };

@@ -50,7 +50,7 @@ const MyImages = () => {
         return (
             <>
                 {pages.map((pageNum) => (
-                        <S.PageButton $weight={page === pageNum ? "700" : "400"} $border={page === pageNum ? "1px" : "0px"} key={pageNum} onClick={() => handleClickPage(pageNum)}>
+                        <S.PageButton aria-current={page === pageNum ? "page" : undefined} key={pageNum} onClick={() => handleClickPage(pageNum)}>
                             {pageNum}
                         </S.PageButton>
                 ))}
@@ -90,7 +90,7 @@ const MyImages = () => {
                         )
                     }
                 </S.GalleryArea>
-                <S.PaginationArea>
+                <S.PaginationArea aria-label="목록 페이지">
                     {getPageComponent()}
                 </S.PaginationArea>
             </S.Wrapper>

@@ -24,7 +24,7 @@ const CommunityStatistic = () => {
         <S.Wrapper>
             <BC.VerticalWrapper $gap={"3px"}>
                 <BC.Text $size={"16px"} $weight={"600"}>커뮤니티 통계<BC.Icon src={information} style={{marginLeft: "5px"}} $w={"11px"} title="2시간 간격으로 업데이트 됩니다."/></BC.Text>
-                <BC.Text $size={"11px"} $color={"#878787"}>{formatDate(statisticData?.createdAt, 4)}</BC.Text>
+                <BC.Text $size={"11px"} $color={"var(--color-text-secondary)"}>{formatDate(statisticData?.createdAt, 4)}</BC.Text>
             </BC.VerticalWrapper>
             <BC.VerticalWrapper $gap={"5px"}>
                 <S.ItemWrapper>

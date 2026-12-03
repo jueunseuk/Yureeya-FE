@@ -1,115 +1,132 @@
 import styled from "styled-components";
+import { Button } from "@/common/basic/FormControls";
+import { media } from "@/styles/breakpoint";
 
-export const Wrapper = styled.div`
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 30px;
+export const Wrapper = styled.section`
+    min-inline-size: 0;
+    display: grid;
+    gap: var(--spacing-6);
 `;
 
-export const Header = styled.div`
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 20px;
-    margin-bottom: 25px;
-`;
+export const Header = styled.header`
+    display: grid;
+    align-items: end;
+    gap: var(--spacing-4);
+    padding-block-end: var(--spacing-5);
+    border-block-end: 1px solid var(--color-divider);
 
-export const SearchArea = styled.div`
-    display: flex;
-    gap: 7px;
+    p { color: var(--color-text-secondary); }
+    h1 { margin-block: var(--spacing-1); }
 
-    input {
-        padding: 0 10px;
-        box-sizing: border-box;
-        border: 1px solid #ddd;
-        border-radius: 5px;
+    ${media.tablet} {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
     }
 `;
 
-export const SearchButton = styled.button`
-    height: 36px;
-    padding: 0 10px;
-    border: none;
-    border-radius: 5px;
-    background-color: #c6bc73;
-    color: white;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
+export const ArchiveName = styled.p`
+    &.typo-label { color: var(--color-primary); }
+`;
+
+export const SearchLabel = styled.label`
+    display: grid;
+    gap: var(--spacing-2);
+    color: var(--color-text-secondary);
+    font: var(--font-label);
 `;
 
 export const FilterArea = styled.div`
     display: flex;
-    gap: 7px;
-    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
 `;
 
-export const FilterButton = styled.button`
-    padding: 7px 14px;
-    border: 1px solid ${({$active}) => $active ? "#c6bc73" : "#ddd"};
-    border-radius: 20px;
-    background-color: ${({$active}) => $active ? "#c6bc73" : "white"};
-    color: ${({$active}) => $active ? "white" : "#555"};
-    cursor: pointer;
+export const FilterButton = styled(Button)`
+    &[aria-pressed="true"] {
+        border-color: var(--color-primary);
+        background: var(--color-primary-subtle);
+        color: var(--color-primary);
+        font-weight: 700;
+    }
 `;
 
-export const AlbumGrid = styled.div`
+export const AlbumGrid = styled.ul`
+    list-style: none;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-6) var(--spacing-3);
 
-    @media (max-width: 1000px) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @media (max-width: 650px) {
-        grid-template-columns: 1fr;
+    ${media.tablet} {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--spacing-8) var(--spacing-5);
     }
 `;
 
-export const AlbumCard = styled.div`
-    overflow: hidden;
-    border: 1px solid #e4e4e4;
-    border-radius: 10px;
-    background-color: white;
+export const AlbumCard = styled.button`
+    display: block;
+    inline-size: 100%;
+    border: 0;
+    border-block-end: 1px solid var(--color-divider);
+    background: transparent;
+    text-align: start;
+    color: var(--color-text-primary);
     cursor: pointer;
-    transition: 0.2s;
 
-    &:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
-    }
-
-    > img,
-    > div:first-child {
-        aspect-ratio: 1 / 1;
-    }
+    &:hover [data-album-title] { color: var(--color-primary); text-decoration: underline; }
 `;
 
-export const ImagePlaceholder = styled.div`
+export const Cover = styled.img`
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    block-size: auto;
+    object-fit: contain;
+    background: var(--color-surface-secondary);
+    border-radius: var(--radius-md);
+`;
+
+export const ImagePlaceholder = styled.span`
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    background: var(--color-secondary-subtle);
+    color: var(--color-secondary);
+`;
+
+export const AlbumContent = styled.span`
+    display: grid;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3) 0 var(--spacing-4);
+    overflow-wrap: anywhere;
+`;
+
+export const Metadata = styled.span`
     display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    background-color: #f3f1e8;
-    color: #999;
-    font-size: 14px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-1) var(--spacing-2);
+    color: var(--color-text-secondary);
+
+    > span:first-child {
+        color: var(--color-secondary);
+    }
 `;
 
-export const AlbumContent = styled.div`
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    padding: 16px;
+export const Description = styled.span`
+    color: var(--color-text-secondary);
 `;
 
-export const Introduction = styled.div`
-    min-height: 38px;
-    color: #777;
-    font-size: 13px;
-    line-height: 19px;
-    overflow: hidden;
+export const Introduction = styled(Description)`
     display: -webkit-box;
-    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    word-break: keep-all;
+`;
+
+export const State = styled.p`
+    padding: var(--spacing-8) var(--spacing-4);
+    text-align: center;
+    border-block: 1px solid var(--color-divider);
+    color: var(--color-text-secondary);
 `;

@@ -108,7 +108,7 @@ const GalleryBoard = () => {
         return (
             <>
                 {pages.map((pageNum) => (
-                        <S.PageButton $weight={page === pageNum ? "700" : "400"} $border={page === pageNum ? "1px" : "0px"} key={pageNum} onClick={() => handleClickPage(pageNum)}>
+                        <S.PageButton aria-current={page === pageNum ? "page" : undefined} key={pageNum} onClick={() => handleClickPage(pageNum)}>
                             {pageNum}
                         </S.PageButton>
                 ))}
@@ -122,7 +122,7 @@ const GalleryBoard = () => {
                 {isModalOpen && <GalleryUpload onClose={handleCloseModal} />}
                 <S.Title>{boardInfo.label}</S.Title>
                 <S.Description>{boardInfo.description}</S.Description>
-                <BC.VerticalWrapper $ai={"flex-start"} style={{padding: "8px 12px", backgroundColor: "#faf7e2", marginTop: "10px", cursor: "pointer"}}>
+                <BC.VerticalWrapper $ai={"flex-start"} style={{padding: "8px 12px", backgroundColor: "var(--color-secondary-subtle)", marginTop: "10px", cursor: "pointer"}}>
                     <BC.HorizontalWrapper $jc={"flex-start"} onClick={handleToggle} style={{width: "100%"}}>
                         <BC.Text $size={"12px"} style={{width: "20px"}}>{!isToggleOpen ? "▶" : "▼"}</BC.Text>
                         <BC.Text $size={"14px"} $weight={"800"}>태그</BC.Text>
@@ -130,7 +130,7 @@ const GalleryBoard = () => {
                     {isToggleOpen && (
                         <BC.HorizontalWrapper $jc={"flex-start"} $gap={"7px"} style={{flexWrap: "wrap", padding: "7px 0"}}>
                             {tagData.map((tag) => (
-                                <BC.Text key={tag.tagId} $color={name === null ? "white" : tag.name === name ? "#fff" : "#7A7348"} $size={"13px"} style={{backgroundColor: name === null ? "#C6BC73" : tag.name === name ? "#C6BC73" : "#fff", borderRadius: "5px", padding: "2px 4px", transition: "all 0.2s ease"}}
+                                <BC.Text key={tag.tagId} $color={name === null || tag.name === name ? "var(--color-on-primary)" : "var(--color-text-secondary)"} $size={"13px"} style={{backgroundColor: name === null || tag.name === name ? "var(--color-primary)" : "var(--color-surface)", borderRadius: "5px", padding: "2px 4px", transition: "all 0.2s ease"}}
                                     onClick={() => handleClickTag(tag.name)}
                                 >#{tag.name}</BC.Text>
                             ))}
@@ -170,7 +170,7 @@ const GalleryBoard = () => {
                         )
                     }
                 </S.GalleryArea>
-                <S.PaginationArea>
+                <S.PaginationArea aria-label="목록 페이지">
                     {getPageComponent()}
                 </S.PaginationArea>
             </S.Wrapper>

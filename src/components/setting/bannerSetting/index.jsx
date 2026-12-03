@@ -81,7 +81,7 @@ const BannerSetting = () => {
                             <S.Text $size={"15px"} style={{padding: "2px 0"}}>0</S.Text>
                             <S.NoneImage />
                             <S.Text $size={"14px"} $weight={"600"}>이미지 없음</S.Text>
-                            <S.Text $size={"13px"} $color={"#878787"}>모든 이미지가 선택되었습니다.</S.Text>
+                            <S.Text $size={"13px"} $color={"var(--color-text-secondary)"}>모든 이미지가 선택되었습니다.</S.Text>
                         </S.BannerItem>
                     :
                     exceptData.map((b, idx) => (
@@ -89,7 +89,7 @@ const BannerSetting = () => {
                             <S.Text $size={"15px"} style={{padding: "2px 0"}}>{idx}</S.Text>
                             <S.Image src={typeof b === "string" ? b : b.imageUrl} />
                             <S.Text $size={"14px"} $weight={"600"}>{b.name}</S.Text>
-                            <S.Text $size={"13px"} $color={"#878787"}>{b.description}</S.Text>
+                            <S.Text $size={"13px"} $color={"var(--color-text-secondary)"}>{b.description}</S.Text>
                         </S.BannerItem>
                     ))}
                 </S.VerticalWrapper>
@@ -100,15 +100,15 @@ const BannerSetting = () => {
                             <S.Image src={typeof b === "string" ? b : b.imageUrl} />
                             <S.VerticalWrapper $ai={"center"}>
                                 <S.Text $size={"14px"} $weight={"600"}>{idx === 0 ? "기본 배경" : b.name}</S.Text>
-                                <S.Text $size={"13px"} $color={"#878787"}>{idx === 0 ? "배너의 기본 설정값입니다." : b.description}</S.Text>
+                                <S.Text $size={"13px"} $color={"var(--color-text-secondary)"}>{idx === 0 ? "배너의 기본 설정값입니다." : b.description}</S.Text>
                             </S.VerticalWrapper>
                         </S.BannerItem>
                     ))}
                 </S.VerticalWrapper>
             </S.HorizontalWrapper>
             <S.HorizontalWrapper $gap={"10px"} style={{alignSelf: "flex-end"}}>
-                <S.Button $bg={"#C6BC73"} $color={"white"} onClick={requestUpdateBannerSequence}>저장하기</S.Button>
-                <S.Button $bg={"#e2e2e2ff"} onClick={() => fetchAllBanner()}>초기화</S.Button>
+                <S.Button $bg={"var(--color-primary)"} $color={"white"} onClick={requestUpdateBannerSequence}>저장하기</S.Button>
+                <S.Button $bg={"var(--color-surface-secondary)"} onClick={() => fetchAllBanner()}>초기화</S.Button>
             </S.HorizontalWrapper>
         </S.Wrapper>
     );

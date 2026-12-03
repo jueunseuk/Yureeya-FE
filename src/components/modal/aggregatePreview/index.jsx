@@ -5,7 +5,7 @@ const AggregatePreview = ({onClose, poll}) => {
 
     return (
         <>
-            <S.Wrapper onClick={onClose}>
+            <S.Wrapper label="투표 집계 미리보기" onDismiss={onClose} onClick={onClose}>
                 <S.Content>
                     <BC.Text $size={"20px"}><BC.Text $size={"20px"} $weight={"600"}>{poll.name}</BC.Text>중간 집계 결과</BC.Text>
                     <BC.VerticalWrapper>

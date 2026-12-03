@@ -1,3 +1,5 @@
+import { fieldControl } from "@/common/basic/FormControls";
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
@@ -9,7 +11,7 @@ export const Wrapper = styled.div`
     width: 100%;
     height: 100%;
     background: linear-gradient(180deg, #c6ecf8ff, white);
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     overflow: auto;
 
     &::-webkit-scrollbar {
@@ -22,7 +24,7 @@ export const Wrapper = styled.div`
 
     &::-webkit-scrollbar-thumb {
         background-color: rgba(0, 0, 0, 0.2);
-        border-radius: 10px;
+        border-radius: var(--radius-lg);
         border: 2px solid transparent;
     }
 
@@ -32,32 +34,32 @@ export const Wrapper = styled.div`
 `;
 
 export const Input = styled.input`
+    ${fieldControl}
     width: ${({$width}) => $width};
     padding: 12px 8px;
-    border: none;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
 `;
 
 export const CancelIcon = styled.img`
     padding: 10px;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
 
-    &: hover {
-        background-color: #c7e8f1ff;
+    &:hover {
+        background-color: var(--color-primary-subtle);
     }
 `;
 
 export const Button = styled.button`
-    padding: 10px 20px;
+    ${buttonDensity}
     font-size: 15px;
     font-weight: 600;
     border: none;
-    border-radius: 8px;
-    background-color: #d7f1f9;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary-subtle);
     cursor: ${({disabled}) => (disabled ? "not-allowed" : "pointer")};
     margin-bottom: 70px;
-    transition: all 0.2s ease;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
 
     &:hover {
         scale: ${({disabled}) => disabled ? "" : "1.03"};

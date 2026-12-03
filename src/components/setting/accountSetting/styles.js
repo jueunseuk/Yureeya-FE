@@ -1,3 +1,4 @@
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
@@ -8,17 +9,16 @@ export const Wrapper = styled.div`
 `;
 
 export const Button = styled.button`
+    ${buttonDensity}
     width: 80px;
-    padding: 8px 0;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-xs);
     font-size: 13px;
     font-weight: 500;
-    color: red;
-    outline: none;
-    transition: all 0.2s ease;
+    color: var(--color-danger-fg);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
     cursor: pointer;
-    background-color: #eee;
+    background-color: var(--color-surface-secondary);
 
     &:hover {
         background-color: #e4e4e4ff;

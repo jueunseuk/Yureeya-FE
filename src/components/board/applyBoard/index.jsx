@@ -1,3 +1,4 @@
+import { TableRegion } from "@/common/basic/TableRegion";
 import * as A from "@/apis/apply";
 import * as S from "./styles";
 import { useParams, useSearchParams } from "react-router-dom";
@@ -58,7 +59,7 @@ const ApplyBoard = () => {
         return (
             <>
                 {pages.map((pageNum) => (
-                        <S.PageButton $weight={page === pageNum ? "700" : "400"} $border={page === pageNum ? "1px" : "0px"} key={pageNum} onClick={() => handleClickPage(pageNum)}>
+                        <S.PageButton aria-current={page === pageNum ? "page" : undefined} key={pageNum} onClick={() => handleClickPage(pageNum)}>
                             {pageNum}
                         </S.PageButton>
                 ))}
@@ -137,43 +138,45 @@ const ApplyBoard = () => {
                         </S.HorizontalWrapper>
                     </S.HorizontalWrapper>
                 </S.TableHeader>
-                <S.Table>
-                        <colgroup>
-                            <col style={{ width: "70px" }} />
-                            <col style={{ width: "350px" }} />
-                            <col style={{ width: "90px" }} />
-                            <col style={{ width: "90px" }} />
-                            <col style={{ width: "110px" }} />
-                            <col style={{ width: "110px" }} />
-                        </colgroup>
-                    <thead>
-                        <S.FirstRow>
-                            <S.Field>번호</S.Field>
-                            <S.Field>제목</S.Field>
-                            <S.Field $align={"left"}>작성자</S.Field>
-                            <S.Field>작성일</S.Field>
-                            <S.Field>선호하는 역할</S.Field>
-                            <S.Field>확인</S.Field>
-                        </S.FirstRow>
-                    </thead>
-                    <tbody>
-                        {applyData.map((apply, idx) => (
-                            <S.Row key={apply.applyId}>
-                                <S.Column>{totalElements - ((page - 1) * (size) + idx)}</S.Column>
-                                <S.Column $align={"left"} style={{cursor: "pointer"}} onClick={() => handleOpenConfirmModal(apply)}>{apply.title}</S.Column>
-                                <S.Column $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${apply.userId}`)} style={{cursor: "pointer"}}>{apply.nickname}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{formatDate(apply.createdAt, 3)}</S.Column>
-                                <S.Column $size={"12px"}>{getPreferenceRole(apply.preferenceRole)}</S.Column>
-                                <S.Column style={{padding: "0px 16px"}}>
-                                    <S.Text $color={"white"} $size={"12px"} $weight={"700"}style={{backgroundColor:getConfirmAttribute(apply.confirm).bg, borderRadius: "5px", padding: "3px 0px"}}>
-                                        {apply.confirm ? "CONFIRM" : "WAIT"}
-                                    </S.Text>
-                                </S.Column>
-                            </S.Row>
-                        ))}
-                    </tbody>
-                </S.Table>
-                <S.PaginationArea>
+                <TableRegion>
+                    <S.Table>
+                            <colgroup>
+                                <col style={{ width: "70px" }} />
+                                <col style={{ width: "350px" }} />
+                                <col style={{ width: "90px" }} />
+                                <col style={{ width: "90px" }} />
+                                <col style={{ width: "110px" }} />
+                                <col style={{ width: "110px" }} />
+                            </colgroup>
+                        <thead>
+                            <S.FirstRow>
+                                <S.Field>번호</S.Field>
+                                <S.Field>제목</S.Field>
+                                <S.Field $align={"left"}>작성자</S.Field>
+                                <S.Field>작성일</S.Field>
+                                <S.Field>선호하는 역할</S.Field>
+                                <S.Field>확인</S.Field>
+                            </S.FirstRow>
+                        </thead>
+                        <tbody>
+                            {applyData.map((apply, idx) => (
+                                <S.Row key={apply.applyId}>
+                                    <S.Column>{totalElements - ((page - 1) * (size) + idx)}</S.Column>
+                                    <S.Column $align={"left"} style={{cursor: "pointer"}} onClick={() => handleOpenConfirmModal(apply)}>{apply.title}</S.Column>
+                                    <S.Column $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${apply.userId}`)} style={{cursor: "pointer"}}>{apply.nickname}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(apply.createdAt, 3)}</S.Column>
+                                    <S.Column $size={"12px"}>{getPreferenceRole(apply.preferenceRole)}</S.Column>
+                                    <S.Column style={{padding: "0px 16px"}}>
+                                        <S.Text $color={"white"} $size={"12px"} $weight={"700"}style={{backgroundColor:getConfirmAttribute(apply.confirm).bg, borderRadius: "5px", padding: "3px 0px"}}>
+                                            {apply.confirm ? "CONFIRM" : "WAIT"}
+                                        </S.Text>
+                                    </S.Column>
+                                </S.Row>
+                            ))}
+                        </tbody>
+                    </S.Table>
+                </TableRegion>
+                <S.PaginationArea aria-label="목록 페이지">
                     {getPageComponent()}
                 </S.PaginationArea>
             </S.Wrapper>

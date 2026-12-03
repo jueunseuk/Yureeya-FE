@@ -12,6 +12,7 @@ export const Wrapper = styled.div`
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$jc}) => $jc || "center"};
     align-items: ${({$ai}) => $ai || "center"};
     gap: ${({$gap}) => $gap};
@@ -29,7 +30,7 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.div`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const DataText = styled.div`
@@ -62,12 +63,12 @@ export const ItemBox = styled.div`
     align-items: center;
     width: 100%;
     height: 100px;
-    background-color: white;
-    border-radius: 15px;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-xl);
 
-    &: hover {
-        background-color: #fbfbfbff;
+    &:hover {
+        background-color: var(--color-surface-hover);
         cursor: pointer;
-        border: 2px solid black;
+        border: 2px solid var(--color-border-strong);
     };
 `;

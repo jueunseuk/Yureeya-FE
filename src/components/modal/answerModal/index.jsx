@@ -68,16 +68,16 @@ const AnswerModal = ({onClose, question}) => {
     const canUploadAnswer = question.status === "OPEN" || question.status === "HOLD";
 
     return (
-        <S.Wrapper onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+        <S.Wrapper label="질문과 답변" onDismiss={onClose} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
             {loading ?
                 <S.Loading>
-                    <S.Text $color={"#878787"} $size={"15px"}>로딩 중..</S.Text>
+                    <S.Text $color={"var(--color-text-secondary)"} $size={"15px"}>로딩 중..</S.Text>
                 </S.Loading>
                 :
                 <S.Content>
                     <S.ModalHeader>
                         <S.Text $size={"20px"} $weight={"700"}>QnA</S.Text>
-                        <S.CloseButton onClick={onClose}>×</S.CloseButton>
+                        <S.CloseButton type="button" aria-label="닫기" onClick={onClose}>×</S.CloseButton>
                     </S.ModalHeader>
                     <S.QuestionArea>
                         <S.HorizontalWrapper $jc={"space-between"} $ai={"center"} style={{width: "100%"}}>
@@ -91,19 +91,19 @@ const AnswerModal = ({onClose, question}) => {
                             <S.ProfileImage src={question.user.profileUrl}/>
                             <S.VerticalWrapper $gap={"2px"}>
                                 <S.Text $size={"13px"} $weight={"700"}>{question.user.nickname}</S.Text>
-                                <S.Text $size={"11px"} $color={"#878787"}>{formatDate(question.createdAt, 7)}</S.Text>
+                                <S.Text $size={"11px"} $color={"var(--color-text-secondary)"}>{formatDate(question.createdAt, 7)}</S.Text>
                             </S.VerticalWrapper>
                         </S.UserArea>
                         <S.QuestionContent>{question.content}</S.QuestionContent>
                     </S.QuestionArea>
                     <S.AnswerTitleArea>
                         <S.Text $size={"16px"} $weight={"700"}>답변</S.Text>
-                        <S.Text $size={"12px"} $color={"#878787"}>{answerData.length}개</S.Text>
+                        <S.Text $size={"12px"} $color={"var(--color-text-secondary)"}>{answerData.length}개</S.Text>
                     </S.AnswerTitleArea>
                     <S.AnswerList>
                         {answerData.length === 0 ?
                             <S.EmptyArea>
-                                <S.Text $size={"13px"} $color={"#878787"}>아직 등록된 답변이 없습니다.</S.Text>
+                                <S.Text $size={"13px"} $color={"var(--color-text-secondary)"}>아직 등록된 답변이 없습니다.</S.Text>
                             </S.EmptyArea>
                             :
                             answerData.map((answer) => (
@@ -116,7 +116,7 @@ const AnswerModal = ({onClose, question}) => {
                                                     <S.Text $size={"13px"} $weight={"700"}>{answer.user.nickname}</S.Text>
                                                     {answer.adoptedAt && <S.AdoptedBadge>채택된 답변</S.AdoptedBadge>}
                                                 </S.HorizontalWrapper>
-                                                <S.Text $size={"11px"} $color={"#878787"}>{formatDate(answer.createdAt, 7)}</S.Text>
+                                                <S.Text $size={"11px"} $color={"var(--color-text-secondary)"}>{formatDate(answer.createdAt, 7)}</S.Text>
                                             </S.VerticalWrapper>
                                         </S.UserArea>
                                         {isQuestionWriter && !hasAdoptedAnswer && question.status !== "CLOSED" && <S.AdoptButton onClick={() => adoptAnswer(answer.answerId)}>채택</S.AdoptButton>}
@@ -132,8 +132,8 @@ const AnswerModal = ({onClose, question}) => {
                             <S.Text $size={"15px"} $weight={"700"}>답변 작성</S.Text>
                             <S.AnswerInput value={content} maxLength={1000} placeholder={"답변을 입력해주세요."} onChange={(e) => setContent(e.target.value)}/>
                             <S.HorizontalWrapper $jc={"space-between"} $ai={"center"} style={{width: "100%"}}>
-                                <S.Text $size={"11px"} $color={"#878787"}>{content.length} / 1000</S.Text>
-                                <S.Button disabled={!content.trim() || uploading} $bg={"#C6BC73"} onClick={uploadAnswer}>{uploading ? "등록 중..." : "답변 등록"}</S.Button>
+                                <S.Text $size={"11px"} $color={"var(--color-text-secondary)"}>{content.length} / 1000</S.Text>
+                                <S.Button disabled={!content.trim() || uploading} $bg={"var(--color-primary)"} onClick={uploadAnswer}>{uploading ? "등록 중..." : "답변 등록"}</S.Button>
                             </S.HorizontalWrapper>
                         </S.AnswerUploadArea>
                     }

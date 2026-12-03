@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const TextMessageWrapper = styled.div`
     display: flex;
     justify-content: ${({ $isMine }) => ($isMine ? "flex-end" : "flex-start")};
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     margin: 5px 0;
     gap: 8px;
     width: 100%;

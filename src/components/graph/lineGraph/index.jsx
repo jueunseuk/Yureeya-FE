@@ -1,9 +1,12 @@
+import { chartTheme } from "../theme";
 import { ResponsiveLine } from '@nivo/line';
 
 const LineGraph = ({data, type}) => {
 
     return (
         <ResponsiveLine 
+            theme={chartTheme}
+            animate={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
             data={data}
             margin={{ top: 10, right: 30, bottom: 50, left: 60 }}
             yScale={{ type: 'linear', min: 'auto', max: 'auto', stacked: true, reverse: false }}
@@ -11,7 +14,7 @@ const LineGraph = ({data, type}) => {
             axisBottom={{ legend: '날짜', legendOffset: 40, tickRotation: -25, tickSize: 5, tickValues: 'every 1 week' }}
             axisLeft={{ legend: `${type}`, legendOffset: -50 }}
             lineWidth={3}
-            lineColor="black"
+            lineColor="var(--color-primary)"
             pointLabelYOffset={-12}
             areaBaselineValue={180}
             areaOpacity={0.75}
@@ -28,4 +31,3 @@ const LineGraph = ({data, type}) => {
 };
 
 export default LineGraph;
-

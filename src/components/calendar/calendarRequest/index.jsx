@@ -68,8 +68,8 @@ const CalendarRequest = () => {
                         <S.InputField value={content} onChange={(e) => setContent(e.target.value)}/>
                         <S.RequestButton onClick={handleUploadRequest}>요청하기</S.RequestButton>
                     </S.HorizontalWrapper>
-                    <S.Text $color={"#878787"} $size={"11px"}>캘린더에 등록되지 않거나 수정해야할 스케줄이 있다면 알려주세요!</S.Text>
-                    <S.Text $color={"#878787"} $size={"11px"}>확인된 요청은 별도의 통지없이 삭제됩니다.</S.Text>
+                    <S.Text $color={"var(--color-text-secondary)"} $size={"11px"}>캘린더에 등록되지 않거나 수정해야할 스케줄이 있다면 알려주세요!</S.Text>
+                    <S.Text $color={"var(--color-text-secondary)"} $size={"11px"}>확인된 요청은 별도의 통지없이 삭제됩니다.</S.Text>
                 </S.RequestArea>
 
                 {requests.map((request) => (

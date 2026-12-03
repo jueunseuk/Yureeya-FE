@@ -1,16 +1,17 @@
+import { contentSurface } from "@/common/basic/contentStyles";
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
+    ${contentSurface}
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 20px;
 `;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$justify}) => $justify || "flex-start"};
     align-items: ${({$align}) => $align || "center"};
     gap: ${({$gap}) => $gap || "5px"};
@@ -28,7 +29,7 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.div`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
     text-align: center;
 `;
 
@@ -48,7 +49,7 @@ export const Icon = styled.img`
 export const Contour = styled.hr`
     width: 100%;
     border: 0;
-    background-color: #E7E7E7;
+    background-color: var(--color-surface-secondary);
     height: 1px;
     margin-top: 20px;
 `;
@@ -68,7 +69,7 @@ export const DescriptionArea = styled.div`
     align-items: center;
     width: 50%;
     padding: 20px 30px;
-    background-color: #F4F3E9;
+    background-color: var(--color-secondary-subtle);
     gap: 20px;
 `;
 
@@ -86,12 +87,12 @@ export const ImageItem = styled.img`
 `;
 
 export const NavigateButton = styled.button`
+    ${buttonDensity}
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 12px 15px;
-    background-color: #E7E7E7;
+    background-color: var(--color-surface-secondary);
     border: none;
     border-radius: 20px;
     font-size: 14px;
@@ -100,10 +101,10 @@ export const NavigateButton = styled.button`
 `;
 
 export const Button = styled.button`
+    ${buttonDensity}
     width: 60px;
-    height: 30px;
     border: none;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     background-color: ${({$bg}) => $bg || "black"};
     font-weight: 700;
     cursor: pointer;

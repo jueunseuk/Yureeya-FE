@@ -1,27 +1,21 @@
 import styled from "styled-components";
+import { sectionHeading, sectionAction } from "../sectionStyles";
 
 export const Wrapper = styled.div`
     display: flex;
     flex-direction: column;
-    align-height: center;
-    width: 275px;
+    width: 100%;
 `;
 
 export const TitleArea = styled.div`
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 10px;
-    height: 24px;
-    border-bottom: 2px solid black;
-    cursor: default;
+    ${sectionHeading}
+    flex-wrap: wrap;
 `;
 
 export const ListArea = styled.div`
     display: flex;
-    justify-content: flex-end;
-    gap: 5px;
+    flex-wrap: wrap;
+    gap: var(--spacing-1);
 `;
 
 export const Text = styled.div`
@@ -46,16 +40,17 @@ export const GradientText = styled.span`
 
 export const Content = styled.div`
     display: flex;
-    gap: 25px;
+    gap: var(--spacing-2);
     justify-content: flex-start;
     align-items: center;
     width: 100%;
-    height: 175px;
-    padding: 10px;
+    min-block-size: 150px;
+    padding-block: var(--spacing-2);
 `;
 
 export const PresentImage = styled.img`
-    border-radius: 30px;
+    flex: 0 0 44px;
+    border-radius: var(--radius-sm);
 `;
 
 export const LinkList = styled.div`
@@ -85,4 +80,9 @@ export const Icon = styled.img`
 
 export const Link = styled.a`
     text-decoration: none;
+`;
+export const Action = styled.button`
+    ${sectionAction}
+    font: var(--font-label);
+    &[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
 `;

@@ -1,12 +1,14 @@
+import { contentSurface } from "@/common/basic/contentStyles";
+import { buttonDensity } from "@/common/basic/FormControls";
+import { Pagination } from "@/common/basic/NavigationControls";
+import { PageButton as SharedPageButton } from "@/common/basic/NavigationControls";
 import styled, { keyframes } from "styled-components";
 
 export const Wrapper = styled.div`
+    ${contentSurface}
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 20px;
 `;
 
 export const Title = styled.div`
@@ -14,7 +16,7 @@ export const Title = styled.div`
     justify-content: flex-start;
     align-items: center;
     width: 100%;
-    font-size: 16px;
+    font: var(--font-heading-2);
     font-weight: 600;
 `;
 
@@ -43,10 +45,11 @@ export const TextArea = styled.div`
 export const Text = styled.div`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const GalleryUploadButton = styled.button`
+    ${buttonDensity}
     display: flex;
     gap: 10px;
     align-items: center;
@@ -54,10 +57,9 @@ export const GalleryUploadButton = styled.button`
     font-size: 13px;
     font-weight: 700;
     width: 225px;
-    height: 30px;
-    border: 1px solid #E7E7E7;
-    background-color: white;
-    color: #C6BC73;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-primary);
     cursor: pointer;
 `;
 
@@ -68,6 +70,7 @@ export const Icon = styled.img`
 
 export const SortArea = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 7px;
@@ -146,32 +149,9 @@ export const OverlayText = styled.div`
     transition: opacity 0.3s ease;
 `;
 
-export const PaginationArea = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    width: 590px;
-    gap: 10px;
-    font-size: 12px;
-    margin-top: 20px;
-`;
+export const PaginationArea = Pagination;
 
-export const PageButton = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    border: ${({$border}) => $border || "0px"} solid #C6BC73;
-    color: #C6BC73;
-    font-weight: ${({$weight}) => $weight || "400"};
-
-    &:hover {
-        text-decoration: underline;
-    }
-`;
+export const PageButton = SharedPageButton;
 
 export const EmptyData = styled.div`
     width: 100%;
@@ -179,5 +159,5 @@ export const EmptyData = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #B7B7B7;
+    color: var(--color-text-secondary);
 `;

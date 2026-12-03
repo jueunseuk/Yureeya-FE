@@ -45,7 +45,7 @@ const CalendarSummary = () => {
             case "UNIV" : return "#3F51B5"; // indigo
             case "FESTIVAL" : return "#2196F3"; // blue
             case "ANNIVERSARY" : return "#4CAF50"; // green
-            case "BIRTHDAY" : return "#C6BC73"; // signiture
+            case "BIRTHDAY" : return "var(--primary-700)"; // signiture
             case "RELEASE" : return "#FF3399"; // pink
             case "SALE" : return "#795548"; // brown
             case "ETC" : return "#999999ff"; // gray
@@ -77,13 +77,12 @@ const CalendarSummary = () => {
             <S.Wrapper>
                 {isScheduleModalOpen && <ScheduleFullScreen onClose={() => setIsScheduleModalOpen(false)} selectedSchedule={selectedSchedule}/>}
                 <S.TitleArea>
-                    <S.Text $size={"16px"} $weight={"600"}>일정</S.Text>
-                    <S.Text $size={"12px"} $weight={"600"} $color={period === 'after' ? "black" : "#878787"} onClick={() => handlePeriodClick("after")}>다가오는 일정</S.Text>
-                    <S.Text $size={"12px"} $weight={"600"} $color={"#878787"}>|</S.Text>
-                    <S.Text $size={"12px"} $weight={"600"} $color={period === 'before' ? "black" : "#878787"} onClick={() => handlePeriodClick("before")}>지난 일정</S.Text>
-                    <S.Text $size={"11px"} $weight={"600"} style={{marginLeft: "65px", cursor: "pointer"}}
+                    <S.Text as="h2">일정</S.Text>
+                    <S.Action type="button" aria-pressed={period === "after"} onClick={() => handlePeriodClick("after")}>다가오는 일정</S.Action>
+                    <S.Action type="button" aria-pressed={period === "before"} onClick={() => handlePeriodClick("before")}>지난 일정</S.Action>
+                    <S.Action type="button"
                         onClick={() => navigate("/calendar")}
-                    >더보기</S.Text>
+                    >더보기</S.Action>
                 </S.TitleArea>
                 <S.ContentArea>
                 <S.ContentArea>

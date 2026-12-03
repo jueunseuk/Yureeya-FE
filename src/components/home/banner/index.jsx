@@ -1,5 +1,7 @@
 import * as S from "./styles";
-import * as BC from "@/common/basic/BasicComponent";
+import { Button } from "@/common/basic/FormControls";
+import ThemeSelect from "@/components/layout/ThemeSelect";
+import brandIcon from "@/assets/branding/favicon.svg";
 import * as A from "@/apis/authentication";
 import * as UBS from "@/apis/userBannerSetting";
 import * as N from "@/apis/notification";
@@ -12,13 +14,15 @@ import bell from "@/assets/icon/user/bell.svg";
 import signature_bell from "@/assets/icon/user/signature_bell.svg";
 import banner from "@/assets/image/banner.png";
 import useUserInfo from "@/hooks/localStorage";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import NotificationList from "@/components/modal/notificationList";
 
-const Banner = () => {
+// eslint-disable-next-line react/prop-types -- HomeLayout owns the menu disclosure state.
+const Banner = ({ menuOpen, menuButton, onMenuToggle }) => {
     const user = useUserInfo();
     const navigate = useNavigate();
+    const { pathname } = useLocation();
     const [imageData, setImageData] = useState([banner]);
     const [openNotificatinoModal, setOpenNotificationModal] = useState(false);
     const [bellStatus, setBellStatus] = useState(false);
@@ -98,42 +102,61 @@ const Banner = () => {
 
     return (
         <>
-            <S.Wrapper>
-                {openNotificatinoModal && <NotificationList onClose={handleCloseNotification} />}
-                {user?.userId ? <S.HorizontalWrapper $gap={"7px"} $jc={"flex-end"}>
-                        <S.Text onClick={() => navigate("/mypage")}>{user.nickname}</S.Text>
-                        <S.Text>|</S.Text>
-                        <S.Text onClick={() => navigate("/setting")}>설정</S.Text>
-                        <S.Text>|</S.Text>
-                        <S.Text onClick={() => handleRequestLogout()}>로그아웃</S.Text>
-                        <S.Text>|</S.Text>
-                        <BC.HorizontalWrapper $ai={"center"} $gap ={"3px"} style={{cursor: "pointer"}}
-                            onClick={handleClickNotification}
-                        >
-                            <BC.Icon $w={"13px"} $h={"13px"} src={bellStatus ? signature_bell : bell}/>
-                            <BC.Text $size={"11px"} $weight={"600"}>({unreadCnt})</BC.Text>
-                        </BC.HorizontalWrapper>
-                    </S.HorizontalWrapper> : 
-                    <S.HorizontalWrapper $gap={"5px"} $jc={"flex-end"}>
-                        <S.Text onClick={() => navigate("/auth/login")}>로그인</S.Text>
-                        <S.Text>|</S.Text>
-                        <S.Text onClick={() => navigate("/auth/login")}>회원가입</S.Text>
-                    </S.HorizontalWrapper>}
-
+            <S.Header>
+                <S.HeaderInner>
+                    <S.Brand to="/">
+                        <img src={brandIcon} alt="" width="28" height="28" />
+                        유리야
+                    </S.Brand>
+                    <S.MainNav aria-label="주요 메뉴">
+                        <S.NavItem to="/" end>홈</S.NavItem>
+                        <S.NavItem to="/free">커뮤니티</S.NavItem>
+                        <S.NavItem to="/yureenote/albums">유리노트</S.NavItem>
+                    </S.MainNav>
+                    <S.Actions>
+                        <ThemeSelect />
+                        <S.MenuButton ref={menuButton} $size="small" $variant="ghost" aria-haspopup="dialog" aria-controls="community-menu" aria-expanded={menuOpen} onClick={onMenuToggle}>메뉴·검색</S.MenuButton>
+                    </S.Actions>
+                    <S.Account>
+                        {user?.userId ? (
+                            <>
+                                <S.TextAction onClick={() => navigate("/mypage")}>{user.nickname}</S.TextAction>
+                                <S.TextAction onClick={() => navigate("/setting")}>설정</S.TextAction>
+                                <S.TextAction onClick={handleRequestLogout}>로그아웃</S.TextAction>
+                                <S.NotificationButton aria-label={`알림 ${unreadCnt}개`} aria-expanded={openNotificatinoModal} onClick={handleClickNotification}>
+                                    <img src={bellStatus ? signature_bell : bell} alt="" width="16" height="16" />
+                                    {unreadCnt}
+                                </S.NotificationButton>
+                            </>
+                        ) : (
+                            <>
+                                <S.TextAction onClick={() => navigate("/auth/login")}>로그인</S.TextAction>
+                                <S.TextAction onClick={() => navigate("/auth/login")}>회원가입</S.TextAction>
+                            </>
+                        )}
+                    </S.Account>
+                    {openNotificatinoModal && <NotificationList onClose={handleCloseNotification} />}
+                </S.HeaderInner>
+            </S.Header>
+            <S.Hero $visible={pathname === "/"} aria-label="최유리 팬 커뮤니티">
+                <S.Intro>
+                    <p className="typo-label">최유리 팬 커뮤니티</p>
+                    <h1 className="typo-display">유리야</h1>
+                    <Button as={Link} to="/yureenote/albums" $variant="primary">앨범 둘러보기 <span aria-hidden="true"> →</span></Button>
+                </S.Intro>
                 <Swiper modules={[Pagination, Autoplay]}
                     loop={imageData.length > 1}
                     autoplay={{delay: "10000"}}
                     pagination={{clickable: true}}>
-                        {imageData.map((img, idx) => (
-                            <SwiperSlide key={idx}>
-                                <S.BannerImage
-                                    src={typeof img === "string" ? img : img.imageUrl}
-                                    onClick={handleNavigateHome}
-                                />
-                            </SwiperSlide>
-                        ))}
+                    {imageData.map((img, idx) => (
+                        <SwiperSlide key={idx}>
+                            <S.BannerLink to="/" onClick={(event) => { event.preventDefault(); handleNavigateHome(); }} aria-label="유리야 홈">
+                                <S.BannerImage src={typeof img === "string" ? img : img.imageUrl} alt={idx === 0 ? "해 질 무렵의 최유리" : ""} width="1080" height="500" />
+                            </S.BannerLink>
+                        </SwiperSlide>
+                    ))}
                 </Swiper>
-            </S.Wrapper>
+            </S.Hero>
         </>
     );
 }

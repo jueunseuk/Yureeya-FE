@@ -108,87 +108,88 @@ const LoginInfo = () => {
 
     return (
         <S.Wrapper>
-            <S.Title>내 정보</S.Title>
             <S.ProfileArea>
                 {isProfileModalOpen && <ImageFullScreen onClose={handleCloseModal} profile={user.profileUrl}/>}
-                <UserProfileImage user={user} width={"70px"} height={"70px"} radius={"70px"} />
+                <UserProfileImage user={user} width={"36px"} height={"36px"} radius={"50%"} />
                 <S.VerticalWrapper>
                     <S.Text $size={"12px"} $weight={"300"}>{user.role}</S.Text>
-                    <S.Text $size={"16px"} $color={user.color} $weight={"700"} onClick={() => handleNavigateMypage()} style={{cursor: "pointer"}}>{user.nickname ? user.nickname : user.name}</S.Text>
-                    <S.Text $size={"11px"} $color={"#878787"}>{formatDate(user.createdAt, 2)}</S.Text>
+                    <S.ProfileName type="button" $color={user.color} onClick={handleNavigateMypage}>{user.nickname ? user.nickname : user.name}</S.ProfileName>
+                    <S.Text $size={"11px"} $color={"var(--color-text-secondary)"}>{formatDate(user.createdAt, 2)}</S.Text>
                 </S.VerticalWrapper>
             </S.ProfileArea>
-            <S.IconArea >
-                <S.HorizontalWrapper $jc={"space-between"}>
-                    <S.HorizontalWrapper $gap={"5px"} $jc={"space-between"}>
-                        <S.Icon src={exp} />
-                        <S.Text $size={"12px"}>경험치</S.Text>
+            <S.AccountDetails>
+                <summary>내 정보 및 바로가기</summary>
+                <S.IconArea>
+                    <S.HorizontalWrapper $jc={"space-between"}>
+                        <S.HorizontalWrapper $gap={"5px"} $jc={"space-between"}>
+                            <S.Icon src={exp} />
+                            <S.Text $size={"12px"}>경험치</S.Text>
+                        </S.HorizontalWrapper>
+                        <S.DotLine />
+                        <S.Text $size={"12px"} $weight={"600"}>{userAmount.expCnt}</S.Text>
                     </S.HorizontalWrapper>
-                    <S.DotLine />
-                    <S.Text $size={"12px"} $weight={"600"}>{userAmount.expCnt}</S.Text>
-                </S.HorizontalWrapper>
-                <S.HorizontalWrapper $jc={"space-between"}>
-                    <S.HorizontalWrapper $gap={"5px"} $jc={"space-between"}>
-                        <S.Icon src={glass} />
-                        <S.Text $size={"12px"}>유리</S.Text>
+                    <S.HorizontalWrapper $jc={"space-between"}>
+                        <S.HorizontalWrapper $gap={"5px"} $jc={"space-between"}>
+                            <S.Icon src={glass} />
+                            <S.Text $size={"12px"}>유리</S.Text>
+                        </S.HorizontalWrapper>
+                        <S.DotLine />
+                        <S.Text $size={"12px"} $weight={"600"}>{userAmount.glass} 조각</S.Text>
                     </S.HorizontalWrapper>
-                    <S.DotLine />
-                    <S.Text $size={"12px"} $weight={"600"}>{userAmount.glass} 조각</S.Text>
-                </S.HorizontalWrapper>
-                <S.HorizontalWrapper $jc={"space-between"}>
-                    <S.HorizontalWrapper $gap={"5px"} $jc={"space-between"}>
-                        <S.Icon src={sand}/>
-                        <S.Text $size={"12px"}>모래알</S.Text>
+                    <S.HorizontalWrapper $jc={"space-between"}>
+                        <S.HorizontalWrapper $gap={"5px"} $jc={"space-between"}>
+                            <S.Icon src={sand}/>
+                            <S.Text $size={"12px"}>모래알</S.Text>
+                        </S.HorizontalWrapper>
+                        <S.DotLine />
+                        <S.Text $size={"12px"} $weight={"600"}>{userAmount.sand} 알</S.Text>
                     </S.HorizontalWrapper>
-                    <S.DotLine />
-                    <S.Text $size={"12px"} $weight={"600"}>{userAmount.sand} 알</S.Text>
-                </S.HorizontalWrapper>
-                <S.HorizontalWrapper $jc={"space-between"}>
-                    <S.HorizontalWrapper $gap={"5px"} $jc={"space-between"}>
-                        <S.Icon src={furnace}/>
-                        <S.Text $size={"12px"}>활동 온도</S.Text>
+                    <S.HorizontalWrapper $jc={"space-between"}>
+                        <S.HorizontalWrapper $gap={"5px"} $jc={"space-between"}>
+                            <S.Icon src={furnace}/>
+                            <S.Text $size={"12px"}>활동 온도</S.Text>
+                        </S.HorizontalWrapper>
+                        <S.DotLine />
+                        <S.Text $size={"12px"} $weight={"600"}>{userAmount.temperature} ℃</S.Text>
                     </S.HorizontalWrapper>
-                    <S.DotLine />
-                    <S.Text $size={"12px"} $weight={"600"}>{userAmount.temperature} ℃</S.Text>
-                </S.HorizontalWrapper>
-            </S.IconArea>
-            <S.Text $size={"12px"} $weight={"600"}>&lt; 바로가기 &gt;</S.Text>
-            <S.HorizontalWrapper $jc={"center"} $ai={"center"} style={{width: "180px", flexWrap: "wrap"}}>
-                <S.ItemBox onClick={() => handleNavigateMyPage()} title="마이페이지로 이동">
-                    <S.Icon src={mypage} />
-                    <S.Text $size={"11px"} $weight={"600"}>마이페이지</S.Text>
-                </S.ItemBox>
-                <S.ItemBox onClick={() => handleNavigateCraftshop()} title="유리공방으로 이동">
-                    <S.Icon src={factory} />
-                    <S.Text $size={"11px"} $weight={"600"}>유리공방</S.Text>
-                </S.ItemBox>
-                <S.ItemBox onClick={() => handleNavigateShop()} title="유리상점으로 이동">
-                    <S.Icon src={shop} />
-                    <S.Text $size={"11px"} $weight={"600"}>유리상점</S.Text>
-                </S.ItemBox>
-                <S.ItemBox onClick={() => handleNavigateInventory()} title="인벤토리로 이동">
-                    <S.Icon src={inventory} />
-                    <S.Text $size={"11px"} $weight={"600"}>인벤토리</S.Text>
-                </S.ItemBox>
-                <S.ItemBox onClick={() => handleNavigateAchievement()} title="업적으로 이동">
-                    <S.Icon src={achievement} />
-                    <S.Text $size={"11px"} $weight={"600"}>업적</S.Text>
-                </S.ItemBox>
-                <S.ItemBox onClick={() => handleNavigateSands()} title="추가 예정">
-                    <S.Icon src={sandbox} />
-                    <S.Text $size={"11px"} $weight={"600"}>모래사장</S.Text>
-                </S.ItemBox>
-                {/* 임시로 여기에 둠 */}
-                <S.ItemBox onClick={() => handleNavigateNote()} title="유리노트로 이동">
-                    <S.Icon src={note} />
-                    <S.Text $size={"11px"} $weight={"600"}>유리노트</S.Text>
-                </S.ItemBox>
-            </S.HorizontalWrapper>
-            <S.WriteButton onClick={handleNavigateWrite}>글쓰기</S.WriteButton>
-            {(user.role === "ADMIN" || user.role === "MANAGER") && 
-                <S.WriteButton onClick={handleNavigateCommunityControll} $bg={"#ffffff"} $border={"2px solid #C6BC73"} $color={"#C6BC73"} $weight={"500"}>커뮤니티 관리</S.WriteButton>
-            }
-            <S.LinkText onClick={handleRequestLogout}>로그아웃</S.LinkText>
+                </S.IconArea>
+                <S.QuickLinks>
+                    <S.ItemBox onClick={() => handleNavigateMyPage()} title="마이페이지로 이동">
+                        <S.Icon src={mypage} />
+                        <S.Text $size={"11px"} $weight={"600"}>마이페이지</S.Text>
+                    </S.ItemBox>
+                    <S.ItemBox onClick={() => handleNavigateCraftshop()} title="유리공방으로 이동">
+                        <S.Icon src={factory} />
+                        <S.Text $size={"11px"} $weight={"600"}>유리공방</S.Text>
+                    </S.ItemBox>
+                    <S.ItemBox onClick={() => handleNavigateShop()} title="유리상점으로 이동">
+                        <S.Icon src={shop} />
+                        <S.Text $size={"11px"} $weight={"600"}>유리상점</S.Text>
+                    </S.ItemBox>
+                    <S.ItemBox onClick={() => handleNavigateInventory()} title="인벤토리로 이동">
+                        <S.Icon src={inventory} />
+                        <S.Text $size={"11px"} $weight={"600"}>인벤토리</S.Text>
+                    </S.ItemBox>
+                    <S.ItemBox onClick={() => handleNavigateAchievement()} title="업적으로 이동">
+                        <S.Icon src={achievement} />
+                        <S.Text $size={"11px"} $weight={"600"}>업적</S.Text>
+                    </S.ItemBox>
+                    <S.ItemBox onClick={() => handleNavigateSands()} title="추가 예정">
+                        <S.Icon src={sandbox} />
+                        <S.Text $size={"11px"} $weight={"600"}>모래사장</S.Text>
+                    </S.ItemBox>
+                    {/* 임시로 여기에 둠 */}
+                    <S.ItemBox onClick={() => handleNavigateNote()} title="유리노트로 이동">
+                        <S.Icon src={note} />
+                        <S.Text $size={"11px"} $weight={"600"}>유리노트</S.Text>
+                    </S.ItemBox>
+                </S.QuickLinks>
+                <S.WriteButton $size="small" $variant="primary" onClick={handleNavigateWrite}>글쓰기</S.WriteButton>
+                {(user.role === "ADMIN" || user.role === "MANAGER") &&
+                    <S.WriteButton $size="small" onClick={handleNavigateCommunityControll}>커뮤니티 관리</S.WriteButton>
+                }
+                <S.LinkText type="button" onClick={handleRequestLogout}>로그아웃</S.LinkText>
+            </S.AccountDetails>
         </S.Wrapper>
     );
 }

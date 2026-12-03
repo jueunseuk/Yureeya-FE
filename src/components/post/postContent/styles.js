@@ -3,6 +3,8 @@ import styled from "styled-components";
 export const StyledPostContent = styled.div`
   word-break: break-word;
   width: 100%;
+  max-inline-size: var(--layout-reading-max-width);
+  overflow-wrap: anywhere;
 
   img {
     max-width: 100%;
@@ -11,13 +13,16 @@ export const StyledPostContent = styled.div`
     object-fit: contain;
   }
 
+  iframe, video, pre { max-inline-size: 100%; }
+  pre { overflow: auto; }
+
   a {
-    color: #0073e6;
+    color: var(--color-link);
     text-decoration: underline;
   }
 
   p {
-    line-height: 1.5;
+    line-height: 1.65;
     margin: 0.3rem 0;
   }
 

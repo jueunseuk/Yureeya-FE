@@ -56,10 +56,10 @@ const ApplyConfirm = ({onClose, applyId}) => {
 
     return (
         <>
-            <S.Wrapper>
+            <S.Wrapper label="신청 확인" onDismiss={onClose}>
                 {loading ?
                     <S.Loading>
-                        <S.Text $color={"#878787"} $size={"15px"}>로딩 중..</S.Text>
+                        <S.Text $color={"var(--color-text-secondary)"} $size={"15px"}>로딩 중..</S.Text>
                     </S.Loading>
                     :
                     <S.Content>

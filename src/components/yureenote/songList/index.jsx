@@ -60,13 +60,13 @@ const SongList = () => {
                 }
 
                 <BC.VerticalWrapper $ai={"flex-start"} $gap={"8px"} $w={"auto"}>
-                    <BC.Text $size={"13px"} $color={"#8D7D4F"}>
+                    <BC.Text $size={"13px"} $color={"var(--color-secondary)"}>
                         앨범
                     </BC.Text>
                     <BC.Text $size={"25px"} $weight={"700"}>
                         {albumData?.title}
                     </BC.Text>
-                    <BC.Text $size={"13px"} $color={"#777"}>
+                    <BC.Text $size={"13px"} $color={"var(--color-text-secondary)"}>
                         {formatDate(albumData?.releasedAt, 10)}
                     </BC.Text>
                     {albumData?.introduction &&
@@ -92,7 +92,7 @@ const SongList = () => {
                         key={song.songId}
                         onClick={() => handleSongClick(song.songId)}
                     >
-                        <BC.Text $size={"13px"} $color={"#999"}>
+                        <BC.Text $size={"13px"} $color={"var(--color-text-muted)"}>
                             {song.sequence}
                         </BC.Text>
 
@@ -104,7 +104,7 @@ const SongList = () => {
                             {song.isTitle && <S.TitleBadge>TITLE</S.TitleBadge>}
                         </BC.HorizontalWrapper>
 
-                        <BC.Text $size={"12px"} $color={"#999"}>
+                        <BC.Text $size={"12px"} $color={"var(--color-text-muted)"}>
                             자세히 →
                         </BC.Text>
                     </S.SongRow>

@@ -1,17 +1,18 @@
+import { contentSurface } from "@/common/basic/contentStyles";
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
+    ${contentSurface}
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 20px;
     gap: 60px;
 `;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$jc}) => $jc || "center"};
     align-items: ${({$ai}) => $ai || "center"};
     gap: ${({$gap}) => $gap};
@@ -30,7 +31,7 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const QuoteWrapper = styled.div`
@@ -38,9 +39,9 @@ export const QuoteWrapper = styled.div`
     flex-direction: column;
     width: 100%;
     padding: 15px 20px;
-    background-color: #fcf9e5ff;
+    background-color: var(--color-secondary-subtle);
     gap: 5px;
-    border-left: 3px solid #C6BC73;
+    border-left: 3px solid var(--color-primary);
 `;
 
 export const Icon = styled.img.attrs((props) => {
@@ -56,32 +57,32 @@ export const ItemBox = styled.div`
     justify-content: flex-start;
     align-items: center;
     padding: 25px 35px;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     gap: 15px;
 
     &:hover {
-        background-color: #f7f7f7ff;
+        background-color: var(--color-surface-hover);
     }
 `;
 
 export const ColumnContour = styled.div`
     width: 1px;
     height: 75%;
-    background-color: #DDD;
+    background-color: var(--color-surface-secondary);
 `;
 
 export const Button = styled.button`
+    ${buttonDensity}
     width: 280px;
-    height: 40px;
     align-self: center;
     border: none;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     font-weight: 700;
     font-size: 16px;
     outline: none;
-    transition: all 0.2s ease;
-    background: ${({ disabled }) => (disabled ? "#EEE" : "#C6BC73")};
-    color: ${({ disabled }) => (disabled ? "#aaa" : "white")};
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+    background: ${({ disabled }) => (disabled ? "var(--color-surface-secondary)" : "var(--color-primary)")};
+    color: ${({ disabled }) => (disabled ? "var(--color-text-muted)" : "white")};
     opacity: ${({ disabled }) => (disabled ? 0.5 : 1)};
     cursor: ${({ disabled }) => (disabled ? "not-allowed" : "pointer")};
 
@@ -106,21 +107,21 @@ export const LogItem = styled.div`
     justify-content: flex-start;
     align-items: center;
     padding: 8px 0px;
-    border-radius: 5px;
-    border-bottom: 1px solid #eeeeee;
+    border-radius: var(--radius-sm);
+    border-bottom: 1px solid var(--color-border);
 
     &:hover {
-        background-color: #f3f3f3ff;
+        background-color: var(--color-surface-hover);
     }
 `;
 
 export const TextIcon = styled.div`
-    border-radius: 15px;
+    border-radius: var(--radius-xl);
     background-color: ${({$bg}) => $bg};
     color: ${({$color}) => $color};
     padding: 1px 5px;
     margin: 0 15px;
     font-size: 12px;
     font-weight: 700;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
 `;

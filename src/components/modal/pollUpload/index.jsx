@@ -67,7 +67,7 @@ const PollUpload = ({onClose}) => {
 
     return (
         <>
-            <S.Wrapper>
+            <S.Wrapper label="투표 등록" onDismiss={onClose}>
                 <S.Content>
                     <BC.Text $size={"20px"} $weight={"700"} style={{textAlign: "center", width: "100%"}}>투표 생성</BC.Text>
                     <BC.VerticalWrapper $ai={"flex-start"} $gap={"15px"}>
@@ -137,10 +137,10 @@ const PollUpload = ({onClose}) => {
                             <S.Button disabled={
                                 title.length < 1 || 
                                 description.length < 1 || 
-                                options.filter(o => o.trim() !== "").length < 1} $bg={"#C6BC73"}
+                                options.filter(o => o.trim() !== "").length < 1} $bg={"var(--color-primary)"}
                                 onClick={requestPollUpload}
                             >완료</S.Button>
-                            <S.Button $bg={"#d4d4d4ff"} onClick={onClose}>취소</S.Button>
+                            <S.Button $bg={"var(--color-surface-secondary)"} onClick={onClose}>취소</S.Button>
                         </BC.HorizontalWrapper>
                     </BC.HorizontalWrapper>
                 </S.Content>

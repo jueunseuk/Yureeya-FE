@@ -1,33 +1,21 @@
+import { fieldControl } from "@/common/basic/FormControls";
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
+import Modal, { ModalPanel } from "@/common/basic/Modal";
 
-export const Wrapper = styled.div`
-    position: fixed;   
-    top: 0;
-    left: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.3);
-    z-index: 999;
-`;
+export const Wrapper = Modal;
 
-export const Content = styled.div`
-    background-color: #F4F3E9;
-    padding: 30px;
-    border-radius: 10px;
-    width: 500px;
+export const Content = styled(ModalPanel)`
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
     gap: 20px;
-    box-shadow: 0px 0px 16px rgb(0, 0, 0, 0.5);
 `;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$jc}) => $jc || "flex-start"};
     align-items: ${({$ai}) => $ai || "flex-start"};
     gap: ${({$gap}) => $gap};
@@ -55,7 +43,7 @@ export const Icon = styled.img`
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "15px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const LinkText = styled.a`
@@ -67,22 +55,19 @@ export const InputReason = styled.input.attrs({
     type: "text",
     placeholder: "처리 사유는 명확하고 간결하게 작성해주세요."
 })`
-    width: 440px;
-    height: 40px;
-    font-size: 15px;
+    ${fieldControl}
+    width: min(100%, 440px);
     padding: 10px;
     background-color: white;
-    border: none;
     border-radius: 8px;
-    outline: none;
 `;
 
 export const Button = styled.button`
+    ${buttonDensity}
     align-self: center;
-    padding: 10px 50px;
     background-color: ${({$bg}) => $bg};
     border: none;
-    border-radius: 15px;
+    border-radius: var(--radius-xl);
     font-weight: 700;
     font-size: 16px;
     color: white;
@@ -90,9 +75,9 @@ export const Button = styled.button`
 `;
 
 export const Loading = styled.div`
-    background-color: #F4F3E9;
-    border-radius: 10px;
-    width: 500px;
+    background-color: var(--color-secondary-subtle);
+    border-radius: var(--radius-lg);
+    width: min(100%, 500px);
     height: 200px;
     display: flex;
     justify-content: center;

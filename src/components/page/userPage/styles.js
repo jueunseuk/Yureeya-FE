@@ -1,16 +1,16 @@
+import { contentSurface } from "@/common/basic/contentStyles";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
+    ${contentSurface}
     display: flex;
     flex-direction: column;
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 20px;
-    gap: 50px;
+    gap: var(--layout-section-gap);
 `;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$jc}) => $jc || "center"};
     align-items: ${({$ai}) => $ai || "center"};
     gap: ${({$gap}) => $gap};
@@ -29,7 +29,7 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const Icon = styled.img.attrs((props) => {
@@ -41,10 +41,10 @@ export const Icon = styled.img.attrs((props) => {
 export const LinkText = styled.span`
     font-size: 13px;
     font-weight: 500;
-    color: #878787;
+    color: var(--color-text-secondary);
     text-decoration: underline;
 
-    &: hover {
+    &:hover {
         cursor: pointer;
     }
 `;

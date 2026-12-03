@@ -48,18 +48,18 @@ const MyPage = () => {
     return (
         <S.Wrapper>
             <S.VerticalWrapper $gap={"30px"}
-                style={{border: "1px solid #C6BC73",
-                    borderRadius: "25px",
-                    backgroundColor: "#fcf9e5ff",
-                    padding: "30px 30px 10px 30px"
+                style={{border: "1px solid var(--color-border)",
+                    borderRadius: "var(--radius-md)",
+                    backgroundColor: "var(--color-secondary-subtle)",
+                    padding: "clamp(var(--spacing-3), 2vw, var(--spacing-5))"
                 }}>
-                <S.HorizontalWrapper $jc={"space-between"} $ai={"flex-start"} $gap={"41px"}>
+                <S.HorizontalWrapper $jc={"space-between"} $ai={"flex-start"} $gap={"var(--spacing-4)"}>
                     <Information isOwner={true} user={user} />
                     <ParentRecord user={user} />
                 </S.HorizontalWrapper>
                 <S.HorizontalWrapper $gap={"5px"}>
                     <S.Icon src={refresh} ></S.Icon>
-                    <S.Text $color={"#878787"} >
+                    <S.Text $color={"var(--color-text-secondary)"} >
                         <S.LinkText onClick={() => syncronizeUserActivityCount()}>여기서</S.LinkText> 프로필을 강제로 갱신할 수 있습니다.
                     </S.Text>
                 </S.HorizontalWrapper>

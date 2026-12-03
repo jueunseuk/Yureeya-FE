@@ -8,7 +8,6 @@ export const Wrapper = styled.div`
 
 export const ManagementWrapper = styled.div`
     width: 100%;
-    border: 1px solid #E7E7E7;
+    border: 1px solid var(--color-border);
     padding: 20px;
 `;
-

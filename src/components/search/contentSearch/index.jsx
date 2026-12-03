@@ -19,9 +19,9 @@ const ContentSearch = ({data, pagination}) => {
                         <BC.HorizontalWrapper $gap={"8px"}>
                             <BC.Text $size={"15px"}>[ {post.korean} ]</BC.Text>
                             <BC.Text $size={"15px"} $weight={"600"} dangerouslySetInnerHTML={{ __html: post.title }}/>
-                            <BC.Text $size={"13px"} $color={"#878787"}>{formatDate(post.createdAt, 1)}</BC.Text>
+                            <BC.Text $size={"13px"} $color={"var(--color-text-secondary)"}>{formatDate(post.createdAt, 1)}</BC.Text>
                         </BC.HorizontalWrapper>
-                        <BC.Text $color={"#878787"} $size={"13px"} dangerouslySetInnerHTML={{ __html: post.content }}></BC.Text>
+                        <BC.Text $color={"var(--color-text-secondary)"} $size={"13px"} dangerouslySetInnerHTML={{ __html: post.content }}></BC.Text>
                     </BC.VerticalWrapper>
                 </S.PostItem>
             ))}

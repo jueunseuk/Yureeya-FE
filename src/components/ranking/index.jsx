@@ -5,7 +5,7 @@ import first from "@/assets/icon/rank/first.svg";
 import second from "@/assets/icon/rank/second.svg";
 import third from "@/assets/icon/rank/third.svg";
 import { RANKINGS } from "@/constants/rankings";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { formatDate } from "@/util/dateFormatter";
 import default_profile from "@/assets/image/default_profile.jpg";
@@ -14,23 +14,11 @@ const RankingComponent = () => {
     const navigate = useNavigate();
     const [rankData, setRankDate] = useState([]);
     const [selectedTap, setSelectedTap] = useState(0);
-    const [underline, setUnderline] = useState({ width: 0, offset: 0 });
-    const refs = useRef([]);
 
     const page = 0;
     const size = 10;
     const sort = "priority";
     const direction = "ASC";
-
-    useEffect(() => {
-        if(refs.current[selectedTap]) {
-            const el = refs.current[selectedTap];
-            setUnderline({
-                width: el.offsetWidth,
-                offset: el.offsetLeft,
-            });
-        }
-    }, [selectedTap]);
 
     const fetchRankingData = async () => {
         try {
@@ -66,18 +54,16 @@ const RankingComponent = () => {
                     {RANKINGS.map((r, idx) => (
                         <S.NavigateText
                             key={r.id}
-                            ref={(el) => (refs.current[idx] = el)}
-                            $active={selectedTap === idx}
+                            aria-pressed={selectedTap === idx}
                             onClick={() => setSelectedTap(idx)}>
                             {r.name}
                         </S.NavigateText>
                     ))}
-                    <S.Underline $width={underline.width} $offset={underline.offset} />
                 </S.TabWrapper>
                 <BC.Text style={{textAlign: "left", margin: "10px 0", width: "100%"}}>{RANKINGS[selectedTap].description}</BC.Text>
             </BC.VerticalWrapper>
             <S.TopRankItemWrapper>
-                <S.TopRankItem style={{height: "230px", background: "linear-gradient(0deg, #C0C0C0, #fafafaff)"}}>
+                <S.TopRankItem style={{height: "230px", background: "linear-gradient(0deg, #C0C0C0, var(--color-surface-secondary))"}}>
                     {(!rankData || rankData.length < 2) ?
                         <BC.EmptyBox $w={"100%"} $h={"100%"} $size={"13px"}>랭킹 정보 없음</BC.EmptyBox>
                         :
@@ -135,7 +121,7 @@ const RankingComponent = () => {
                     ))}
                 </S.RankItemWrapper>
             }
-            <BC.Text $color={"#878787"} style={{textAlign: "center", width: "100%"}}>마지막 업데이트: {formatDate(rankData[0]?.createdAt, 7)}</BC.Text>
+            <BC.Text $color={"var(--color-text-secondary)"} style={{textAlign: "center", width: "100%"}}>마지막 업데이트: {formatDate(rankData[0]?.createdAt, 7)}</BC.Text>
         </S.Wrapper>
     )
 };

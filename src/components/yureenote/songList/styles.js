@@ -1,22 +1,23 @@
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
     width: 100%;
-    border: 1px solid #E7E7E7;
+    border: 1px solid var(--color-border);
     padding: 30px;
 `;
 
 export const BackButton = styled.button`
+    ${buttonDensity}
     margin-bottom: 20px;
-    padding: 0;
     border: none;
     background: none;
-    color: #777;
+    color: var(--color-text-secondary);
     font-size: 13px;
     cursor: pointer;
 
     &:hover {
-        color: #333;
+        color: var(--color-text-primary);
         text-decoration: underline;
     }
 `;
@@ -35,15 +36,15 @@ export const AlbumImagePlaceholder = styled.div`
     width: 140px;
     height: 140px;
     flex-shrink: 0;
-    border-radius: 8px;
-    background-color: #f3f1e8;
-    color: #999;
+    border-radius: var(--radius-md);
+    background-color: var(--color-secondary-subtle);
+    color: var(--color-text-muted);
     font-size: 13px;
 `;
 
 export const SongBox = styled.div`
     width: 100%;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--color-border);
 `;
 
 export const SongRow = styled.div`
@@ -52,19 +53,19 @@ export const SongRow = styled.div`
     align-items: center;
     gap: 15px;
     padding: 14px 12px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--color-border);
     cursor: pointer;
 
     &:hover {
-        background-color: #faf9f4;
+        background-color: var(--color-surface-hover);
     }
 `;
 
 export const TitleBadge = styled.div`
     padding: 2px 5px;
-    border: 1px solid #C6BC73;
-    border-radius: 5px;
-    color: #C6BC73;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    color: var(--color-primary);
     font-size: 9px;
     font-weight: 500;
     line-height: 1;
@@ -80,7 +81,7 @@ export const IntroductionArea = styled.div`
 `;
 
 export const AlbumIntroduction = styled.div`
-    color: #777;
+    color: var(--color-text-secondary);
     font-size: 13px;
     line-height: 21px;
     white-space: pre-wrap;
@@ -95,10 +96,10 @@ export const AlbumIntroduction = styled.div`
 `;
 
 export const IntroductionButton = styled.button`
-    padding: 0;
+    ${buttonDensity}
     border: none;
     background: none;
-    color: #8D7D4F;
+    color: var(--color-secondary);
     font-size: 12px;
     cursor: pointer;
 

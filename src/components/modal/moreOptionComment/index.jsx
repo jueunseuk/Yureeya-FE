@@ -62,7 +62,7 @@ const MoreOptionComment = ({formData, postData, fetchComment, fetchFixedComment,
             {isDeleteModalOpen && <DeleteModal onClose={handleCloseModal} id={formData.commentId} type={"comment"}/>}
             {isEditModalOpen }
             <S.MoreOptionWrapper>
-                <S.MoreIcon onClick={handleOpenOption} src={isOptionOpen ? cancel : more} />
+                <S.MoreIcon $size="small" onClick={handleOpenOption} aria-label="더보기" aria-expanded={isOptionOpen}><img src={isOptionOpen ? cancel : more} alt="" /></S.MoreIcon>
                 {isOptionOpen && (
                     <S.OptionBox>
                         {postData.userId === user.userId && <S.OptionButton onClick={() => handleFixed(formData.fixed ? false : true)}>{formData.fixed ? "고정 해제" : "고정"}</S.OptionButton>}

@@ -1,27 +1,30 @@
+import { chartTheme } from "../theme";
 import { formatDate } from '@/util/dateFormatter';
 import { ResponsiveCalendar } from '@nivo/calendar'
 
 const CalendarGraph = ({ data, startOfYear, endOfYear }) => (
     <ResponsiveCalendar
+        theme={chartTheme}
+        animate={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
         data={data}
         from={startOfYear}
         to={endOfYear}
-        emptyColor="#eeeeee"
+        emptyColor="var(--color-surface-secondary)"
         margin={{ top: 0, right: 0, bottom: 0, left: 20 }}
         yearSpacing={40}
-        monthBorderColor="#ffffff"
+        monthBorderColor="var(--color-divider)"
         dayBorderWidth={2}
-        dayBorderColor="#ffffff"
+        dayBorderColor="var(--color-surface)"
         tooltip={({ day }) => (
             <div style={{display: "inline-flex", 
                 flexDirection: "column", 
                 fontSize: "13px", 
                 fontWeight: "700", 
                 alignItems: "center", 
-                backgroundColor: "white", 
+                backgroundColor: "var(--color-surface)",
                 padding: "7px 10px", 
                 whiteSpace: "nowrap", 
-                boxShadow: "0 0 10px rgba(0, 0, 0, 0.2)"}}>
+                boxShadow: "var(--shadow-md)"}}>
                 <span>{formatDate(day, 1)} 출석!</span>
             </div>
         )}

@@ -9,6 +9,7 @@ export const Wrapper = styled.div`
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$jc}) => $jc || "center"};
     align-items: ${({$ai}) => $ai || "center"};
     gap: ${({$gap}) => $gap};
@@ -31,7 +32,7 @@ export const FieldWrapper = styled.div`
     width: 100%;
     padding: 8px 5px;
     
-    &: hover {
+    &:hover {
         scale: 1.01;
     }
 `;
@@ -44,7 +45,7 @@ export const ColumnFieldWrapper = styled.div`
     width: 100%;
     padding: 8px 5px;
     
-    &: hover {
+    &:hover {
         scale: 1.01;
     }
 `;
@@ -52,7 +53,7 @@ export const ColumnFieldWrapper = styled.div`
 export const Text = styled.div`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const ProfileImage = styled.img.attrs({
@@ -60,7 +61,7 @@ export const ProfileImage = styled.img.attrs({
 })`
     width: 150px;
     height: 150px;
-    border: 3px solid #C6BC73;
+    border: 3px solid var(--color-primary);
     border-radius: 150px;
     object-fit: cover;
 
@@ -83,7 +84,7 @@ export const Icon = styled.img.attrs((props) => {
 
 export const DotLine = styled.div`
     flex: 1;
-    border-bottom: 1px dotted #999;
+    border-bottom: 1px dotted var(--color-border-strong);
     margin: 0 20px;
     user-select: none;
 `;

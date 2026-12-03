@@ -103,7 +103,7 @@ const Craft = () => {
                     <S.Text $size={"14px"} style={{textIndent: "8px"}}>2. 활동 온도 1800℃</S.Text>
                     <S.Text $size={"14px"} style={{textIndent: "8px"}}>3. 가입한 지 일주일 이상</S.Text>
                     <S.Text $size={"14px"} style={{textIndent: "8px"}}>4. MEMBER 권한 이상</S.Text>
-                    <S.Text $size={"13px"} $color={"#878787"}>*유리 조각으로 변환 시 다시 되돌릴 수 없습니다.</S.Text>
+                    <S.Text $size={"13px"} $color={"var(--color-text-secondary)"}>*유리 조각으로 변환 시 다시 되돌릴 수 없습니다.</S.Text>
                 </S.QuoteWrapper>
                 <S.HorizontalWrapper $gap={"20px"}>
                     <S.ItemBox>
@@ -150,7 +150,7 @@ const Craft = () => {
                 <S.LogWrapper>
                     {logData.map((log) => (
                         <S.LogItem key={log.glassLogId}>
-                            <S.Text $size={"14px"} $weight={"700"} $color={"#878787"}>{formatDate(log.createdAt, 7)}</S.Text>
+                            <S.Text $size={"14px"} $weight={"700"} $color={"var(--color-text-secondary)"}>{formatDate(log.createdAt, 7)}</S.Text>
                             <S.TextIcon title={log.description}
                                 $color={getLogAttribute(log).color} $bg={getLogAttribute(log).bg}>{getLogAttribute(log).text}</S.TextIcon>
                             <S.Text $size={"14px"} $weight={"600"} style={{cursor: "pointer"}}

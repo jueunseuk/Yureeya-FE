@@ -1,22 +1,16 @@
 import styled, { css, keyframes } from "styled-components";
+import { sectionHeading } from "../sectionStyles";
 import cheerBackground from "@/assets/image/cheer_bg.png"
 
 export const Wrapper = styled.div`
     display: flex;
     flex-direction: column;
-    align-height: center;
-    width: 275px;
+    width: 100%;
 `;
 
 export const TitleArea = styled.div`
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 10px;
-    height: 24px;
-    border-bottom: 2px solid black;
-    cursor: default;
+    ${sectionHeading}
+    flex-wrap: wrap;
 `;
 
 export const Text = styled.div`
@@ -33,7 +27,7 @@ export const CountText = styled.div`
     ${({ $animate }) =>
         $animate &&
         css`
-        animation: ${spinAndScale} 0.4s ease;
+        animation: ${spinAndScale} var(--duration-slower) var(--ease-standard);
         scale: 1.1;
     `}
 `;
@@ -50,7 +44,8 @@ export const ContentArea = styled.div`
     width: 100%;
     height: 175px;
     background-image: url(${cheerBackground});
-    background-size: 100% 100%;
+    background-size: cover;
+    background-position: center;
 `;
 
 export const Content = styled.div`
@@ -63,18 +58,18 @@ export const Content = styled.div`
 
 export const CheerButton = styled.button`
     width: 70px;
-    height: 25px;
-    color: #9C9589;
+    min-height: var(--control-target);
+    color: var(--color-text-primary);
     font-size: 13px;
     font-weight: 700;
-    background-color: white;
+    background-color: var(--color-surface);
     border: none;
     border-radius: 10px;
     margin-top : 30px;
     
     &:hover {
         cursor: pointer;
-        background-color: #ebebebff;
+        background-color: var(--color-surface-hover);
     }
 `;
 
@@ -82,7 +77,7 @@ export const TooltipWrapper = styled.div`
     position: relative;
     display: inline-block;
 
-    &:hover span {
+    &:hover span, &:focus-within span {
         visibility: visible;
         opacity: 1;
     }
@@ -91,19 +86,18 @@ export const TooltipWrapper = styled.div`
 export const TooltipText = styled.span`
     position: absolute;
     bottom: 120%;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: white;
-    color: white;
+    inset-inline-end: 0;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
     padding: 15px;
-    border: 1px solid #9C9589;
+    border: 1px solid var(--color-border-strong);
     border-radius: 4px;
-    white-space: nowrap;
-    z-index: 1;
+    inline-size: min(16rem, 72vw);
+    z-index: var(--z-index-tooltip);
 
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.3s ease;
+    transition: opacity var(--transition-normal);
 `;
 
 const spinAndScale = keyframes`

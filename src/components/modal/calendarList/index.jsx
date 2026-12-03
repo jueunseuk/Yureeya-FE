@@ -1,3 +1,4 @@
+import { IconButton } from "@/common/basic/FormControls";
 import * as C from "@/apis/calendar";
 import * as S from "./styles";
 import cancel from "@/assets/icon/gallery/cancel.svg";
@@ -125,7 +126,7 @@ const CalendarList = ({onClose}) => {
             case "UNIV" : return "#3F51B5"; // indigo
             case "FESTIVAL" : return "#2196F3"; // blue
             case "ANNIVERSARY" : return "#4CAF50"; // green
-            case "BIRTHDAY" : return "#C6BC73"; // signiture
+            case "BIRTHDAY" : return "var(--primary-700)"; // signiture
             case "RELEASE" : return "#FF3399"; // pink
             case "SALE" : return "#795548"; // brown
             case "ETC" : return "#999999ff"; // gray
@@ -134,7 +135,7 @@ const CalendarList = ({onClose}) => {
     
     return (
         <>
-            <S.Wrapper>
+            <S.Wrapper label="일정 관리" onDismiss={onClose}>
                 {isModifyModalOpen && <CalendarEdit onClose={handleCloseModifyModal} item={selectItem} />}
                 <S.Content>
                     <S.HorizontalWrapper style={{justifyContent:"space-between"}}>
@@ -144,7 +145,7 @@ const CalendarList = ({onClose}) => {
                             <S.Text $size="28px" $weight="700" style={{width: "140px", textAlign: "center"}}>{`${year} . ${formatMonth}`}</S.Text>
                             <S.Text $size={"22px"} $weight={"500"} style={{cursor: "pointer", userSelect: "none"}} onMouseDown={() => handleCurrentMonthValue(1)}>&gt;</S.Text>
                         </S.HorizontalWrapper>
-                        <S.Icon src={cancel} onClick={onClose}/>
+                        <IconButton onClick={onClose} aria-label="닫기"><img src={cancel} alt="" /></IconButton>
                     </S.HorizontalWrapper>
                     <S.VerticalWrapper>
                         {Object.keys(scheduleMap).length === 0 ? (

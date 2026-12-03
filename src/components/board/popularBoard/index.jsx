@@ -62,7 +62,7 @@ const PopularBoard = () => {
         return (
             <>
                 {pages.map((pageNum) => (
-                        <S.PageButton $weight={page === pageNum ? "700" : "400"} $border={page === pageNum ? "1px" : "0px"} key={pageNum} onClick={() => handleClickPage(pageNum)}>
+                        <S.PageButton aria-current={page === pageNum ? "page" : undefined} key={pageNum} onClick={() => handleClickPage(pageNum)}>
                             {pageNum}
                         </S.PageButton>
                 ))}
@@ -88,39 +88,31 @@ const PopularBoard = () => {
                         <S.Sort onClick={() => handleClickPeriod("40320")} $weight={period === "40320" ? 700 : ""}>한 달 이내</S.Sort>
                     </S.SortArea>
                 </S.TableHeader>
-                <S.Table>
-                        <colgroup>
-                            <col style={{ width: "150px" }} />
-                            <col style={{ width: "370px" }} />
-                            <col style={{ width: "80px" }} />
-                            <col style={{ width: "80px" }} />
-                            <col style={{ width: "80px" }} />
-                            <col style={{ width: "63px" }} />
-                        </colgroup>
-                    <thead>
-                        <S.FirstRow>
-                            <S.Field>게시판</S.Field>
-                            <S.Field>제목</S.Field>
-                            <S.Field $align={"left"}>작성자</S.Field>
-                            <S.Field>작성일</S.Field>
-                            <S.Field>조회</S.Field>
-                            <S.Field>추천</S.Field>
+                <S.Table role="table">
+                    <thead role="rowgroup">
+                        <S.FirstRow role="row">
+                            <S.Field scope="col">게시판</S.Field>
+                            <S.Field scope="col">제목</S.Field>
+                            <S.Field scope="col" $align={"left"}>작성자</S.Field>
+                            <S.Field scope="col">작성일</S.Field>
+                            <S.Field scope="col">조회</S.Field>
+                            <S.Field scope="col">추천</S.Field>
                         </S.FirstRow>
                     </thead>
-                    <tbody>
+                    <tbody role="rowgroup">
                         {posts.map((post) => (
-                            <S.Row key={post.postId}>
-                                <S.Column onClick={() => navigate(`/${post.boardName}`)} style={{cursor: "pointer"}}>{post.boardKorean}</S.Column>
-                                <S.Column $align={"left"} onClick={() => handleNavigatePost(post.boardName, post.postId, post.boardId)} style={{cursor: "pointer"}}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.Column>
-                                <S.Column $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${post.userId}`)} style={{cursor: "pointer"}}>{post.userNickname}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{formatDate(post.createdAt, 3)}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{post.viewCnt}</S.Column>
-                                <S.Column $color={getEmpathyColor(post.empathyCnt)}>{post.empathyCnt}</S.Column>
+                            <S.Row role="row" key={post.postId}>
+                                <S.Column role="cell" data-field="board"><S.Action type="button" onClick={() => navigate(`/${post.boardName}`)}>{post.boardKorean}</S.Action></S.Column>
+                                <S.Column role="cell" data-field="title"><S.Action type="button" data-title onClick={() => handleNavigatePost(post.boardName, post.postId, post.boardId)}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.Action></S.Column>
+                                <S.Column role="cell" data-field="author"><S.Action type="button" onClick={() => navigate(`/users/${post.userId}`)}>{post.userNickname}</S.Action></S.Column>
+                                <S.Column role="cell" data-field="date">{formatDate(post.createdAt, 3)}</S.Column>
+                                <S.Column role="cell" data-field="views">{post.viewCnt}</S.Column>
+                                <S.Column role="cell" data-field="empathy" data-emphasis={getEmpathyColor(post.empathyCnt)}>{post.empathyCnt}</S.Column>
                             </S.Row>
                         ))}
                     </tbody>
                 </S.Table>
-                <S.PaginationArea>
+                <S.PaginationArea aria-label="게시판 페이지">
                     {getPageComponent()}
                 </S.PaginationArea>
             </S.Wrapper>

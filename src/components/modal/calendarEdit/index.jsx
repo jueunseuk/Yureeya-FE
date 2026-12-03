@@ -1,3 +1,4 @@
+import { IconButton } from "@/common/basic/FormControls";
 import * as C from "@/apis/calendar";
 import * as S from "./styles";
 import cancel from "@/assets/icon/gallery/cancel.svg";
@@ -65,7 +66,7 @@ const CalendarEdit = ({onClose, item}) => {
 
     return (
         <>
-            <S.Wrapper>
+            <S.Wrapper label="일정 수정" onDismiss={onClose}>
                 <S.Content>
                     <S.HorizontalWrapper $justify={"space-between"}>
                         <S.TooltipWrapper>
@@ -79,19 +80,19 @@ const CalendarEdit = ({onClose, item}) => {
                             </S.TooltipText>
                         </S.TooltipWrapper>
                         <S.Icon src={edit} $width={"25px"} $height={"25px"}></S.Icon>
-                        <S.Icon src={cancel} onClick={onClose}></S.Icon>
+                        <IconButton onClick={onClose} aria-label="닫기"><img src={cancel} alt="" /></IconButton>
                     </S.HorizontalWrapper>
                     <S.InputArea>
                         <S.HorizontalWrapper>
                             <S.Text $size={"16px"} $weight={"700"}>일정 이름</S.Text>
                         </S.HorizontalWrapper>
-                        <S.InputTitle value={title} onChange={(e) => setTitle(e.target.value)}></S.InputTitle>
+                        <S.InputTitle aria-label="제목" value={title} onChange={(e) => setTitle(e.target.value)}></S.InputTitle>
                     </S.InputArea>
                     <S.InputArea>
                         <S.HorizontalWrapper>
                             <S.Text $size={"16px"} $weight={"700"}>일정 설명</S.Text>
                         </S.HorizontalWrapper>
-                        <S.InputDesc value={description} onChange={(e) => setDescription(e.target.value)}></S.InputDesc>
+                        <S.InputDesc aria-label="설명" value={description} onChange={(e) => setDescription(e.target.value)}></S.InputDesc>
                     </S.InputArea>
                     <S.InputArea>
                         <S.HorizontalWrapper>
@@ -124,7 +125,7 @@ const CalendarEdit = ({onClose, item}) => {
                         <S.HorizontalWrapper>
                             <S.Text $size={"16px"} $weight={"700"}>일정 날짜</S.Text>
                         </S.HorizontalWrapper>
-                        <S.InputDate value={date} onChange={(e) => setDate(e.target.value)}></S.InputDate>
+                        <S.InputDate aria-label="일정 날짜" value={date} onChange={(e) => setDate(e.target.value)}></S.InputDate>
                     </S.InputArea>
                     <S.InputArea>
                         <S.HorizontalWrapper>

@@ -4,10 +4,10 @@ const SystemMessage = ({ message }) => (
     <BC.Text
         $size="13px"
         style={{
-            backgroundColor: "#eee",
+            backgroundColor: "var(--color-surface-secondary)",
             padding: "4px 10px",
             borderRadius: "20px",
-            color: "#878787",
+            color: "var(--color-text-secondary)",
             alignSelf: "center",
             margin: "10px 0"
         }}

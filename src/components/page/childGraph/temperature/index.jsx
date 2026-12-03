@@ -47,24 +47,24 @@ const Temperature = ({userId, type}) => {
                     <S.Text $size={"16px"}>{data.today}</S.Text>
                 </S.FieldWrapper>
                 <S.FieldWrapper $jc={"space-between"}>
-                    <S.Text $size={"16px"} $color={"#aaa"}>전일 대비 상승</S.Text>
-                    <S.Text $size={"16px"} $color={"#aaa"}>{data.incrementByDay}</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>전일 대비 상승</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>{data.incrementByDay}</S.Text>
                 </S.FieldWrapper>
                 <S.FieldWrapper $jc={"space-between"}>
                     <S.Text $size={"16px"}>이번주 얻은 활동 온도</S.Text>
                     <S.Text $size={"16px"}>{data.week}</S.Text>
                 </S.FieldWrapper>
                 <S.FieldWrapper $jc={"space-between"}>
-                    <S.Text $size={"16px"} $color={"#aaa"}>전주 대비 상승</S.Text>
-                    <S.Text $size={"16px"} $color={"#aaa"}>{data.incrementByWeek}</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>전주 대비 상승</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>{data.incrementByWeek}</S.Text>
                 </S.FieldWrapper>
                 <S.FieldWrapper $jc={"space-between"}>
                     <S.Text $size={"16px"}>이번달 얻은 활동 온도</S.Text>
                     <S.Text $size={"16px"}>{data.month}</S.Text>
                 </S.FieldWrapper>
                 <S.FieldWrapper $jc={"space-between"}>
-                    <S.Text $size={"16px"} $color={"#aaa"}>전월 대비 상승</S.Text>
-                    <S.Text $size={"16px"} $color={"#aaa"}>{data.incrementByMonth}</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>전월 대비 상승</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>{data.incrementByMonth}</S.Text>
                 </S.FieldWrapper>
             </S.VerticalWrapper>
 

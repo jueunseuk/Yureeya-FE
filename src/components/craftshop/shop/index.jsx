@@ -5,15 +5,13 @@ import glass from "@/assets/icon/user/glass.svg";
 import checked from "@/assets/icon/etc/checked.svg";
 import unchecked from "@/assets/icon/etc/unchecked.svg";
 import { SHOPS } from "@/constants/shops";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import ShopBuyModal from "@/components/modal/shopItemBuy";
 
 const Shop = () => {
     const [buyModalOpen, setBuyModalOpen] = useState(false);
     const [selectItem, setSelectItem] = useState({});
     const [selectedTap, setSelectedTap] = useState(0);
-    const [underline, setUnderline] = useState({ width: 0, offset: 0 });
-    const refs = useRef([]);
     const [userData, setUserData] = useState({
         glass: 0
     });
@@ -24,16 +22,6 @@ const Shop = () => {
     const [includeBoughtItems, setIncludeBoughtItems] = useState(false);
     const [itemData, setItemData] = useState([]);
     
-    useEffect(() => {
-        if(refs.current[selectedTap]) {
-            const el = refs.current[selectedTap];
-            setUnderline({
-                width: el.offsetWidth,
-                offset: el.offsetLeft,
-            });
-        }
-    }, [selectedTap]);
-
     const fetchUserData = async () => {
         try {
             const response = await U.getUserSidebar();
@@ -83,13 +71,11 @@ const Shop = () => {
                     {SHOPS.map((shop, idx) => (
                         <S.NavigateText
                             key={shop.id}
-                            ref={(el) => (refs.current[idx] = el)}
-                            $active={selectedTap === idx}
+                            aria-pressed={selectedTap === idx}
                             onClick={() => setSelectedTap(idx)}>
                             {shop.name}
                         </S.NavigateText>
                     ))}
-                    <S.Underline $width={underline.width} $offset={underline.offset} />
                 </S.TabWrapper>
                 <S.Text style={{margin: "10px 0", textAlign: "left", width: "100%"}}>{SHOPS[selectedTap].description}</S.Text>
                 <S.HorizontalWrapper $jc={"space-between"} style={{width: "100%", padding: "10px 5px"}}>
@@ -118,7 +104,7 @@ const Shop = () => {
                             <S.VerticalWrapper $gap={"5px"}>
                                 <S.ItemImage src={item.imageUrl}/>
                                 <S.Text $size={"15px"} $weight={"700"} $color={item.shopCategoryId === 3 ? item.description : ""}>{item.name}</S.Text>
-                                <S.Text $size={"13px"} $color={"#878787"}>{item.description}</S.Text>
+                                <S.Text $size={"13px"} $color={"var(--color-text-secondary)"}>{item.description}</S.Text>
                             </S.VerticalWrapper>
                             <S.HorizontalWrapper $gap={"5px"} style={{marginTop: "10px"}}>
                                 {Array.from({ length: item.price }).map((_, idx) => (

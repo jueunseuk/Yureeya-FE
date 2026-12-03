@@ -1,3 +1,4 @@
+import { activateOnKey } from "@/common/basic/activateOnKey";
 import { useNavigate } from "react-router-dom";
 import * as S from "./styles";
 import { useRecoilState } from "recoil";
@@ -58,7 +59,7 @@ const ResetPassword = () => {
                     <S.InputField type="password" onChange={handleConfirmPasswordChange}/>
                 </S.InputArea>
             </S.VerticalWrapper>
-            <S.LoginNextButton disabled={!passwordPattern.test(password) || password !== confirmPassword} onClick={handleRequestResetpassword}>비밀번호 변경하기</S.LoginNextButton>
+            <S.LoginNextButton role="button" tabIndex={0} onKeyDown={activateOnKey} disabled={!passwordPattern.test(password) || password !== confirmPassword} onClick={handleRequestResetpassword}>비밀번호 변경하기</S.LoginNextButton>
             <S.SignupArea>
                 <S.NavigateText onClick={handleNavigateLogin}>처음으로 돌아가기</S.NavigateText>
                 <S.GuideText>|</S.GuideText>

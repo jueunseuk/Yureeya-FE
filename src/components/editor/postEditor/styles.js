@@ -1,3 +1,5 @@
+import { fieldControl } from "@/common/basic/FormControls";
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
@@ -9,6 +11,7 @@ export const Wrapper = styled.div`
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     justify-content: center;
     width: 100%;
@@ -30,19 +33,16 @@ export const Text = styled.div`
 `;
 
 export const Input = styled.input`
+    ${fieldControl}
     width: ${({$width}) => $width};
     height: ${({$height}) => $height};
-    outline: none;
-    border: 1px solid ${({$border}) => $border};
     padding: 8px 12px;
-    font-size: 16px;
     font-weight: 500;
 `;
 
 export const Select = styled.select`
+    ${fieldControl}
     padding: 4px;
-    font-size: 13px;
-    border: 1px solid #CCC;
     width: 180px;
 `;
 
@@ -61,14 +61,14 @@ export const Icon = styled.img`
 `;
 
 export const SubmitButton = styled.button`
+    ${buttonDensity}
     align-self: center;
     width: 80px;
-    height: 35px;
-    background-color: ${({ disabled }) => (disabled ? "#B8B8B8" : "#C6BC73")};
+    background-color: ${({ disabled }) => (disabled ? "var(--color-surface-secondary)" : "var(--color-primary)")};
     border: none;
     font-weight: 700;
     font-size: 16px;
-    color: white;
+    color: var(--color-on-primary);
     margin-top: 20px;
     cursor: ${({ disabled }) => (disabled ? "" : "pointer")};
 `;

@@ -1,12 +1,12 @@
+import { contentSurface } from "@/common/basic/contentStyles";
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
+    ${contentSurface}
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 20px;
 `;
 
 export const Title = styled.div`
@@ -14,7 +14,7 @@ export const Title = styled.div`
     justify-content: flex-start;
     align-items: center;
     width: 100%;
-    font-size: 16px;
+    font: var(--font-heading-2);
     font-weight: 600;
 `;
 
@@ -39,16 +39,18 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     gap: ${({$gap}) => $gap || "10px"};
     align-items: center;
 `;
 
 export const CalendarEditButton = styled.button`
+    ${buttonDensity}
     display: flex;
     gap: 10px;
     align-items: center;
@@ -56,10 +58,9 @@ export const CalendarEditButton = styled.button`
     font-size: 13px;
     font-weight: 700;
     width: 225px;
-    height: 30px;
-    border: 1px solid #E7E7E7;
-    background-color: white;
-    color: #C6BC73;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-primary);
     cursor: pointer;
     margin-top: 20px;
 `;

@@ -1,3 +1,4 @@
+import { TableRegion } from "@/common/basic/TableRegion";
 import * as C from "@/apis/complaint";
 import * as S from "./styles";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -68,7 +69,7 @@ const ComplaintBoard = () => {
         return (
             <>
                 {pages.map((pageNum) => (
-                    <S.PageButton $weight={page === pageNum ? "700" : "400"} $border={page === pageNum ? "1px" : "0px"} key={pageNum} onClick={() => handleClickPage(pageNum)}>
+                    <S.PageButton aria-current={page === pageNum ? "page" : undefined} key={pageNum} onClick={() => handleClickPage(pageNum)}>
                         {pageNum}
                     </S.PageButton>
                 ))}
@@ -130,41 +131,43 @@ const ComplaintBoard = () => {
                         </S.HorizontalWrapper>
                     </S.HorizontalWrapper>
                 </S.TableHeader>
-                <S.Table>
-                        <colgroup>
-                            <col style={{ width: "6%" }} />
-                            <col style={{ width: "10%" }} />
-                            <col style={{ width: "50%" }} />
-                            <col style={{ width: "10%" }} />
-                            <col style={{ width: "12%" }} />
-                            <col style={{ width: "12%" }} />
-                        </colgroup>
-                    <thead>
-                        <S.FirstRow>
-                            <S.Field>번호</S.Field>
-                            <S.Field>유형</S.Field>
-                            <S.Field>제목</S.Field>
-                            <S.Field $align={"left"}>작성자</S.Field>
-                            <S.Field>작성일</S.Field>
-                            <S.Field>처리 상태</S.Field>
-                        </S.FirstRow>
-                    </thead>
-                    <tbody>
-                        {complaintData.map((complaint, idx) => (
-                            <S.Row key={complaint.complaintId}>
-                                <S.Column>{complaintData.length-idx}</S.Column>
-                                <S.Column>{complaint.categoryKorean}</S.Column>
-                                <S.Column $align={"left"} onClick={() => {handleOpenComplaintProcessModal(complaint.complaintId); setSelectItem(complaint);}} style={{cursor: "pointer"}}>{complaint.title}</S.Column>
-                                <S.Column $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${complaint.userId}`)} style={{cursor: "pointer"}}>{complaint.nickname}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{formatDate(complaint.createdAt, 3)}</S.Column>
-                                <S.Column style={{padding: "0px 16px"}}>
-                                    <S.Text $size={"12px"} $weight={"700"} $color={getStatusAttribute(complaint.status).color} style={{backgroundColor:getStatusAttribute(complaint.status).bg, borderRadius: "5px", padding: "3px 0px"}}>{complaint.status}</S.Text>
-                                </S.Column>
-                            </S.Row>
-                        ))}
-                    </tbody>
-                </S.Table>
-                <S.PaginationArea>
+                <TableRegion>
+                    <S.Table>
+                            <colgroup>
+                                <col style={{ width: "6%" }} />
+                                <col style={{ width: "10%" }} />
+                                <col style={{ width: "50%" }} />
+                                <col style={{ width: "10%" }} />
+                                <col style={{ width: "12%" }} />
+                                <col style={{ width: "12%" }} />
+                            </colgroup>
+                        <thead>
+                            <S.FirstRow>
+                                <S.Field>번호</S.Field>
+                                <S.Field>유형</S.Field>
+                                <S.Field>제목</S.Field>
+                                <S.Field $align={"left"}>작성자</S.Field>
+                                <S.Field>작성일</S.Field>
+                                <S.Field>처리 상태</S.Field>
+                            </S.FirstRow>
+                        </thead>
+                        <tbody>
+                            {complaintData.map((complaint, idx) => (
+                                <S.Row key={complaint.complaintId}>
+                                    <S.Column>{complaintData.length-idx}</S.Column>
+                                    <S.Column>{complaint.categoryKorean}</S.Column>
+                                    <S.Column $align={"left"} onClick={() => {handleOpenComplaintProcessModal(complaint.complaintId); setSelectItem(complaint);}} style={{cursor: "pointer"}}>{complaint.title}</S.Column>
+                                    <S.Column $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${complaint.userId}`)} style={{cursor: "pointer"}}>{complaint.nickname}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(complaint.createdAt, 3)}</S.Column>
+                                    <S.Column style={{padding: "0px 16px"}}>
+                                        <S.Text $size={"12px"} $weight={"700"} $color={getStatusAttribute(complaint.status).color} style={{backgroundColor:getStatusAttribute(complaint.status).bg, borderRadius: "5px", padding: "3px 0px"}}>{complaint.status}</S.Text>
+                                    </S.Column>
+                                </S.Row>
+                            ))}
+                        </tbody>
+                    </S.Table>
+                </TableRegion>
+                <S.PaginationArea aria-label="목록 페이지">
                     {getPageComponent()}
                 </S.PaginationArea>
             </S.Wrapper>

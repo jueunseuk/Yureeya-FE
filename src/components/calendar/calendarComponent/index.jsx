@@ -85,7 +85,7 @@ const CalendarComponent = () => {
             case "UNIV" : return "#3F51B5"; // indigo
             case "FESTIVAL" : return "#2196F3"; // blue
             case "ANNIVERSARY" : return "#4CAF50"; // green
-            case "BIRTHDAY" : return "#C6BC73"; // signiture
+            case "BIRTHDAY" : return "var(--primary-700)"; // signiture
             case "RELEASE" : return "#FF3399"; // pink
             case "SALE" : return "#795548"; // brown
             case "ETC" : return "#999999ff"; // gray
@@ -131,7 +131,7 @@ const CalendarComponent = () => {
                         <S.Text $size={"13px"} $weight={"500"}>기념일</S.Text>
                     </S.Legend>
                     <S.Legend>
-                        <S.Circle $bg={"#C6BC73"} />
+                        <S.Circle $bg={"var(--color-primary)"} />
                         <S.Text $size={"13px"} $weight={"500"}>생일</S.Text>
                     </S.Legend>
                     <S.Legend>
@@ -150,7 +150,7 @@ const CalendarComponent = () => {
 
                 <S.CalendarWrapper>
                     <S.DayWrapper>
-                        <S.DayItem $color={"red"}>일</S.DayItem>
+                        <S.DayItem $color={"var(--color-danger-fg)"}>일</S.DayItem>
                         <S.DayItem>월</S.DayItem>
                         <S.DayItem>화</S.DayItem>
                         <S.DayItem>수</S.DayItem>
@@ -168,7 +168,7 @@ const CalendarComponent = () => {
                                                 year  === now.getFullYear();
 
                             return (
-                                <S.DateItem key={idx} $bg={value === 0 ? "#EEE" : isToday ? "#F4F3E9" : "white"} $border={isToday ? "2px" : "1px"} $hoverable={value !== 0}>
+                                <S.DateItem key={idx} $bg={value === 0 ? "var(--color-surface-secondary)" : isToday ? "var(--color-secondary-subtle)" : "var(--color-surface)"} $border={isToday ? "2px" : "1px"} $hoverable={value !== 0}>
                                     <S.Text $size="13px" $weight="700" $color={getColor(idx)}>{value || ""}</S.Text>
                                     <S.HorizontalWrapper $gap={"8px"} $align={"flex-start"} $justify={"flex-start"} style={{flexWrap: "wrap"}} className="date-content">
                                         {daySchedules.map(s => (

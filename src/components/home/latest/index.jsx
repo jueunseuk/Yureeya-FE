@@ -40,10 +40,10 @@ const LatestPost = () => {
         <>
             <S.Wrapper>
                 <S.TitleArea>
-                    <S.Text $size={"16px"} $weight={"600"}>최신글</S.Text>
-                    <S.Text $size={"12px"} style={{cursor: "pointer"}} onClick={() => navigate("/new")}>더보기</S.Text>
+                    <S.Text as="h2">최신글</S.Text>
+                    <S.Action type="button" onClick={() => navigate("/new")}>더보기</S.Action>
                 </S.TitleArea>
-                    <S.Table>
+                    <S.Table role="table">
                         <colgroup>
                             <col style={{width: "15%"}}/>
                             <col style={{width: "41%"}}/>
@@ -51,24 +51,24 @@ const LatestPost = () => {
                             <col style={{width: "12%"}}/>
                             <col style={{width: "15%"}}/>
                         </colgroup>
-                        <tbody>
+                        <tbody role="rowgroup">
                             {skeleton ?
                                 Array.from({ length: 15 }).map((_, index) => (
-                                    <S.Row key={index}>
-                                        <S.FirstColumn><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.FirstColumn>
-                                        <S.Column><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
-                                        <S.Column><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
-                                        <S.Column><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
-                                        <S.Column><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
+                                    <S.Row role="row" key={index}>
+                                        <S.FirstColumn role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.FirstColumn>
+                                        <S.Column role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
+                                        <S.Column role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
+                                        <S.Column role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
+                                        <S.Column role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
                                     </S.Row>
                                 ))
                                 : posts.slice(0, 15).map((post) => (
-                                <S.Row key={post.postId}>
-                                    <S.FirstColumn><S.Text onClick={() => navigate(`/${post.boardName}`)} style={{cursor: "pointer"}}>[{post.boardKorean}]</S.Text></S.FirstColumn>
-                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(post.boardName, post.postId, post.boardId)}><S.Text style={{cursor: "pointer"}}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.Text></S.Column>
-                                    <S.Column $align={"left"}><S.Text onClick={() => navigate(`/users/${post.userId}`)} style={{cursor: "pointer"}}>{post.userNickname}</S.Text></S.Column>
-                                    <S.Column><S.Text $color={"#878787"}>{formatDate(post.createdAt, 3)}</S.Text></S.Column>
-                                    <S.Column><S.Text $color={"#878787"}>{post.viewCnt}</S.Text></S.Column>
+                                <S.Row role="row" key={post.postId}>
+                                    <S.FirstColumn role="cell"><S.RowAction type="button" onClick={() => navigate(`/${post.boardName}`)}>[{post.boardKorean}]</S.RowAction></S.FirstColumn>
+                                    <S.Column role="cell" $align={"left"}><S.RowAction type="button" onClick={() => handleNavigatePost(post.boardName, post.postId, post.boardId)}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.RowAction></S.Column>
+                                    <S.Column role="cell" $align={"left"}><S.RowAction type="button" onClick={() => navigate(`/users/${post.userId}`)}>{post.userNickname}</S.RowAction></S.Column>
+                                    <S.Column role="cell"><S.Text $color={"var(--color-text-secondary)"}>{formatDate(post.createdAt, 3)}</S.Text></S.Column>
+                                    <S.Column role="cell"><S.Text $color={"var(--color-text-secondary)"}>{post.viewCnt}</S.Text></S.Column>
                                 </S.Row>
                             ))}
                         </tbody>

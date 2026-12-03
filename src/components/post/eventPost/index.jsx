@@ -181,22 +181,22 @@ const EventPost = () => {
                                 </S.HorizontalWrapper>
                                 <S.HorizontalWrapper title="조회수">
                                     <S.Icon src={view} $width={"10px"} $height={"10px"}/>
-                                    <S.Text $size={"12px"} $color={"#878787"} $weight={"600"}>{eventData.viewCnt}</S.Text>
+                                    <S.Text $size={"12px"} $color={"var(--color-text-secondary)"} $weight={"600"}>{eventData.viewCnt}</S.Text>
                                 </S.HorizontalWrapper>
                                 <S.HorizontalWrapper title="댓글 수">
                                     <S.Icon src={comments} $width={"10px"} $height={"10px"}/>
-                                    <S.Text $size={"12px"} $color={"#878787"} $weight={"600"}>{eventData.commentCnt}</S.Text>
+                                    <S.Text $size={"12px"} $color={"var(--color-text-secondary)"} $weight={"600"}>{eventData.commentCnt}</S.Text>
                                 </S.HorizontalWrapper>
                                 <S.HorizontalWrapper title="참여 가능 인원 수 또는 추첨 인원 수">
                                     <S.Icon src={max_user} $width={"12px"} $height={"12px"}/>
-                                    <S.Text $size={"12px"} $color={"#878787"} $weight={"600"}>{eventData.maxUser > 1000000 ? "∞" : eventData.maxUser}</S.Text>
+                                    <S.Text $size={"12px"} $color={"var(--color-text-secondary)"} $weight={"600"}>{eventData.maxUser > 1000000 ? "∞" : eventData.maxUser}</S.Text>
                                 </S.HorizontalWrapper>
                                 <S.HorizontalWrapper title="이벤트 마감 시각">
                                     <S.Icon src={clock} $width={"12px"} $height={"12px"}/>
-                                    <S.Text $size={"12px"} $color={"#878787"} $weight={"600"}>{formatDate(eventData.closedAt, 4)}</S.Text>
+                                    <S.Text $size={"12px"} $color={"var(--color-text-secondary)"} $weight={"600"}>{formatDate(eventData.closedAt, 4)}</S.Text>
                                 </S.HorizontalWrapper>
                                 <S.Icon src={ellipse} $width={"3px"} $height={"3px"}/>
-                                <S.Text $size={"12px"} $color={"#878787"} title="작성 시각">{formatDate(eventData.createdAt, 4)}</S.Text>
+                                <S.Text $size={"12px"} $color={"var(--color-text-secondary)"} title="작성 시각">{formatDate(eventData.createdAt, 4)}</S.Text>
                             </S.HorizontalWrapper>
                         </S.VerticalWrapper>
                         <S.Contour />
@@ -230,8 +230,8 @@ const EventPost = () => {
                             onClick={handleRemoveImage}
                         />
                     )}
-                    <S.Text $color={"#878787"} $size={"11px"}>댓글을 작성할 때는 커뮤니티 이용가이드의 댓글 작성 가이드라인을 참고해주세요.</S.Text>
-                    <S.Text $color={"#878787"} $size={"11px"}>이벤트 게시판의 댓글은 1인당 하나의 댓글만 등록할 수 있습니다.</S.Text>
+                    <S.Text $color={"var(--color-text-secondary)"} $size={"11px"}>댓글을 작성할 때는 커뮤니티 이용가이드의 댓글 작성 가이드라인을 참고해주세요.</S.Text>
+                    <S.Text $color={"var(--color-text-secondary)"} $size={"11px"}>이벤트 게시판의 댓글은 1인당 하나의 댓글만 등록할 수 있습니다.</S.Text>
                 </S.CommentInputArea>
                 <S.CommentList>
                     {commentData?.length > 0 ? (
@@ -243,7 +243,7 @@ const EventPost = () => {
                                     <S.HorizontalWrapper>
                                         <S.Text $size="14px" $weight="600">{c.nickname}</S.Text>
                                         <S.Text $size="12px" $color="#878787">{formatDate(c.createdAt, 3)}</S.Text>
-                                        {user.userId === c.userId && <S.Text $size={"12px"} $weight={"500"} $color={"red"} style={{cursor: "pointer"}} onClick={() => handleDeleteComment(c.eventCommentId)}>삭제</S.Text>}
+                                        {user.userId === c.userId && <S.Text $size={"12px"} $weight={"500"} $color={"var(--color-danger-fg)"} style={{cursor: "pointer"}} onClick={() => handleDeleteComment(c.eventCommentId)}>삭제</S.Text>}
                                     </S.HorizontalWrapper>
                                     {c.imageUrl && <BC.Image src={c.imageUrl} $w={"300px"} $h={"auto"} $fit={"cover"} onClick={() => handleImageFullScreen(c.imageUrl)} style={{cursor: "pointer"}}/>}
                                     <S.Text $size="13px" style={{textAlign: "left", whiteSpace: "pre-line"}}>{c.content}</S.Text>

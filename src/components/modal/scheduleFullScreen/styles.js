@@ -1,20 +1,11 @@
 import styled from "styled-components";
+import Modal, { ModalPanel } from "@/common/basic/Modal";
 
-export const Wrapper = styled.div`
-    position: fixed;   
-    top: 0;
-    left: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-    z-index: 999;
-`;
+export const Wrapper = Modal;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     width: 100%;
     gap: ${({$gap}) => $gap};
     align-items: ${({$ai}) => $ai || "center"};
@@ -27,19 +18,18 @@ export const VerticalWrapper = styled.div`
     gap: 15px;
     align-items: ${({$ai}) => $ai};
     justify-content: ${({$jc}) => $jc};
-    width: 500px;
+    width: min(100%, 500px);
 `;
 
-export const Content = styled.div`
+export const Content = styled(ModalPanel)`
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 30px;
-    width: 100%;
 `;
 
 export const Image = styled.img`
-    width: 500px;
+    width: min(100%, 500px);
     object-fit: contain;
 `;
 
@@ -74,9 +64,9 @@ export const NoImage = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #b7b7b7;
-    background-color: #eee;
-    width: 300px;
-    height: 300px;
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface-secondary);
+    width: min(100%, 300px);
+    aspect-ratio: 1;
     font-size: 18px;
 `;

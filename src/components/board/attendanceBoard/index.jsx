@@ -1,3 +1,4 @@
+import { TableRegion } from "@/common/basic/TableRegion";
 import * as A from "@/apis/attendance";
 import * as S from "./styles";
 import attendanceBlack from "@/assets/icon/attendance/attendance_black.svg";
@@ -105,60 +106,62 @@ const AttendanceBoard = () => {
                         <S.TextBox>#전주 대비 상승 : <S.Text $weight={"700"} $color={cntData.thisWeekCnt > cntData.beforeWeekCnt ? "blue" : "red"}>{cntData.thisWeekCnt > cntData.beforeWeekCnt ? `+${cntData.thisWeekCnt-cntData.beforeWeekCnt}명` : `${cntData.thisWeekCnt-cntData.beforeWeekCnt}명`}</S.Text></S.TextBox>
                     </S.HorizontalWrapper>
 
-                    <S.Table>
-                        <colgroup>
-                            <col style={{ width: "14.28%" }} />
-                            <col style={{ width: "14.28%" }} />
-                            <col style={{ width: "14.28%" }} />
-                            <col style={{ width: "14.28%" }} />
-                            <col style={{ width: "14.28%" }} />
-                            <col style={{ width: "14.28%" }} />
-                            <col style={{ width: "14.28%" }} />
-                        </colgroup>
-                        <thead>
-                            <S.Row style={{fontWeight: "700"}}>
-                                <S.Column $isToday={day === 0} $color={"red"}>일</S.Column>
-                                <S.Column $isToday={day === 1}>월</S.Column>
-                                <S.Column $isToday={day === 2}>화</S.Column>
-                                <S.Column $isToday={day === 3}>수</S.Column>
-                                <S.Column $isToday={day === 4}>목</S.Column>
-                                <S.Column $isToday={day === 5}>금</S.Column>
-                                <S.Column $isToday={day === 6} $color={"blue"}>토</S.Column>
-                            </S.Row>
-                        </thead>
-                        <tbody>
-                            <S.Row>
-                                <S.Column $isToday={day === 0}><S.TableBox>
-                                    <S.Text $color={"red"} $weight={"700"}>{date[0].getDate()}</S.Text>
-                                    <S.Text>{cntData.sunday !== 0 ? `${cntData.sunday}명` : ""}</S.Text>
-                                </S.TableBox></S.Column>
-                                <S.Column $isToday={day === 1}><S.TableBox>
-                                    <S.Text $weight={"700"}>{date[1].getDate()}</S.Text>
-                                    <S.Text>{cntData.monday !== 0 ? `${cntData.monday}명` : ""}</S.Text>
-                                </S.TableBox></S.Column>
-                                <S.Column $isToday={day === 2}><S.TableBox>
-                                    <S.Text $weight={"700"}>{date[2].getDate()}</S.Text>
-                                    <S.Text>{cntData.tuesday !== 0 ? `${cntData.tuesday}명` : ""}</S.Text>
-                                </S.TableBox></S.Column>
-                                <S.Column $isToday={day === 3}><S.TableBox>
-                                    <S.Text $weight={"700"}>{date[3].getDate()}</S.Text>
-                                    <S.Text>{cntData.wednesday !== 0 ? `${cntData.wednesday}명` : ""}</S.Text>
-                                </S.TableBox></S.Column>
-                                <S.Column $isToday={day === 4}><S.TableBox>
-                                    <S.Text $weight={"700"}>{date[4].getDate()}</S.Text>
-                                    <S.Text>{cntData.thursday !== 0 ? `${cntData.thursday}명` : ""}</S.Text>
-                                </S.TableBox></S.Column>
-                                <S.Column $isToday={day === 5}><S.TableBox>
-                                    <S.Text $weight={"700"}>{date[5].getDate()}</S.Text>
-                                    <S.Text>{cntData.friday !== 0 ? `${cntData.friday}명` : ""}</S.Text>
-                                </S.TableBox></S.Column>
-                                <S.Column $isToday={day === 6}><S.TableBox>
-                                    <S.Text $color={"blue"} $weight={"700"}>{date[6].getDate()}</S.Text>
-                                    <S.Text>{cntData.saturday !== 0 ? `${cntData.saturday}명` : ""}</S.Text>
-                                </S.TableBox></S.Column>
-                            </S.Row>
-                        </tbody>
-                    </S.Table>
+                    <TableRegion>
+                        <S.Table>
+                            <colgroup>
+                                <col style={{ width: "14.28%" }} />
+                                <col style={{ width: "14.28%" }} />
+                                <col style={{ width: "14.28%" }} />
+                                <col style={{ width: "14.28%" }} />
+                                <col style={{ width: "14.28%" }} />
+                                <col style={{ width: "14.28%" }} />
+                                <col style={{ width: "14.28%" }} />
+                            </colgroup>
+                            <thead>
+                                <S.Row style={{fontWeight: "700"}}>
+                                    <S.Column $isToday={day === 0} $color={"var(--color-danger-fg)"}>일</S.Column>
+                                    <S.Column $isToday={day === 1}>월</S.Column>
+                                    <S.Column $isToday={day === 2}>화</S.Column>
+                                    <S.Column $isToday={day === 3}>수</S.Column>
+                                    <S.Column $isToday={day === 4}>목</S.Column>
+                                    <S.Column $isToday={day === 5}>금</S.Column>
+                                    <S.Column $isToday={day === 6} $color={"blue"}>토</S.Column>
+                                </S.Row>
+                            </thead>
+                            <tbody>
+                                <S.Row>
+                                    <S.Column $isToday={day === 0}><S.TableBox>
+                                        <S.Text $color={"var(--color-danger-fg)"} $weight={"700"}>{date[0].getDate()}</S.Text>
+                                        <S.Text>{cntData.sunday !== 0 ? `${cntData.sunday}명` : ""}</S.Text>
+                                    </S.TableBox></S.Column>
+                                    <S.Column $isToday={day === 1}><S.TableBox>
+                                        <S.Text $weight={"700"}>{date[1].getDate()}</S.Text>
+                                        <S.Text>{cntData.monday !== 0 ? `${cntData.monday}명` : ""}</S.Text>
+                                    </S.TableBox></S.Column>
+                                    <S.Column $isToday={day === 2}><S.TableBox>
+                                        <S.Text $weight={"700"}>{date[2].getDate()}</S.Text>
+                                        <S.Text>{cntData.tuesday !== 0 ? `${cntData.tuesday}명` : ""}</S.Text>
+                                    </S.TableBox></S.Column>
+                                    <S.Column $isToday={day === 3}><S.TableBox>
+                                        <S.Text $weight={"700"}>{date[3].getDate()}</S.Text>
+                                        <S.Text>{cntData.wednesday !== 0 ? `${cntData.wednesday}명` : ""}</S.Text>
+                                    </S.TableBox></S.Column>
+                                    <S.Column $isToday={day === 4}><S.TableBox>
+                                        <S.Text $weight={"700"}>{date[4].getDate()}</S.Text>
+                                        <S.Text>{cntData.thursday !== 0 ? `${cntData.thursday}명` : ""}</S.Text>
+                                    </S.TableBox></S.Column>
+                                    <S.Column $isToday={day === 5}><S.TableBox>
+                                        <S.Text $weight={"700"}>{date[5].getDate()}</S.Text>
+                                        <S.Text>{cntData.friday !== 0 ? `${cntData.friday}명` : ""}</S.Text>
+                                    </S.TableBox></S.Column>
+                                    <S.Column $isToday={day === 6}><S.TableBox>
+                                        <S.Text $color={"blue"} $weight={"700"}>{date[6].getDate()}</S.Text>
+                                        <S.Text>{cntData.saturday !== 0 ? `${cntData.saturday}명` : ""}</S.Text>
+                                    </S.TableBox></S.Column>
+                                </S.Row>
+                            </tbody>
+                        </S.Table>
+                    </TableRegion>
 
                     <S.AttendanceArea>
                         <S.HorizontalWrapper style={{marginBottom: "5px", position: "relative"}}>
@@ -166,13 +169,13 @@ const AttendanceBoard = () => {
                             <S.InputField value={comment} onChange={(e) => setComment(e.target.value)} />
                             <S.AttendanceButton onClick={handleClickAttendance} disabled={comment.length < 5 || user.role === "GUEST"}>출석하기</S.AttendanceButton>
                         </S.HorizontalWrapper>
-                        <S.Text $color={"#878787"} $size={"11px"}>출석과 함께 하고 싶은 말을 남겨보세요! 매일 출석하면 경험치를 얻을 수 있습니다.</S.Text>
+                        <S.Text $color={"var(--color-text-secondary)"} $size={"11px"}>출석과 함께 하고 싶은 말을 남겨보세요! 매일 출석하면 경험치를 얻을 수 있습니다.</S.Text>
                     </S.AttendanceArea>
 
                     {attendances.length === 0 ? (
                         <S.NoAttendanceWrapper>
-                            <S.Text $color={"#878787"} $size={"16px"}>아직 출석한 사람이 없어요..</S.Text>
-                            <S.Text $color={"#878787"} $size={"16px"}>어서 첫번째 출석 도장을 찍어보세요!</S.Text>
+                            <S.Text $color={"var(--color-text-secondary)"} $size={"16px"}>아직 출석한 사람이 없어요..</S.Text>
+                            <S.Text $color={"var(--color-text-secondary)"} $size={"16px"}>어서 첫번째 출석 도장을 찍어보세요!</S.Text>
                         </S.NoAttendanceWrapper>
                     ) : (attendances.map((attendance, idx) => (
                         <S.AttendanceBlock key={idx}>
@@ -185,7 +188,7 @@ const AttendanceBoard = () => {
                                     </S.HorizontalWrapper>
                                     <S.HorizontalWrapper $gap={"5px"}>
                                         <S.IconArea src={clock} />
-                                        <S.Text $color={"#878787"} $size={"12px"}>{formatDate(attendance.createdAt, 6)}</S.Text>
+                                        <S.Text $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(attendance.createdAt, 6)}</S.Text>
                                     </S.HorizontalWrapper>
                                     <S.HorizontalWrapper $gap={"5px"}>
                                         <S.IconArea src={attendanceBlack} />

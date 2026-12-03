@@ -52,11 +52,11 @@ const RankingSummary = () => {
 
     const getBackground = (priority) => {
         if(priority === 1) {
-            return "linear-gradient(-90deg, #FFD700, #fffaddff)";
+            return "var(--color-secondary-subtle)";
         } else if(priority === 2) {
-            return "linear-gradient(-90deg, #C0C0C0, #fafafaff)";
+            return "var(--color-surface-secondary)";
         } else {
-            return "linear-gradient(-90deg, #CD7F32, #fff3dfff)";
+            return "var(--color-primary-subtle)";
         }
     };
 
@@ -73,10 +73,10 @@ const RankingSummary = () => {
     return (
         <>
             <S.Wrapper>
-                <BC.HorizontalWrapper $jc={"space-between"} $ai={"center"} style={{borderBottom: "2px solid black", padding: "2px 10px"}}>
-                    <BC.Text $size={"16px"} $weight={"600"}>커뮤니티 랭킹</BC.Text>
-                    <BC.Text $size={"12px"} style={{cursor: "pointer"}} onClick={handleNavigateRanking}>더보기</BC.Text>
-                </BC.HorizontalWrapper>
+                <S.TitleArea>
+                    <h2>커뮤니티 랭킹</h2>
+                    <S.More type="button" onClick={handleNavigateRanking}>더보기</S.More>
+                </S.TitleArea>
                 <BC.HorizontalWrapper $jc={"flex-start"} $gap={"10px"} style={{overflowX: "auto"}}>
                     <BC.VerticalWrapper $jc={"flex-start"} $gap={"7px"} style={{width: "220px", height: "150px", marginTop: "5px"}}>
                         <BC.Text $size={"15px"} $weight={"600"} style={{margin: "3px"}}>출석</BC.Text>

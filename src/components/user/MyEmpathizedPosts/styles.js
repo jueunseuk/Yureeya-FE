@@ -1,16 +1,18 @@
+import { contentSurface } from "@/common/basic/contentStyles";
+import { Pagination } from "@/common/basic/NavigationControls";
+import { PageButton as SharedPageButton } from "@/common/basic/NavigationControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
+    ${contentSurface}
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 20px;
 `;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$jc}) => $jc || "center"};
     align-items: ${({$ai}) => $ai || "center"};
     gap: ${({$gap}) => $gap};
@@ -28,7 +30,7 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.div`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const Title = styled.div`
@@ -36,7 +38,7 @@ export const Title = styled.div`
     justify-content: flex-start;
     align-items: center;
     width: 100%;
-    font-size: 16px;
+    font: var(--font-heading-2);
     font-weight: 600;
 `;
 
@@ -51,6 +53,7 @@ export const Description = styled.div`
 
 export const TableHeader = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     width: 100%;
     height: 20px;
@@ -64,6 +67,7 @@ export const TextArea = styled.div`
 
 export const SortArea = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 5px;
@@ -88,18 +92,18 @@ export const Comment = styled.span`
     padding: 1px 4px;
     margin-left: 5px;
     font-size: 10px;
-    color: red;
-    border: 1px solid #B7B7B7;
-    border-radius: 5px;
+    color: var(--color-danger-fg);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
 `;
 
 export const FirstRow = styled.tr`
-    border-top: 1px solid black;
-    border-bottom: 1px solid #878787;
+    border-top: 1px solid var(--color-border-strong);
+    border-bottom: 1px solid var(--color-border-strong);
 `;
 
 export const Row = styled.tr`
-    border-bottom: 1px solid #B8B8B8;
+    border-bottom: 1px solid var(--color-divider);
     width: 100%;
 
     &:hover {
@@ -118,42 +122,19 @@ export const Column = styled.td`
     max-width: 350px;
     padding: 8px;
     text-align: ${({$align}) => $align || "center"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
     overflow-x: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 
-    &: hover {
+    &:hover {
         cursor: pointer;
     }
 `;
 
-export const PaginationArea = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    width: 590px;
-    gap: 10px;
-    font-size: 12px;
-    margin-top: 20px;
-`;
+export const PaginationArea = Pagination;
 
-export const PageButton = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    border: ${({$border}) => $border || "0px"} solid #C6BC73;
-    color: #C6BC73;
-    font-weight: ${({$weight}) => $weight || "400"};
-
-    &:hover {
-        text-decoration: underline;
-    }
-`;
+export const PageButton = SharedPageButton;
 
 export const Icon = styled.img.attrs((props) => {
     src: props.src

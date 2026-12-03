@@ -29,7 +29,7 @@ const ChatModal = ({onClose}) => {
         <S.Wrapper>
             {selectTab !== "plus" && (
                 <BC.VerticalWrapper>
-                    <BC.HorizontalWrapper $jc={"space-between"} $ai={"center"} style={{width: "100%", padding: "10px", borderBottom: "1px solid #ddd"}}>
+                    <BC.HorizontalWrapper $jc={"space-between"} $ai={"center"} style={{width: "100%", padding: "10px", borderBottom: "1px solid var(--color-border)"}}>
                         <S.CancelIcon src={cancel} style={{visibility: "hidden"}}/>
                         <BC.Icon $h={"20px"} src={logo_text} />
                         <S.CancelIcon src={cancel} onClick={onClose} />
@@ -39,28 +39,28 @@ const ChatModal = ({onClose}) => {
             
             {getChatModalComponent()}
 
-            <BC.HorizontalWrapper style={{width: "100%", borderTop: "1px solid #ddd", boxShadow: "0 0px 10px rgba(0, 0, 0, 0.1)"}}>
-                <S.NavItem $gap={"10px"} $bg={selectTab === "plus" ? "#f0f0f0" : ""}
+            <BC.HorizontalWrapper style={{width: "100%", borderTop: "1px solid var(--color-border)", boxShadow: "0 0px 10px rgba(0, 0, 0, 0.1)"}}>
+                <S.NavItem aria-pressed={selectTab === "plus"}
                     onClick={() => setSelectTab("plus")}
-                    title="채팅 그룹 만들기"
+                    title="채팅 그룹 만들기" aria-label="채팅 그룹 만들기"
                     >
                     <BC.Icon src={plus} $w={"18px"}/>
                 </S.NavItem>
-                <S.NavItem $gap={"5px"} $bg={selectTab === "messages" ? "#f0f0f0" : ""}
+                <S.NavItem aria-pressed={selectTab === "messages"}
                     onClick={() => setSelectTab("messages")}
-                    title="내가 참여중인 그룹"
+                    title="내가 참여중인 그룹" aria-label="내가 참여중인 그룹"
                     >
                     <BC.Icon src={messageIcon} $w={"18px"}/>
                 </S.NavItem>
-                <S.NavItem $gap={"5px"} $bg={selectTab === "search" ? "#f0f0f0" : ""}
+                <S.NavItem aria-pressed={selectTab === "search"}
                     onClick={() => setSelectTab("search")}
-                    title="다른 채팅 둘러보기"
+                    title="다른 채팅 둘러보기" aria-label="다른 채팅 둘러보기"
                     >
                     <BC.Icon src={search} $w={"18px"}/>
                 </S.NavItem>
-                <S.NavItem $gap={"10px"} $bg={selectTab === "friends" ? "#f0f0f0" : ""}
+                <S.NavItem aria-pressed={selectTab === "friends"}
                     onClick={() => setSelectTab("friends")}
-                    title="채팅 가능한 유저 목록"
+                    title="채팅 가능한 유저 목록" aria-label="채팅 가능한 유저 목록"
                 >
                     <BC.Icon src={friendIcon} $w={"18px"}/>
                 </S.NavItem>

@@ -13,6 +13,7 @@ export const Wrapper = styled.div`
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$jc}) => $jc || "center"};
     align-items: ${({$ai}) => $ai || "center"};
     gap: ${({$gap}) => $gap};
@@ -31,7 +32,7 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.div`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const Icon = styled.img.attrs((props) => {
@@ -55,7 +56,7 @@ export const EmptyGraphWrapper = styled.div`
     align-items: center;
     font-size: 15px;
     font-weight: 600;
-    color: #cacacaff;
+    color: var(--color-text-muted);
 `;
 
 export const FieldWrapper = styled.div`
@@ -64,11 +65,11 @@ export const FieldWrapper = styled.div`
     align-items: center;
     width: 100%;
     padding: 5px 8px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     transition: all 0.2s ease-in-out;
     
-    &: hover {
+    &:hover {
         scale: 1.01;
-        background-color: #f1f1f1ff;
+        background-color: var(--color-surface-hover);
     }
 `;

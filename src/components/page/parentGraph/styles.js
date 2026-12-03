@@ -12,6 +12,7 @@ export const Wrapper = styled.div`
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$jc}) => $jc || "center"};
     align-items: ${({$ai}) => $ai || "center"};
     gap: ${({$gap}) => $gap};
@@ -30,34 +31,7 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.div`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
-export const TabWrapper = styled.div`
-    position: relative;
-    display: flex;
-    border-bottom: 1px solid #cacaca;
-    width: 100%;
-`;
-
-export const NavigateText = styled.div`
-    text-align: center;
-    font-size: 14px;
-    font-weight: ${({ $active }) => ($active ? "600" : "400")};
-    padding: 10px 25px;
-    cursor: pointer;
-    color: ${({ $active }) => ($active ? "black" : "#666")};
-    background-color: ${({ $active }) => ($active ? "#f6f6f6" : "white")};
-    border-top-left-radius: 7px;
-    border-top-right-radius: 7px;
-`;
-
-export const Underline = styled.div`
-    position: absolute;
-    bottom: 0;
-    height: 2px;
-    width: ${({ $width }) => $width}px;
-    background: black;
-    transition: transform 0.3s ease;
-    transform: translateX(${({ $offset }) => $offset}px);
-`;
+export { TabList as TabWrapper, Tab as NavigateText } from "@/common/basic/NavigationControls";

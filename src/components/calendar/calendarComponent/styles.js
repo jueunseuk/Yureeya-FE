@@ -12,6 +12,7 @@ export const Wrapper = styled.div`
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     width: 100%;
     gap: ${({$gap}) => $gap};
     align-items: ${({$align}) => $align || "center"};
@@ -30,7 +31,7 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const Legend = styled.div`
@@ -42,7 +43,7 @@ export const Legend = styled.div`
 export const CalendarWrapper = styled.div`
     display: flex;
     flex-direction: column;
-    width: 800px;
+    width: min(100%, 800px);
 `;
 
 export const DayWrapper = styled.div`
@@ -59,10 +60,10 @@ export const DayItem = styled.div`
     font-size: 13px;
     font-weight: 700;
     width: 110px;
-    border: 2px solid black;
-    border-radius: 5px;
+    border: 2px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
     padding: 8px;
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const DateWrapper = styled.div`
@@ -83,7 +84,7 @@ export const DateItem = styled.div`
     width: 110px;
     min-height: 120px;
     border: ${({$border}) => $border} black solid;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     padding: 8px;
     background-color: ${({$bg}) => $bg || ""};
     transition: transform 0.1s ease, box-shadow 0.2s ease;
@@ -101,7 +102,7 @@ export const DateItem = styled.div`
         }
 
         &:hover .date-content {
-            color: black;
+            color: var(--color-text-primary);
             flex-direction: column;
             gap: 5px;
         }
@@ -125,6 +126,6 @@ export const Circle = styled.div`
     width: 6px;
     min-width: 6px;
     height: 12px;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     background-color: ${({$bg}) => $bg};
 `;
