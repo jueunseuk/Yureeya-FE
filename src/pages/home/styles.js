@@ -8,14 +8,6 @@ export const Journal = styled.div`
     min-inline-size: 0;
 `;
 
-export const Notice = styled.div`
-    border-block-start: 2px solid var(--color-primary);
-    background: var(--color-surface);
-    padding-inline: var(--spacing-3);
-
-    ${media.tablet} { padding-inline: var(--spacing-4); }
-`;
-
 export const Feed = styled.div`
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -35,7 +27,6 @@ export const CommunityRail = styled.aside`
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: var(--spacing-3);
-    background: var(--color-secondary-subtle);
 
     ${media.mobile} {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -54,13 +45,13 @@ export const Music = styled.section`
     gap: var(--spacing-3);
     min-inline-size: 0;
     padding-block-start: var(--spacing-4);
-    border-block-start: 2px solid var(--color-primary);
 `;
 
 export const MusicSpread = styled.div`
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-4);
+    align-items: flex-end;
 
     ${media.tablet} { grid-template-columns: minmax(0, 1.6fr) minmax(14rem, 1fr); }
 `;

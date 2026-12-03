@@ -19,7 +19,7 @@ const Home = () => {
 
     return (
         <S.Journal>
-            <S.Notice><AnnouncementSummary /></S.Notice>
+            <AnnouncementSummary />
             <S.Feed>
                 <LatestPost />
                 <S.CommunityRail aria-label="일정과 응원">
@@ -30,7 +30,6 @@ const Home = () => {
 
             <GallerySummary />
             <S.Music aria-labelledby="home-music">
-                <h2 id="home-music" className="typo-heading-2">유리의 음악</h2>
                 <S.MusicSpread>
                     <YoutubeComponent />
                     <S.ArchiveRail>
