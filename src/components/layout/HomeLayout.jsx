@@ -164,7 +164,9 @@ const MenuContent = styled.div`
 `;
 
 const Account = styled.div`
-    ${media.desktop} { order: 2; }
+    min-inline-size: 0;
+    padding-block-end: var(--spacing-3);
+    border-block-end: 1px solid var(--color-divider);
 `;
 
 const Statistics = styled.details`

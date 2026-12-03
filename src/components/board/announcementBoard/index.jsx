@@ -1,3 +1,4 @@
+import { activateOnKey } from "@/common/basic/activateOnKey";
 import { TableRegion } from "@/common/basic/TableRegion";
 import * as A from "@/apis/announcement";
 import * as S from "./styles";
@@ -86,8 +87,8 @@ const AnnouncementBoard = () => {
                         <S.Text $size={"11px"}>개의 글</S.Text>
                     </S.TextArea>
                 </S.TableHeader>
-                <TableRegion>
-                    <S.Table>
+                <TableRegion aria-label="공지사항 목록" $minWidth="31rem">
+                    <S.Table data-table-interactive="">
                             <colgroup>
                                 <col style={{ width: "70px" }} />
                                 <col style={{ width: "110px" }} />
@@ -98,33 +99,33 @@ const AnnouncementBoard = () => {
                             </colgroup>
                         <thead>
                             <S.FirstRow>
-                                <S.Field>번호</S.Field>
-                                <S.Field>유형</S.Field>
-                                <S.Field>제목</S.Field>
-                                <S.Field $align={"left"}>작성자</S.Field>
-                                <S.Field>작성일</S.Field>
-                                <S.Field>조회수</S.Field>
+                                <S.Field scope="col" data-numeric="">번호</S.Field>
+                                <S.Field scope="col">유형</S.Field>
+                                <S.Field scope="col">제목</S.Field>
+                                <S.Field scope="col" $align={"left"}>작성자</S.Field>
+                                <S.Field scope="col">작성일</S.Field>
+                                <S.Field scope="col" data-numeric="">조회수</S.Field>
                             </S.FirstRow>
                         </thead>
                         <tbody>
                             {fixedData.map((announcement, idx) => (
                                 <S.Row key={announcement.announcementId} $fixed={true}>
-                                    <S.Column>{announcement.announcementId}</S.Column>
+                                    <S.Column data-numeric="">{announcement.announcementId}</S.Column>
                                     <S.Column>[ {announcement.name} ]</S.Column>
-                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(announcement.announcementId)} style={{cursor: "pointer"}}>{announcement.title}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} onClick={() => handleNavigatePost(announcement.announcementId)} style={{cursor: "pointer"}}>{announcement.title}</S.Column>
                                     <S.Column $align={"left"} $size={"12px"} style={{cursor: "pointer"}}>{announcement.nickname}</S.Column>
                                     <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(announcement.createdAt, 3)}</S.Column>
-                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{announcement.viewCnt}</S.Column>
+                                    <S.Column data-numeric="" $color={"var(--color-text-secondary)"} $size={"12px"}>{announcement.viewCnt}</S.Column>
                                 </S.Row>
                             ))}
                             {announcementData.map((announcement, idx) => (
                                 <S.Row key={announcement.announcementId}>
-                                    <S.Column>{announcement.announcementId}</S.Column>
+                                    <S.Column data-numeric="">{announcement.announcementId}</S.Column>
                                     <S.Column>[ {announcement.name} ]</S.Column>
-                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(announcement.announcementId)} style={{cursor: "pointer"}}>{announcement.title}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} onClick={() => handleNavigatePost(announcement.announcementId)} style={{cursor: "pointer"}}>{announcement.title}</S.Column>
                                     <S.Column $align={"left"} $size={"12px"} style={{cursor: "pointer"}}>{announcement.nickname}</S.Column>
                                     <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(announcement.createdAt, 3)}</S.Column>
-                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{announcement.viewCnt}</S.Column>
+                                    <S.Column data-numeric="" $color={"var(--color-text-secondary)"} $size={"12px"}>{announcement.viewCnt}</S.Column>
                                 </S.Row>
                             ))}
                         </tbody>

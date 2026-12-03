@@ -1,3 +1,4 @@
+import { activateOnKey } from "@/common/basic/activateOnKey";
 import { TableRegion } from "@/common/basic/TableRegion";
 import * as P from "@/apis/post";
 import * as C from "@/apis/comment"
@@ -366,8 +367,8 @@ const BasicPost = () => {
 
             <BC.VerticalWrapper $ai={"flex-start"}>
                 <BC.Text $size={"15px"} $weight={"600"}><BC.Text $size={"15px"} $weight={"600"} $color={"var(--color-primary)"} style={{display: "inline"}}>{boardInfo.label}</BC.Text>의 다른 글</BC.Text>
-                <TableRegion>
-                    <S.Table>
+                <TableRegion aria-label="관련 게시글" $minWidth="33rem">
+                    <S.Table data-table-density="compact" data-table-interactive="">
                         <colgroup>
                             <col style={{ width: "80px" }} />
                             <col style={{ width: "400px" }} />
@@ -378,23 +379,23 @@ const BasicPost = () => {
                         </colgroup>
                         <thead>
                             <S.FirstRow>
-                                <S.Field>번호</S.Field>
-                                <S.Field>제목</S.Field>
-                                <S.Field $align={"left"}>작성자</S.Field>
-                                <S.Field>작성일</S.Field>
-                                <S.Field>조회</S.Field>
-                                <S.Field>추천</S.Field>
+                                <S.Field scope="col" data-numeric="">번호</S.Field>
+                                <S.Field scope="col">제목</S.Field>
+                                <S.Field scope="col" $align={"left"}>작성자</S.Field>
+                                <S.Field scope="col">작성일</S.Field>
+                                <S.Field scope="col" data-numeric="">조회</S.Field>
+                                <S.Field scope="col" data-numeric="">추천</S.Field>
                             </S.FirstRow>
                         </thead>
                         <tbody>
                             {recommendPostData.map((post) => (
                                 <S.Row key={post.postId} $bg={postData.postId === post.postId ? "var(--color-secondary-subtle)" : ""} >
-                                    <S.Column>{post.postId}</S.Column>
-                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(post.postId)} style={{cursor: "pointer"}}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.Column>
-                                    <S.Column $align={"left"} $size={"12px"} style={{cursor: "pointer"}} onClick={() => navigate(`/users/${post.userId}`)}>{post.userNickname}</S.Column>
+                                    <S.Column data-numeric="">{post.postId}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} onClick={() => handleNavigatePost(post.postId)} style={{cursor: "pointer"}}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} $size={"12px"} style={{cursor: "pointer"}} onClick={() => navigate(`/users/${post.userId}`)}>{post.userNickname}</S.Column>
                                     <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(post.createdAt, 3)}</S.Column>
-                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{post.viewCnt}</S.Column>
-                                    <S.Column $color={getEmpathyColor(post.empathyCnt)}>{post.empathyCnt}</S.Column>
+                                    <S.Column data-numeric="" $color={"var(--color-text-secondary)"} $size={"12px"}>{post.viewCnt}</S.Column>
+                                    <S.Column data-numeric="" $color={getEmpathyColor(post.empathyCnt)}>{post.empathyCnt}</S.Column>
                                 </S.Row>
                             ))}
                         </tbody>

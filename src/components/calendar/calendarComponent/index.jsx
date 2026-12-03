@@ -1,3 +1,5 @@
+import { TableRow } from "@/common/basic/TableStyles";
+import { TableRegion } from "@/common/basic/TableRegion";
 import * as C from "@/apis/calendar";
 import * as S from "./styles";
 import { useEffect, useState } from "react";
@@ -13,6 +15,7 @@ const CalendarComponent = () => {
     const [date, setDate] = useState(now.getDate());
     const [day, setDay] = useState(now.getDay());
     const [array, setArray] = useState([]);
+    const weeks = Array.from({ length: Math.ceil(array.length / 7) }, (_, row) => Array.from({ length: 7 }, (_, column) => array[row * 7 + column] ?? 0));
     const [scheduleMap, setScheduleMap] = useState({});
     const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
     const [selectedSchedule, setSelectedSchedule] = useState({});
@@ -69,11 +72,11 @@ const CalendarComponent = () => {
 
     const getColor = (e) => {
         if(e % 7 === 0) {
-            return "red";
+            return "var(--color-danger-fg)";
         } else if(e % 7 === 6) {
-            return "blue";
+            return "var(--color-information-fg)";
         } else {
-            return "black";
+            return "var(--color-text-primary)";
         }
     };
 
@@ -99,13 +102,13 @@ const CalendarComponent = () => {
     return (
         <>
             <S.Wrapper>
-                <S.HorizontalWrapper $gap={"120px"}>
-                    <S.Text $size={"28px"} $weight={"200"} style={{cursor: "pointer", userSelect: "none"}} onMouseDown={() => handleCurrentMonthValue(-1)}>&lt;</S.Text>
-                    <S.Text $size={"28px"} $weight={"700"} style={{width: "140px", textAlign: "center"}}>{`${year} . ${formatMonth}`}</S.Text>
-                    <S.Text $size={"28px"} $weight={"200"} style={{cursor: "pointer", userSelect: "none"}} onMouseDown={() => handleCurrentMonthValue(1)}>&gt;</S.Text>
-                </S.HorizontalWrapper>
+                <S.MonthHeader>
+                    <S.MonthButton aria-label="이전 달" onClick={() => handleCurrentMonthValue(-1)}>‹</S.MonthButton>
+                    <S.MonthLabel aria-live="polite">{year} . {formatMonth}</S.MonthLabel>
+                    <S.MonthButton aria-label="다음 달" onClick={() => handleCurrentMonthValue(1)}>›</S.MonthButton>
+                </S.MonthHeader>
 
-                <S.HorizontalWrapper $gap={"10px"} $justify={"flex-end"} style={{marginTop: "25px", marginBottom: "10px", padding: "0 13px"}}>
+                <S.HorizontalWrapper $gap={"10px"} $justify={"flex-end"} style={{marginBlock: "var(--spacing-3)", paddingInline: "var(--spacing-2)"}}>
                     <S.Legend>
                         <S.Circle $bg={"#F44336"} />
                         <S.Text $size={"13px"} $weight={"500"}>방송</S.Text>
@@ -148,41 +151,45 @@ const CalendarComponent = () => {
                     </S.Legend>
                 </S.HorizontalWrapper>
 
-                <S.CalendarWrapper>
-                    <S.DayWrapper>
-                        <S.DayItem $color={"var(--color-danger-fg)"}>일</S.DayItem>
-                        <S.DayItem>월</S.DayItem>
-                        <S.DayItem>화</S.DayItem>
-                        <S.DayItem>수</S.DayItem>
-                        <S.DayItem>목</S.DayItem>
-                        <S.DayItem>금</S.DayItem>
-                        <S.DayItem $color={"blue"}>토</S.DayItem>
-                    </S.DayWrapper>
-
-                    {isScheduleModalOpen && <ScheduleFullScreen onClose={() => setIsScheduleModalOpen(false)} selectedSchedule={selectedSchedule}/>}
-                    <S.DateWrapper>
-                        {array.map((value, idx) => {
-                            const daySchedules = scheduleMap[value] || [];
-                            const isToday      = value === now.getDate() &&
-                                                month === now.getMonth() + 1 &&
-                                                year  === now.getFullYear();
-
-                            return (
-                                <S.DateItem key={idx} $bg={value === 0 ? "var(--color-surface-secondary)" : isToday ? "var(--color-secondary-subtle)" : "var(--color-surface)"} $border={isToday ? "2px" : "1px"} $hoverable={value !== 0}>
-                                    <S.Text $size="13px" $weight="700" $color={getColor(idx)}>{value || ""}</S.Text>
-                                    <S.HorizontalWrapper $gap={"8px"} $align={"flex-start"} $justify={"flex-start"} style={{flexWrap: "wrap"}} className="date-content">
-                                        {daySchedules.map(s => (
-                                            <S.ScheduleWrapper key={s.calendarId} onClick={() => {setSelectedSchedule(s); setIsScheduleModalOpen(true);}} >
-                                                <S.Circle $bg={getScheduleColor(s.type)}/>
-                                                <S.Text $size="10px" $weight="700" className="calendar-text" title={s.description}>{s.title}</S.Text>
-                                            </S.ScheduleWrapper>
-                                        ))}
-                                    </S.HorizontalWrapper>
-                                </S.DateItem>
-                            );
-                        })}
-                    </S.DateWrapper>
-                </S.CalendarWrapper>
+                {isScheduleModalOpen && <ScheduleFullScreen onClose={() => setIsScheduleModalOpen(false)} selectedSchedule={selectedSchedule} />}
+                <TableRegion $minWidth="35rem" aria-label="월간 일정">
+                    <S.CalendarTable data-table-density="compact" aria-label={`${year}년 ${month}월 일정`}>
+                        <thead>
+                            <TableRow>
+                                <S.DayItem scope="col" $color="var(--color-danger-fg)">일</S.DayItem>
+                                <S.DayItem scope="col">월</S.DayItem>
+                                <S.DayItem scope="col">화</S.DayItem>
+                                <S.DayItem scope="col">수</S.DayItem>
+                                <S.DayItem scope="col">목</S.DayItem>
+                                <S.DayItem scope="col">금</S.DayItem>
+                                <S.DayItem scope="col" $color="var(--color-information-fg)">토</S.DayItem>
+                            </TableRow>
+                        </thead>
+                        <tbody>
+                            {weeks.map((week, row) => (
+                                <TableRow key={row}>
+                                    {week.map((value, column) => {
+                                        const daySchedules = scheduleMap[value] || [];
+                                        const isToday = value === now.getDate() && month === now.getMonth() + 1 && year === now.getFullYear();
+                                        return (
+                                            <S.DateItem key={column} $bg={value === 0 ? "var(--color-surface-secondary)" : isToday ? "var(--color-secondary-subtle)" : "var(--color-surface)"} aria-current={isToday ? "date" : undefined}>
+                                                <S.Text $size="13px" $weight="700" $color={getColor(column)}>{value || ""}</S.Text>
+                                                <S.DaySchedules>
+                                                    {daySchedules.map((s) => (
+                                                        <S.ScheduleWrapper key={s.calendarId} onClick={() => {setSelectedSchedule(s); setIsScheduleModalOpen(true);}}>
+                                                            <S.Circle $bg={getScheduleColor(s.type)} />
+                                                            <span title={s.description}>{s.title}</span>
+                                                        </S.ScheduleWrapper>
+                                                    ))}
+                                                </S.DaySchedules>
+                                            </S.DateItem>
+                                        );
+                                    })}
+                                </TableRow>
+                            ))}
+                        </tbody>
+                    </S.CalendarTable>
+                </TableRegion>
             </S.Wrapper>
         </>
     )

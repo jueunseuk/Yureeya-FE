@@ -1,3 +1,4 @@
+import { activateOnKey } from "@/common/basic/activateOnKey";
 import { TableRegion } from "@/common/basic/TableRegion";
 import * as Q from "@/apis/qna.js";
 import * as S from "./styles";
@@ -124,8 +125,8 @@ const QnABoard = () => {
                         </S.HorizontalWrapper>
                     </S.HorizontalWrapper>
                 </S.TableHeader>
-                <TableRegion>
-                    <S.Table>
+                <TableRegion aria-label="질문 목록" $minWidth="35rem">
+                    <S.Table data-table-interactive="">
                             <colgroup>
                                 <col style={{ width: "5%" }} />
                                 <col style={{ width: "10%" }} />
@@ -136,21 +137,21 @@ const QnABoard = () => {
                             </colgroup>
                         <thead>
                             <S.FirstRow>
-                                <S.Field>번호</S.Field>
-                                <S.Field>모래알</S.Field>
-                                <S.Field>제목</S.Field>
-                                <S.Field $align={"left"}>작성자</S.Field>
-                                <S.Field>작성일</S.Field>
-                                <S.Field>상태</S.Field>
+                                <S.Field scope="col" data-numeric="">번호</S.Field>
+                                <S.Field scope="col">모래알</S.Field>
+                                <S.Field scope="col">제목</S.Field>
+                                <S.Field scope="col" $align={"left"}>작성자</S.Field>
+                                <S.Field scope="col">작성일</S.Field>
+                                <S.Field scope="col">상태</S.Field>
                             </S.FirstRow>
                         </thead>
                         <tbody>
                             {questionData?.map((q) => (
                                 <S.Row key={q.questionId}>
-                                    <S.Column>{q.questionId}</S.Column>
+                                    <S.Column data-numeric="">{q.questionId}</S.Column>
                                     <S.Column>{q.sandCnt}</S.Column>
-                                    <S.Column $align={"left"} style={{cursor: "pointer"}} onClick={() => handleClickQuestion(q)}>{q.title}</S.Column>
-                                    <S.Column $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${q.userId}`)} style={{cursor: "pointer"}}>{q.user.nickname}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} style={{cursor: "pointer"}} onClick={() => handleClickQuestion(q)}>{q.title}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${q.userId}`)} style={{cursor: "pointer"}}>{q.user.nickname}</S.Column>
                                     <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(q.createdAt, 3)}</S.Column>
                                     <S.Column style={{padding: "0px 16px"}}>
                                         <S.Text $size={"12px"} $weight={"700"} $color={getStatusAttribute(q.status).color} style={{backgroundColor:getStatusAttribute(q.status).bg, borderRadius: "5px", padding: "3px 0px"}}>{q.status}</S.Text>

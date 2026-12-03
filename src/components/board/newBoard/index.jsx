@@ -81,15 +81,15 @@ const NewBoard = () => {
                         <S.Sort onClick={() => handleClickSort("viewCnt")} $weight={sort === "viewCnt" ? 700 : ""}>조회순</S.Sort>
                     </S.SortArea>
                 </S.TableHeader>
-                <S.Table role="table">
+                <S.Table data-table-interactive="" role="table">
                     <thead role="rowgroup">
                         <S.FirstRow role="row">
                             <S.Field scope="col">게시판</S.Field>
                             <S.Field scope="col">제목</S.Field>
                             <S.Field scope="col" $align={"left"}>작성자</S.Field>
                             <S.Field scope="col">작성일</S.Field>
-                            <S.Field scope="col">조회</S.Field>
-                            <S.Field scope="col">추천</S.Field>
+                            <S.Field data-numeric="" scope="col">조회</S.Field>
+                            <S.Field data-numeric="" scope="col">추천</S.Field>
                         </S.FirstRow>
                     </thead>
                     <tbody role="rowgroup">
@@ -99,8 +99,8 @@ const NewBoard = () => {
                                 <S.Column role="cell" data-field="title"><S.Action type="button" data-title onClick={() => handleNavigatePost(post.boardName, post.postId, post.boardId)}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.Action></S.Column>
                                 <S.Column role="cell" data-field="author"><S.Action type="button" onClick={() => navigate(`/users/${post.userId}`)}>{post.userNickname}</S.Action></S.Column>
                                 <S.Column role="cell" data-field="date">{formatDate(post.createdAt, 3)}</S.Column>
-                                <S.Column role="cell" data-field="views">{post.viewCnt}</S.Column>
-                                <S.Column role="cell" data-field="empathy" data-emphasis={getEmpathyColor(post.empathyCnt)}>{post.empathyCnt}</S.Column>
+                                <S.Column data-numeric="" role="cell" data-field="views">{post.viewCnt}</S.Column>
+                                <S.Column data-numeric="" role="cell" data-field="empathy" data-emphasis={getEmpathyColor(post.empathyCnt)}>{post.empathyCnt}</S.Column>
                             </S.Row>
                         ))}
                     </tbody>

@@ -17,3 +17,10 @@ export const Iframe = styled.iframe`
     aspect-ratio: 16 / 9;
     height: auto;
 `;
+
+export const ChannelLink = styled.a`
+    margin-inline-start: auto;
+    color: var(--color-link);
+    font: var(--font-label);
+    white-space: nowrap;
+`;

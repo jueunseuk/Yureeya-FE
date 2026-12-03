@@ -57,7 +57,7 @@ const AnnouncementSummary = () => {
                     <S.Text as="h2">공지사항</S.Text>
                     <S.Action type="button" onClick={() => navigate("/announcement")}>더보기</S.Action>
                 </S.TitleArea>
-                <S.Table role="table">
+                <S.Table data-table-density="compact" data-table-interactive="" aria-label="공지사항" aria-busy={skeleton} role="table">
                     <colgroup>
                         <col style={{ width: "15%" }} />
                         <col style={{ width: "65%" }} />

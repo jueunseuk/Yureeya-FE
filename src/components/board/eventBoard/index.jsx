@@ -1,3 +1,4 @@
+import { activateOnKey } from "@/common/basic/activateOnKey";
 import { TableRegion } from "@/common/basic/TableRegion";
 import * as S from "./styles";
 import * as E from "@/apis/event";
@@ -99,8 +100,8 @@ const EventBoard = () => {
                         <S.Text $size={"11px"}>개의 글</S.Text>
                     </S.TextArea>
                 </S.TableHeader>
-                <TableRegion>
-                    <S.Table>
+                <TableRegion aria-label="이벤트 목록" $minWidth="32rem">
+                    <S.Table data-table-interactive="">
                             <colgroup>
                                 <col style={{ width: "7%" }} />
                                 <col style={{ width: "13%" }} />
@@ -112,23 +113,23 @@ const EventBoard = () => {
                             </colgroup>
                         <thead>
                             <S.FirstRow>
-                                <S.Field>번호</S.Field>
-                                <S.Field>유형</S.Field>
-                                <S.Field>제목</S.Field>
-                                <S.Field>이벤트 마감</S.Field>
-                                <S.Field>작성자</S.Field>
-                                <S.Field>작성일</S.Field>
-                                <S.Field>상태</S.Field>
+                                <S.Field scope="col" data-numeric="">번호</S.Field>
+                                <S.Field scope="col">유형</S.Field>
+                                <S.Field scope="col">제목</S.Field>
+                                <S.Field scope="col">이벤트 마감</S.Field>
+                                <S.Field scope="col">작성자</S.Field>
+                                <S.Field scope="col">작성일</S.Field>
+                                <S.Field scope="col">상태</S.Field>
                             </S.FirstRow>
                         </thead>
                         <tbody>
                             {eventData.map((event, idx) => (
                                 <S.Row key={event.eventId}>
-                                    <S.Column>{event.eventId}</S.Column>
+                                    <S.Column data-numeric="">{event.eventId}</S.Column>
                                     <S.Column>[ {getTypeToKorean(event.type)} ]</S.Column>
-                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(event.eventId)} style={{cursor: "pointer"}}>{event.title}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} onClick={() => handleNavigatePost(event.eventId)} style={{cursor: "pointer"}}>{event.title}</S.Column>
                                     <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(event.closedAt, 1)}</S.Column>
-                                    <S.Column $size={"12px"} style={{cursor: "pointer"}} onClick={() => navigate(`/users/${event.userId}`)}>{event.nickname}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $size={"12px"} style={{cursor: "pointer"}} onClick={() => navigate(`/users/${event.userId}`)}>{event.nickname}</S.Column>
                                     <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(event.createdAt, 3)}</S.Column>
                                     <S.Column $color={getStatusAttribute(event.status).color} $size={"12px"} style={{fontWeight: "600"}}>{getStatusAttribute(event.status).name}</S.Column>
                                 </S.Row>

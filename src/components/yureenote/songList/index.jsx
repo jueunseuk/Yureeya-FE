@@ -1,3 +1,4 @@
+import { Table, TableCell, TableHeadCell, TableRow } from "@/common/basic/TableStyles";
 import * as S from "./styles";
 import * as BC from "@/common/basic/BasicComponent";
 import * as A from "@/apis/album";
@@ -86,30 +87,27 @@ const SongList = () => {
                 </BC.VerticalWrapper>
             </S.AlbumHeader>
 
-            <S.SongBox>
-                {songData.map((song) => (
-                    <S.SongRow
-                        key={song.songId}
-                        onClick={() => handleSongClick(song.songId)}
-                    >
-                        <BC.Text $size={"13px"} $color={"var(--color-text-muted)"}>
-                            {song.sequence}
-                        </BC.Text>
-
-                        <BC.HorizontalWrapper $jc={"flex-start"} $gap={"7px"}>
-                            <BC.Text $size={"15px"} $weight={"600"}>
-                                {song.title}
-                            </BC.Text>
-
-                            {song.isTitle && <S.TitleBadge>TITLE</S.TitleBadge>}
-                        </BC.HorizontalWrapper>
-
-                        <BC.Text $size={"12px"} $color={"var(--color-text-muted)"}>
-                            자세히 →
-                        </BC.Text>
-                    </S.SongRow>
-                ))}
-            </S.SongBox>
+            <Table data-table-interactive="" data-table-density="compact" aria-label="앨범 수록곡">
+                <thead>
+                    <TableRow>
+                        <TableHeadCell scope="col" data-numeric="">번호</TableHeadCell>
+                        <TableHeadCell scope="col">곡</TableHeadCell>
+                    </TableRow>
+                </thead>
+                <tbody>
+                    {songData.map((song) => (
+                        <TableRow key={song.songId} data-table-interactive onClick={() => handleSongClick(song.songId)}>
+                            <TableCell data-numeric="">{song.sequence}</TableCell>
+                            <TableCell>
+                                <S.SongAction type="button">
+                                    <span>{song.title} {song.isTitle && <S.TitleBadge>TITLE</S.TitleBadge>}</span>
+                                    <span aria-hidden="true">↗</span>
+                                </S.SongAction>
+                            </TableCell>
+                        </TableRow>
+                    ))}
+                </tbody>
+            </Table>
         </S.Wrapper>
     );
 };

@@ -1,3 +1,4 @@
+import { activateOnKey } from "@/common/basic/activateOnKey";
 import { TableRegion } from "@/common/basic/TableRegion";
 import * as C from "@/apis/complaint";
 import * as S from "./styles";
@@ -131,8 +132,8 @@ const ComplaintBoard = () => {
                         </S.HorizontalWrapper>
                     </S.HorizontalWrapper>
                 </S.TableHeader>
-                <TableRegion>
-                    <S.Table>
+                <TableRegion aria-label="신고 목록" $minWidth="35rem">
+                    <S.Table data-table-interactive="">
                             <colgroup>
                                 <col style={{ width: "6%" }} />
                                 <col style={{ width: "10%" }} />
@@ -143,21 +144,21 @@ const ComplaintBoard = () => {
                             </colgroup>
                         <thead>
                             <S.FirstRow>
-                                <S.Field>번호</S.Field>
-                                <S.Field>유형</S.Field>
-                                <S.Field>제목</S.Field>
-                                <S.Field $align={"left"}>작성자</S.Field>
-                                <S.Field>작성일</S.Field>
-                                <S.Field>처리 상태</S.Field>
+                                <S.Field scope="col" data-numeric="">번호</S.Field>
+                                <S.Field scope="col">유형</S.Field>
+                                <S.Field scope="col">제목</S.Field>
+                                <S.Field scope="col" $align={"left"}>작성자</S.Field>
+                                <S.Field scope="col">작성일</S.Field>
+                                <S.Field scope="col">처리 상태</S.Field>
                             </S.FirstRow>
                         </thead>
                         <tbody>
                             {complaintData.map((complaint, idx) => (
                                 <S.Row key={complaint.complaintId}>
-                                    <S.Column>{complaintData.length-idx}</S.Column>
+                                    <S.Column data-numeric="">{complaintData.length-idx}</S.Column>
                                     <S.Column>{complaint.categoryKorean}</S.Column>
-                                    <S.Column $align={"left"} onClick={() => {handleOpenComplaintProcessModal(complaint.complaintId); setSelectItem(complaint);}} style={{cursor: "pointer"}}>{complaint.title}</S.Column>
-                                    <S.Column $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${complaint.userId}`)} style={{cursor: "pointer"}}>{complaint.nickname}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} onClick={() => {handleOpenComplaintProcessModal(complaint.complaintId); setSelectItem(complaint);}} style={{cursor: "pointer"}}>{complaint.title}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${complaint.userId}`)} style={{cursor: "pointer"}}>{complaint.nickname}</S.Column>
                                     <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(complaint.createdAt, 3)}</S.Column>
                                     <S.Column style={{padding: "0px 16px"}}>
                                         <S.Text $size={"12px"} $weight={"700"} $color={getStatusAttribute(complaint.status).color} style={{backgroundColor:getStatusAttribute(complaint.status).bg, borderRadius: "5px", padding: "3px 0px"}}>{complaint.status}</S.Text>

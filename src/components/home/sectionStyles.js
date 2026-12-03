@@ -31,28 +31,18 @@ export const sectionAction = css`
     &:hover { text-decoration: underline; }
 `;
 
-export const summaryTable = css`
-    display: block;
-    colgroup { display: none; }
-    tbody { display: block; }
-
-    ${media.tablet} {
-        display: table;
-        colgroup { display: table-column-group; }
-        tbody { display: table-row-group; }
-    }
-`;
-
 export const summaryRow = css`
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
     align-items: center;
-    padding: var(--spacing-2) var(--spacing-3);
+    padding: var(--table-cell-block) var(--table-cell-inline);
+    border-block-end: 1px solid var(--color-divider);
+    block-size: auto;
     column-gap: var(--spacing-2);
 
     > td {
-        padding: var(--spacing-1) 0;
-        text-align: start;
+        padding: 0;
+        border-block-end: 0;
     }
 
     > td:nth-child(2) {
@@ -65,6 +55,9 @@ export const summaryRow = css`
 
     ${media.tablet} {
         display: table-row;
-
+        padding: 0;
+        block-size: var(--table-row-height);
+        border-block-end: 0;
+        > td { border-block-end: 1px solid var(--color-divider); padding: var(--table-cell-block) var(--table-cell-inline); }
     }
 `;

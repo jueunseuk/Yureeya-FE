@@ -1,5 +1,7 @@
+import { stackedTable, Table as SharedTable, TableRow, TableCell } from "@/common/basic/TableStyles";
 import styled from "styled-components";
-import { sectionHeading, summaryTable, summaryRow, sectionAction } from "../sectionStyles";
+import { IconButton } from "@/common/basic/FormControls";
+import { sectionHeading, summaryRow, sectionAction } from "../sectionStyles";
 
 export const Wrapper = styled.div`
     display: flex;
@@ -9,6 +11,7 @@ export const Wrapper = styled.div`
 
 export const TitleArea = styled.div`
     ${sectionHeading}
+    position: relative;
     flex-wrap: wrap;
 `;
 
@@ -18,34 +21,20 @@ export const Text = styled.div`
     color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
-export const Table = styled.table`
-    ${summaryTable}
-    table-layout: fixed;
-    font: var(--font-content-2);
-    width: 100%;
-    border-collapse: collapse;
-    border-top: 1px solid var(--color-border);
+export const Table = styled(SharedTable)`
+    ${stackedTable}
 `;
 
-export const Row = styled.tr`
+export const Row = styled(TableRow)`
     ${summaryRow}
-    border-top: 1px solid var(--color-divider);
-
-    &:hover {
-        background-color:var(--color-surface-hover);
-    }
 `;
 
-export const FirstColumn = styled.td`
+export const FirstColumn = styled(TableCell)`
     overflow-wrap: anywhere;
-    padding: 8px;
-    text-align: ${({$align}) => $align || "center"};
 `;
 
-export const Column = styled.td`
+export const Column = styled(TableCell)`
     overflow-wrap: anywhere;
-    padding: 8px;
-    text-align: ${({$align}) => $align || "center"};
 `;
 
 export const Comment = styled.span`
@@ -58,32 +47,37 @@ export const Comment = styled.span`
 `;
 
 export const TooltipWrapper = styled.div`
-    position: relative;
-    display: inline-block;
+    margin-inline-start: auto;
 
-    &:hover span {
+    &:hover [role="tooltip"], &:focus-within [role="tooltip"] {
         visibility: visible;
         opacity: 1;
     }
 `;
 
-export const TooltipText = styled.span`
-    position: absolute;
-    bottom: 120%;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: var(--color-surface);
-    color: white;
-    padding: 15px;
-    border: 1px solid #9C9589;
-    border-radius: 4px;
-    white-space: nowrap;
-    z-index: 1;
-
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease;
+export const TooltipButton = styled(IconButton)`
+    img { inline-size: var(--spacing-4); }
 `;
+
+export const TooltipText = styled.div`
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    inline-size: min(100%, 20rem);
+    z-index: 1;
+    visibility: hidden;
+    opacity: 0;
+    padding: var(--spacing-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font: var(--font-content-2);
+    transition: opacity var(--transition-fast);
+
+    p { margin-block-start: var(--spacing-1); }
+`;
+
 export const RowAction = styled.button`
     ${sectionAction}
     padding-inline: 0;

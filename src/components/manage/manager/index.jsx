@@ -110,7 +110,7 @@ const UserManagement = () => {
     };
 
     return (
-        <BC.VerticalWrapper $jc={"flex-start"} style={{maxHeight: "500px", border: "1px solid #878787", marginTop: "10px", overflow: "auto"}}>
+        <BC.VerticalWrapper $jc={"flex-start"} style={{maxHeight: "500px", border: "1px solid var(--color-divider)", marginTop: "10px", overflow: "auto"}}>
             <BC.HorizontalWrapper $gap={"15px"} style={{width: "50%", padding: "5px 0"}}>
                 <BC.Icon src={search}/>
                 <BC.Input type="search" $w={"70%"} style={{padding: "5px", border: "none", borderBottom: "1px solid var(--color-border-strong)", background: "linear-gradient(0deg, var(--color-background), var(--color-surface) 30%)"}}
@@ -118,8 +118,8 @@ const UserManagement = () => {
                     onChange={handleSearch}
                 />
             </BC.HorizontalWrapper>
-            <TableRegion>
-                <S.Table>
+            <TableRegion aria-label="운영 회원 목록" $minWidth="43rem">
+                <S.Table data-table-interactive="">
                     <colgroup>
                         <col style={{ width: "10%" }} />
                         <col style={{ width: "15%" }} />
@@ -130,12 +130,12 @@ const UserManagement = () => {
                     </colgroup>
                     <thead>
                         <S.FirstRow>
-                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>프로필</S.Column>
-                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>닉네임</S.Column>
-                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>가입일</S.Column>
-                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>권한</S.Column>
-                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>계정 상태</S.Column>
-                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>
+                            <S.Column as="th" scope="col" style={{fontWeight: "600", fontSize: "14px"}}>프로필</S.Column>
+                            <S.Column as="th" scope="col" style={{fontWeight: "600", fontSize: "14px"}}>닉네임</S.Column>
+                            <S.Column as="th" scope="col" style={{fontWeight: "600", fontSize: "14px"}}>가입일</S.Column>
+                            <S.Column as="th" scope="col" style={{fontWeight: "600", fontSize: "14px"}}>권한</S.Column>
+                            <S.Column as="th" scope="col" style={{fontWeight: "600", fontSize: "14px"}}>계정 상태</S.Column>
+                            <S.Column as="th" scope="col" style={{fontWeight: "600", fontSize: "14px"}}>
                                 <S.Select value={asset} onChange={(e) => setAsset(e.target.value)}>
                                     <S.Option value="warn">경고 횟수</S.Option>
                                     <S.Option value="glass">유리 조각</S.Option>
@@ -160,14 +160,14 @@ const UserManagement = () => {
                                 <S.Column>
                                     <BC.HorizontalWrapper $gap={"10px"}>
                                         <BC.Text $color={getUserStatusColor(user.status)} $weight={"600"}>{getUserStatus(user.status)}</BC.Text>
-                                        <S.Button $size={"12px"} onClick={() => handleUserInActive(user)}>{user.status === "ACTIVE" ? "차단" : "해제"}</S.Button>
+                                        <S.Button onClick={() => handleUserInActive(user)}>{user.status === "ACTIVE" ? "차단" : "해제"}</S.Button>
                                     </BC.HorizontalWrapper>
                                 </S.Column>
                                 <S.Column>
                                     <BC.HorizontalWrapper $gap={"20px"}>
-                                        <S.Button $size={"17px"} onClick={() => handleUserAsset(user, -getAssetUnit())}>-</S.Button>
+                                        <S.Button onClick={() => handleUserAsset(user, -getAssetUnit())}>-</S.Button>
                                         <BC.Text $weight={"600"} >{getUserAsset(user)}</BC.Text>
-                                        <S.Button $size={"17px"} onClick={() => handleUserAsset(user, getAssetUnit())}>+</S.Button>
+                                        <S.Button onClick={() => handleUserAsset(user, getAssetUnit())}>+</S.Button>
                                     </BC.HorizontalWrapper>
                                 </S.Column>
                             </S.Row>

@@ -1,3 +1,4 @@
+import { Table, TableCell, TableHeadCell, TableRow, TableAction } from "@/common/basic/TableStyles";
 import * as S from "./styles";
 import * as U from "@/apis/user";
 import * as G from "@/apis/glass";
@@ -147,22 +148,31 @@ const Craft = () => {
             <S.VerticalWrapper $gap={"10px"}>
                 <S.Text $size={"18px"} $weight={"700"} style={{textAlign: "center"}}>공방 히스토리</S.Text>
                 <S.Text $size={"14px"}>전체 사용자의 유리 조각 획득/사용 내역의 최근 30건을 표시합니다.</S.Text>
-                <S.LogWrapper>
-                    {logData.map((log) => (
-                        <S.LogItem key={log.glassLogId}>
-                            <S.Text $size={"14px"} $weight={"700"} $color={"var(--color-text-secondary)"}>{formatDate(log.createdAt, 7)}</S.Text>
-                            <S.TextIcon title={log.description}
-                                $color={getLogAttribute(log).color} $bg={getLogAttribute(log).bg}>{getLogAttribute(log).text}</S.TextIcon>
-                            <S.Text $size={"14px"} $weight={"600"} style={{cursor: "pointer"}}
-                                onClick={() => handleNavigateToUserPage(log.userId)}>{log.nickname}</S.Text>
-                            <S.Text $size={"14px"} $weight={"400"}>님이&nbsp;</S.Text>
-                            <S.Text $size={"14px"} $weight={"600"}>{log.description}</S.Text>
-                            <S.Text $size={"14px"} $weight={"400"}>(을)를 통해 유리 조각이&nbsp;</S.Text>
-                            <S.Text $size={"14px"} $weight={"600"} $color={log.amount > 0 ? "#0000ff" : "#ff0000"}>{log.amount > 0 ? `${log.amount} 만큼 증가` : `${-log.amount} 만큼 감소`}</S.Text>
-                            <S.Text $size={"14px"} $weight={"400"}>했습니다.</S.Text>
-                        </S.LogItem>
-                    ))}
-                </S.LogWrapper>
+                <Table data-table-density="compact" data-table-interactive="" aria-label="공방 히스토리">
+                    <thead>
+                        <TableRow>
+                            <TableHeadCell scope="col">시각</TableHeadCell>
+                            <TableHeadCell scope="col">유형과 내역</TableHeadCell>
+                            <TableHeadCell scope="col" data-numeric="">유리 조각</TableHeadCell>
+                        </TableRow>
+                    </thead>
+                    <tbody>
+                        {logData.map((log) => (
+                            <TableRow key={log.glassLogId}>
+                                <TableCell>{formatDate(log.createdAt, 7)}</TableCell>
+                                <TableCell>
+                                    <S.LogDescription>
+                                        <S.TextIcon title={log.description} $color={getLogAttribute(log).color} $bg={getLogAttribute(log).bg}>{getLogAttribute(log).text}</S.TextIcon>
+                                        <span><TableAction onClick={() => handleNavigateToUserPage(log.userId)}>{log.nickname}</TableAction> 님 · {log.description}</span>
+                                    </S.LogDescription>
+                                </TableCell>
+                                <TableCell data-numeric="" $color={log.amount > 0 ? "var(--color-information-fg)" : "var(--color-danger-fg)"}>
+                                    {log.amount > 0 ? `+${log.amount}` : log.amount}
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </tbody>
+                </Table>
             </S.VerticalWrapper>
         </S.Wrapper>
     );

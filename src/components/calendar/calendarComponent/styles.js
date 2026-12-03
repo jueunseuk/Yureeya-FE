@@ -1,4 +1,6 @@
+import { Table, TableCell, TableHeadCell, TableAction } from "@/common/basic/TableStyles";
 import styled from "styled-components";
+import { Button } from "@/common/basic/FormControls";
 
 export const Wrapper = styled.div`
     display: flex;
@@ -8,6 +10,25 @@ export const Wrapper = styled.div`
     width: 100%;
     padding-top: 20px;
     margin-bottom: 25px;
+`;
+
+export const MonthHeader = styled.div`
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+`;
+
+export const MonthLabel = styled.span`
+    min-inline-size: 6ch;
+    text-align: center;
+    font: var(--font-heading-2);
+    font-variant-numeric: tabular-nums;
+`;
+
+export const MonthButton = styled(Button).attrs({ type: "button", $variant: "ghost", $size: "small" })`
+    min-inline-size: var(--control-target);
+    min-block-size: var(--control-target);
+    font: var(--font-heading-2);
 `;
 
 export const HorizontalWrapper = styled.div`
@@ -40,86 +61,33 @@ export const Legend = styled.div`
     align-items: center;
 `;
 
-export const CalendarWrapper = styled.div`
-    display: flex;
-    flex-direction: column;
-    width: min(100%, 800px);
+export const CalendarTable = styled(Table)`
+    table-layout: fixed;
 `;
 
-export const DayWrapper = styled.div`
-    width: 100%;
-    display: flex;
-    gap: 5px;
-    margin-bottom: 5px;
+export const DayItem = styled(TableHeadCell)`
+    text-align: center;
+    color: ${({ $color }) => $color || "inherit"};
 `;
 
-export const DayItem = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 13px;
-    font-weight: 700;
-    width: 110px;
-    border: 2px solid var(--color-border-strong);
-    border-radius: var(--radius-sm);
-    padding: 8px;
-    color: ${({$color}) => $color || "var(--color-text-primary)"};
+export const DateItem = styled(TableCell)`
+    vertical-align: top;
+    background: ${({ $bg }) => $bg};
+    block-size: 4.5rem;
+    border-inline-end: 1px solid var(--color-divider);
+    &:last-child { border-inline-end: 0; }
 `;
 
-export const DateWrapper = styled.div`
-    position: relative;
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 5px;
+export const DaySchedules = styled.div`
+    display: grid;
+    gap: var(--spacing-1);
 `;
 
-export const DateItem = styled.div`
+export const ScheduleWrapper = styled(TableAction)`
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 10px;
-    width: 110px;
-    min-height: 120px;
-    border: ${({$border}) => $border} black solid;
-    border-radius: var(--radius-sm);
-    padding: 8px;
-    background-color: ${({$bg}) => $bg || ""};
-    transition: transform 0.1s ease, box-shadow 0.2s ease;
-
-    .calendar-text {
-        display: none;
-    }
-
-    ${({ $hoverable }) =>
-        $hoverable &&
-        `&:hover {
-          transform: translateY(-5px) scale(1.3);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-          z-index: 1;
-        }
-
-        &:hover .date-content {
-            color: var(--color-text-primary);
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        &:hover .calendar-text {
-            display: block;
-            word-break: keep-all;
-        }
-    `}
-`;
-
-export const ScheduleWrapper = styled.div`
-    display: flex;
-    gap: 5px;
-    align-items: center;
-    justify-content: flex-start;
-    cursor: pointer;
+    align-items: baseline;
+    gap: var(--spacing-1);
+    font: var(--font-caption);
 `;
 
 export const Circle = styled.div`

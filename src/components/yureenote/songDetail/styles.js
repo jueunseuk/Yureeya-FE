@@ -1,10 +1,11 @@
+import { TableHeadCell, TableState } from "@/common/basic/TableStyles";
 import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
     width: 100%;
     border: 1px solid var(--color-border);
-    padding: 30px;
+    padding: clamp(var(--spacing-3), 3vw, var(--spacing-6));
 `;
 
 export const BackButton = styled.button`
@@ -25,7 +26,10 @@ export const BackButton = styled.button`
 export const SongHeader = styled.div`
     display: flex;
     align-items: flex-start;
-    gap: 25px;
+    gap: var(--spacing-3);
+
+    > :first-child { flex: none; max-inline-size: 34%; }
+    > :last-child { min-inline-size: 0; }
     padding-bottom: 30px;
     border-bottom: 1px solid var(--color-border);
 `;
@@ -86,24 +90,9 @@ export const Section = styled.div`
     border-bottom: 1px solid var(--color-border);
 `;
 
-export const CreditBox = styled.div`
-    width: 100%;
-    border-top: 1px solid var(--color-border);
-`;
-
-export const CreditRow = styled.div`
-    display: grid;
-    grid-template-columns: 130px 1fr;
-    align-items: center;
-    gap: 20px;
-    min-height: 47px;
-    padding: 9px 12px;
-    box-sizing: border-box;
-    border-bottom: 1px solid var(--color-border);
-
-    &:hover {
-        background-color: var(--color-surface-hover);
-    }
+export const CreditRole = styled(TableHeadCell)`
+    inline-size: clamp(5rem, 22%, 8rem);
+    color: var(--color-text-secondary);
 `;
 
 export const CreatorBox = styled.div`
@@ -132,15 +121,7 @@ export const Lyrics = styled.div`
     white-space: pre-wrap;
 `;
 
-export const EmptySection = styled.div`
-    width: 100%;
-    padding: 35px 0;
-    border-radius: var(--radius-md);
-    background-color: var(--color-surface-secondary);
-    color: var(--color-text-muted);
-    font-size: 13px;
-    text-align: center;
-`;
+export const EmptySection = TableState;
 
 export const MessageBox = styled.div`
     width: 100%;

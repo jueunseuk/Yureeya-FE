@@ -180,146 +180,146 @@ const Guide = () => {
                 <S.SubTitle>III. 활동에 따른 보상 체계</S.SubTitle>
                 <S.List style={{width: "100%"}}>
                     <S.FirstListItem id="experience">a. 경험치</S.FirstListItem>
-                    <S.Table>
+                    <S.Table data-table-density="compact" aria-label="활동별 경험치">
                         <thead>
                             <S.HRow>
-                                <S.HColumn>활동</S.HColumn>
-                                <S.HColumn>경험치</S.HColumn>
-                                <S.HColumn>비고</S.HColumn>
+                                <S.HColumn scope="col">활동</S.HColumn>
+                                <S.HColumn scope="col" data-numeric="">경험치</S.HColumn>
+                                <S.HColumn scope="col">비고</S.HColumn>
                             </S.HRow>
                         </thead>
                         <tbody>
                             <S.Row>
                                 <S.Column>게시글 작성</S.Column>
-                                <S.Column>+7</S.Column>
+                                <S.Column data-numeric="">+7</S.Column>
                                 <S.Column>모래 이야기 및 유리 이야기</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>댓글</S.Column>
-                                <S.Column>+3</S.Column>
+                                <S.Column data-numeric="">+3</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>갤러리 사진 업로드</S.Column>
-                                <S.Column>+2</S.Column>
+                                <S.Column data-numeric="">+2</S.Column>
                                 <S.Column>사진 한 장당</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>출석</S.Column>
-                                <S.Column>+15</S.Column>
+                                <S.Column data-numeric="">+15</S.Column>
                                 <S.Column>하루 한 번</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>응원</S.Column>
-                                <S.Column>+1</S.Column>
+                                <S.Column data-numeric="">+1</S.Column>
                                 <S.Column>하루 한 번</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>투표 참여</S.Column>
-                                <S.Column>+5</S.Column>
+                                <S.Column data-numeric="">+5</S.Column>
                                 <S.Column>투표당 한 번</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>상점 아이템 구매</S.Column>
-                                <S.Column>+3</S.Column>
+                                <S.Column data-numeric="">+3</S.Column>
                                 <S.Column>아이템 구매당 한 번</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>공방 제작</S.Column>
-                                <S.Column>+5</S.Column>
+                                <S.Column data-numeric="">+5</S.Column>
                                 <S.Column>유리 조각 하나 제작당 한 번</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>업적 달성</S.Column>
-                                <S.Column>+5</S.Column>
+                                <S.Column data-numeric="">+5</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>답변 작성</S.Column>
-                                <S.Column>+3</S.Column>
+                                <S.Column data-numeric="">+3</S.Column>
                                 <S.Column>질문 게시글에 해당</S.Column>
                             </S.Row>
                         </tbody>
                     </S.Table>
                     <S.FirstListItem id="sand">b. 모래알</S.FirstListItem>
-                    <S.Table>
+                    <S.Table data-table-density="compact" aria-label="활동별 모래알">
                         <thead>
                             <S.HRow>
-                                <S.HColumn colSpan={2}>활동</S.HColumn>
-                                <S.HColumn>모래알</S.HColumn>
-                                <S.HColumn>비고</S.HColumn>
+                                <S.HColumn scope="col" colSpan={2}>활동</S.HColumn>
+                                <S.HColumn scope="col" data-numeric="">모래알</S.HColumn>
+                                <S.HColumn scope="col">비고</S.HColumn>
                             </S.HRow>
                         </thead>
                         <tbody>
                             <S.Row>
                                 <S.Column rowSpan={9}>게시글 작성</S.Column>
                                 <S.Column>자유게시판</S.Column>
-                                <S.Column>+1</S.Column>
+                                <S.Column data-numeric="">+1</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>내가 그린 유리</S.Column>
-                                <S.Column>+2</S.Column>
+                                <S.Column data-numeric="">+2</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>내가 부른 유리</S.Column>
-                                <S.Column>+3</S.Column>
+                                <S.Column data-numeric="">+3</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>To. 유리</S.Column>
-                                <S.Column>+1</S.Column>
+                                <S.Column data-numeric="">+1</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>내가 좋아하는 유리 노래</S.Column>
-                                <S.Column>+1</S.Column>
+                                <S.Column data-numeric="">+1</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>미발매곡 가사 탐구</S.Column>
-                                <S.Column>+1</S.Column>
+                                <S.Column data-numeric="">+1</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>콘서트 후기</S.Column>
-                                <S.Column>+1</S.Column>
+                                <S.Column data-numeric="">+1</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>굿즈 후기</S.Column>
-                                <S.Column>+1</S.Column>
+                                <S.Column data-numeric="">+1</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column>건의하기</S.Column>
-                                <S.Column>+1</S.Column>
+                                <S.Column data-numeric="">+1</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column colSpan={2}>질문게시판에 답변 작성</S.Column>
-                                <S.Column>+1</S.Column>
+                                <S.Column data-numeric="">+1</S.Column>
                                 <S.Column>한 게시글 당 최대 1개(본인 질문 X)</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column colSpan={2}>댓글</S.Column>
-                                <S.Column>0</S.Column>
+                                <S.Column data-numeric="">0</S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column colSpan={2}>갤러리 사진 업로드</S.Column>
-                                <S.Column>+1</S.Column>
+                                <S.Column data-numeric="">+1</S.Column>
                                 <S.Column>사진 한 장당</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column colSpan={2}>출석</S.Column>
-                                <S.Column>+3</S.Column>
+                                <S.Column data-numeric="">+3</S.Column>
                                 <S.Column>하루 한 번</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column colSpan={2}>투표 참여</S.Column>
-                                <S.Column>+2</S.Column>
+                                <S.Column data-numeric="">+2</S.Column>
                                 <S.Column>투표당 한 번</S.Column>
                             </S.Row>
                             <S.Row>
@@ -340,12 +340,12 @@ const Guide = () => {
                         </tbody>
                     </S.Table>
                     <S.FirstListItem id="furnace">c. 활동 온도</S.FirstListItem>
-                    <S.Table>
+                    <S.Table data-table-density="compact" aria-label="활동별 활동 온도">
                         <thead>
                             <S.HRow>
-                                <S.HColumn colSpan={2}>활동</S.HColumn>
-                                <S.HColumn>온도 변화</S.HColumn>
-                                <S.HColumn>비고</S.HColumn>
+                                <S.HColumn scope="col" colSpan={2}>활동</S.HColumn>
+                                <S.HColumn scope="col">온도 변화</S.HColumn>
+                                <S.HColumn scope="col">비고</S.HColumn>
                             </S.HRow>
                         </thead>
                         <tbody>

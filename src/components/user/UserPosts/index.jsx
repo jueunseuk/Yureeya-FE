@@ -1,3 +1,4 @@
+import { activateOnKey } from "@/common/basic/activateOnKey";
 import { TableRegion } from "@/common/basic/TableRegion";
 import * as S from "./styles";
 import * as U from "@/apis/user";
@@ -99,8 +100,8 @@ const UserPosts = () => {
                         <S.Icon $direction={direction} $size={"11px"} src={desc} onClick={() => handleClickDirection()} />
                     </S.SortArea>
                 </S.TableHeader>
-                <TableRegion>
-                    <S.Table>
+                <TableRegion aria-label="회원 게시글" $minWidth="34rem">
+                    <S.Table data-table-interactive="">
                             <colgroup>
                                 <col style={{ width: "5%" }} />
                                 <col style={{ width: "15%" }} />
@@ -112,25 +113,25 @@ const UserPosts = () => {
                             </colgroup>
                         <thead>
                             <S.FirstRow>
-                                <S.Field>번호</S.Field>
-                                <S.Field>게시판</S.Field>
-                                <S.Field>제목</S.Field>
-                                <S.Field $align={"left"}>작성자</S.Field>
-                                <S.Field>작성일</S.Field>
-                                <S.Field>조회</S.Field>
-                                <S.Field>추천</S.Field>
+                                <S.Field scope="col" data-numeric="">번호</S.Field>
+                                <S.Field scope="col">게시판</S.Field>
+                                <S.Field scope="col">제목</S.Field>
+                                <S.Field scope="col" $align={"left"}>작성자</S.Field>
+                                <S.Field scope="col">작성일</S.Field>
+                                <S.Field scope="col" data-numeric="">조회</S.Field>
+                                <S.Field scope="col" data-numeric="">추천</S.Field>
                             </S.FirstRow>
                         </thead>
                         <tbody>
                             {posts.map((post, index) => (
                                 <S.Row key={post.postId}>
-                                    <S.Column>{direction === "DESC" ? posts.length - index : index+1}</S.Column>
-                                    <S.Column onClick={() => handleNavigateBoard(post.boardName)}>{post.boardKorean}</S.Column>
-                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(post.boardName, post.postId)}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.Column>
+                                    <S.Column data-numeric="">{direction === "DESC" ? posts.length - index : index+1}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} onClick={() => handleNavigateBoard(post.boardName)}>{post.boardKorean}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} onClick={() => handleNavigatePost(post.boardName, post.postId)}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.Column>
                                     <S.Column $align={"left"} $size={"12px"}>{post.userNickname}</S.Column>
                                     <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(post.createdAt, 3)}</S.Column>
-                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{post.viewCnt}</S.Column>
-                                    <S.Column $color={getEmpathyColor(post.empathyCnt)}>{post.empathyCnt}</S.Column>
+                                    <S.Column data-numeric="" $color={"var(--color-text-secondary)"} $size={"12px"}>{post.viewCnt}</S.Column>
+                                    <S.Column data-numeric="" $color={getEmpathyColor(post.empathyCnt)}>{post.empathyCnt}</S.Column>
                                 </S.Row>
                             ))}
                         </tbody>

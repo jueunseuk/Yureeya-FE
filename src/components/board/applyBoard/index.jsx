@@ -1,3 +1,4 @@
+import { activateOnKey } from "@/common/basic/activateOnKey";
 import { TableRegion } from "@/common/basic/TableRegion";
 import * as A from "@/apis/apply";
 import * as S from "./styles";
@@ -138,8 +139,8 @@ const ApplyBoard = () => {
                         </S.HorizontalWrapper>
                     </S.HorizontalWrapper>
                 </S.TableHeader>
-                <TableRegion>
-                    <S.Table>
+                <TableRegion aria-label="운영자 신청 목록" $minWidth="35rem">
+                    <S.Table data-table-interactive="">
                             <colgroup>
                                 <col style={{ width: "70px" }} />
                                 <col style={{ width: "350px" }} />
@@ -150,20 +151,20 @@ const ApplyBoard = () => {
                             </colgroup>
                         <thead>
                             <S.FirstRow>
-                                <S.Field>번호</S.Field>
-                                <S.Field>제목</S.Field>
-                                <S.Field $align={"left"}>작성자</S.Field>
-                                <S.Field>작성일</S.Field>
-                                <S.Field>선호하는 역할</S.Field>
-                                <S.Field>확인</S.Field>
+                                <S.Field scope="col" data-numeric="">번호</S.Field>
+                                <S.Field scope="col">제목</S.Field>
+                                <S.Field scope="col" $align={"left"}>작성자</S.Field>
+                                <S.Field scope="col">작성일</S.Field>
+                                <S.Field scope="col">선호하는 역할</S.Field>
+                                <S.Field scope="col">확인</S.Field>
                             </S.FirstRow>
                         </thead>
                         <tbody>
                             {applyData.map((apply, idx) => (
                                 <S.Row key={apply.applyId}>
-                                    <S.Column>{totalElements - ((page - 1) * (size) + idx)}</S.Column>
-                                    <S.Column $align={"left"} style={{cursor: "pointer"}} onClick={() => handleOpenConfirmModal(apply)}>{apply.title}</S.Column>
-                                    <S.Column $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${apply.userId}`)} style={{cursor: "pointer"}}>{apply.nickname}</S.Column>
+                                    <S.Column data-numeric="">{totalElements - ((page - 1) * (size) + idx)}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} style={{cursor: "pointer"}} onClick={() => handleOpenConfirmModal(apply)}>{apply.title}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${apply.userId}`)} style={{cursor: "pointer"}}>{apply.nickname}</S.Column>
                                     <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(apply.createdAt, 3)}</S.Column>
                                     <S.Column $size={"12px"}>{getPreferenceRole(apply.preferenceRole)}</S.Column>
                                     <S.Column style={{padding: "0px 16px"}}>

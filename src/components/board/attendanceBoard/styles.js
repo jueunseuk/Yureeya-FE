@@ -1,3 +1,4 @@
+import { Table as SharedTable, TableRow, TableCell } from "@/common/basic/TableStyles";
 import { contentSurface } from "@/common/basic/contentStyles";
 import { fieldControl } from "@/common/basic/FormControls";
 import styled from "styled-components";
@@ -59,25 +60,15 @@ export const TextBox = styled.div`
     margin-top: 10px;
 `;
 
-export const Table = styled.table`
-    width: 100%;
-    border-collapse: collapse;
+export const Table = styled(SharedTable)`
     margin-top: 25px;
 `;
 
-export const Row = styled.tr`
-    border: 1px solid var(--color-border-strong);
-    width: 100%;
-`;
+export const Row = TableRow;
 
-export const Column = styled.td`
-    font-size: ${({$size}) => $size || "13px"};
-    background-color: ${({$isToday}) => ($isToday ? "var(--color-surface-secondary)" : "var(--color-surface)")};
-    width: min(100%, 350px);
-    padding: 8px;
-    text-align: ${({$align}) => $align || "center"};
-    color: ${({$color}) => $color || "var(--color-text-primary)"};
-    border: 1px solid var(--color-border-strong);
+export const Column = styled(TableCell)`
+    background: ${({ $isToday }) => $isToday ? "var(--color-primary-subtle)" : "var(--color-surface)"};
+    width: calc(100% / 7);
 `;
 
 export const TableBox = styled.div`

@@ -1,3 +1,4 @@
+import { activateOnKey } from "@/common/basic/activateOnKey";
 import { TableRegion } from "@/common/basic/TableRegion";
 import * as S from "./styles";
 import * as U from "@/apis/user";
@@ -80,8 +81,8 @@ const MyComments = () => {
                         <S.Icon $direction={direction} $size={"11px"} src={desc} onClick={() => handleClickDirection()} />
                     </S.SortArea>
                 </S.TableHeader>
-                <TableRegion>
-                    <S.Table>
+                <TableRegion aria-label="내 댓글" $minWidth="34rem">
+                    <S.Table data-table-interactive="">
                             <colgroup>
                                 <col style={{ width: "5%" }} />
                                 <col style={{ width: "40%" }} />
@@ -92,23 +93,23 @@ const MyComments = () => {
                             </colgroup>
                         <thead>
                             <S.FirstRow>
-                                <S.Field>번호</S.Field>
-                                <S.Field>댓글 내용</S.Field>
-                                <S.Field>제목</S.Field>
-                                <S.Field>글쓴이</S.Field>
-                                <S.Field>작성일</S.Field>
-                                <S.Field>조회</S.Field>
+                                <S.Field scope="col" data-numeric="">번호</S.Field>
+                                <S.Field scope="col">댓글 내용</S.Field>
+                                <S.Field scope="col">제목</S.Field>
+                                <S.Field scope="col">글쓴이</S.Field>
+                                <S.Field scope="col">작성일</S.Field>
+                                <S.Field scope="col" data-numeric="">조회</S.Field>
                             </S.FirstRow>
                         </thead>
                         <tbody>
                             {comments.map((comment, index) => (
                                 <S.Row key={comment.commentId}>
-                                    <S.Column>{direction === "DESC" ? comments.length - index : index+1}</S.Column>
-                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(comment.boardName, comment.postId)}>{comment.content}</S.Column>
-                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(comment.boardName, comment.postId)}>{comment.title}</S.Column>
+                                    <S.Column data-numeric="">{direction === "DESC" ? comments.length - index : index+1}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} onClick={() => handleNavigatePost(comment.boardName, comment.postId)}>{comment.content}</S.Column>
+                                    <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} $align={"left"} onClick={() => handleNavigatePost(comment.boardName, comment.postId)}>{comment.title}</S.Column>
                                     <S.Column $align={"left"} $color={"var(--color-text-secondary)"} $size={"12px"}>{comment.author}</S.Column>
                                     <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(comment.createdAt, 3)}</S.Column>
-                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{comment.viewCnt}</S.Column>
+                                    <S.Column data-numeric="" $color={"var(--color-text-secondary)"} $size={"12px"}>{comment.viewCnt}</S.Column>
                                 </S.Row>
                             ))}
                         </tbody>

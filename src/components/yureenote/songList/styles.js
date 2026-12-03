@@ -1,10 +1,11 @@
+import { TableAction } from "@/common/basic/TableStyles";
 import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
     width: 100%;
     border: 1px solid var(--color-border);
-    padding: 30px;
+    padding: clamp(var(--spacing-3), 3vw, var(--spacing-6));
 `;
 
 export const BackButton = styled.button`
@@ -25,8 +26,11 @@ export const BackButton = styled.button`
 export const AlbumHeader = styled.div`
     display: flex;
     align-items: flex-start;
-    gap: 20px;
-    margin-bottom: 30px;
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-4);
+
+    > :first-child { flex: none; max-inline-size: 34%; }
+    > :last-child { min-inline-size: 0; }
 `;
 
 export const AlbumImagePlaceholder = styled.div`
@@ -42,26 +46,16 @@ export const AlbumImagePlaceholder = styled.div`
     font-size: 13px;
 `;
 
-export const SongBox = styled.div`
-    width: 100%;
-    border-top: 1px solid var(--color-border);
-`;
-
-export const SongRow = styled.div`
-    display: grid;
-    grid-template-columns: 45px 1fr 100px;
+export const SongAction = styled(TableAction)`
+    display: flex;
     align-items: center;
-    gap: 15px;
-    padding: 14px 12px;
-    border-bottom: 1px solid var(--color-border);
-    cursor: pointer;
-
-    &:hover {
-        background-color: var(--color-surface-hover);
-    }
+    justify-content: space-between;
+    gap: var(--spacing-2);
+    inline-size: 100%;
+    color: var(--color-text-primary);
 `;
 
-export const TitleBadge = styled.div`
+export const TitleBadge = styled.span`
     padding: 2px 5px;
     border: 1px solid var(--color-primary);
     border-radius: var(--radius-sm);

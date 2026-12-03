@@ -1,5 +1,4 @@
 import * as S from "./styles";
-import { Button } from "@/common/basic/FormControls";
 import ThemeSelect from "@/components/layout/ThemeSelect";
 import brandIcon from "@/assets/branding/favicon.svg";
 import * as A from "@/apis/authentication";
@@ -139,11 +138,6 @@ const Banner = ({ menuOpen, menuButton, onMenuToggle }) => {
                 </S.HeaderInner>
             </S.Header>
             <S.Hero $visible={pathname === "/"} aria-label="최유리 팬 커뮤니티">
-                <S.Intro>
-                    <p className="typo-label">최유리 팬 커뮤니티</p>
-                    <h1 className="typo-display">유리야</h1>
-                    <Button as={Link} to="/yureenote/albums" $variant="primary">앨범 둘러보기 <span aria-hidden="true"> →</span></Button>
-                </S.Intro>
                 <Swiper modules={[Pagination, Autoplay]}
                     loop={imageData.length > 1}
                     autoplay={{delay: "10000"}}
@@ -156,6 +150,14 @@ const Banner = ({ menuOpen, menuButton, onMenuToggle }) => {
                         </SwiperSlide>
                     ))}
                 </Swiper>
+                <S.Intro>
+                    <p className="typo-label">팬 커뮤니티 유리야</p>
+                    <h1>최유리</h1>
+                    <nav aria-label="홈 바로가기">
+                        <Link to="/new">게시글 보기 <span aria-hidden="true">↗</span></Link>
+                        <Link to="/yureenote/albums">앨범 둘러보기 <span aria-hidden="true">↗</span></Link>
+                    </nav>
+                </S.Intro>
             </S.Hero>
         </>
     );

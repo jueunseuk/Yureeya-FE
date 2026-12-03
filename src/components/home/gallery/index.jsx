@@ -42,33 +42,25 @@ const GallerySummary = () => {
     }, []);
 
     return (
-        <>
-            <S.Wrapper>
-                <S.TitleArea>
-                    <BC.HorizontalWrapper $gap={"5px"}>
-                        <S.Text as="h2">유리 갤러리</S.Text>
-                        <BC.Icon src={information} title="갤러리에 업로드 된 사진 중 12장을 랜덤으로 보여줍니다."/>
-                    </BC.HorizontalWrapper>
-                    <S.Action type="button" onClick={handleNavigateGallery}>더보기</S.Action>
-                </S.TitleArea>
-                <S.ContentArea>
-                    {skeleton ? 
-                        Array.from({ length: 12 }).map((_, index) => (
-                            <SkeletonItem key={index} $width={"100%"} style={{aspectRatio: "1"}}/>
-                        ))
-                        : images?.map((image) => (
-                            <S.GalleryItem
-                                key={image.galleryImageId}
-                                src={encodeURI(image.imageUrl)}
-                                alt="갤러리 사진"
-                                loading="lazy"
-                                onClick={() => handleNavigateGalleryPost(image.galleryId)}
-                            />
-                    ))}
-                </S.ContentArea>
-            </S.Wrapper>
-        </>
-    )
-}
+        <S.Wrapper aria-labelledby="home-gallery">
+            <S.TitleArea>
+                <BC.HorizontalWrapper $gap="5px">
+                    <h2 id="home-gallery">유리 갤러리</h2>
+                    <BC.Icon src={information} alt="" title="갤러리에 업로드 된 사진 중 12장을 랜덤으로 보여줍니다." />
+                </BC.HorizontalWrapper>
+                <S.Action type="button" onClick={handleNavigateGallery}>갤러리 보기 <span aria-hidden="true">↗</span></S.Action>
+            </S.TitleArea>
+            <S.ContentArea data-mosaic={skeleton || images?.length >= 3} aria-busy={skeleton}>
+                {skeleton ? Array.from({ length: 12 }).map((_, index) => (
+                    <SkeletonItem key={index} $width="100%" $height="auto" style={{ aspectRatio: 1 }} />
+                )) : images?.map((image, index) => (
+                    <S.GalleryItem key={image.galleryImageId} type="button" aria-label={`갤러리 사진 ${index + 1} 열기`} onClick={() => handleNavigateGalleryPost(image.galleryId)}>
+                        <img src={encodeURI(image.imageUrl)} alt="" width="200" height="200" loading="lazy" />
+                    </S.GalleryItem>
+                ))}
+            </S.ContentArea>
+        </S.Wrapper>
+    );
+};
 
 export default GallerySummary;

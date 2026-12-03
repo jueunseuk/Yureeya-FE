@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { Button } from "@/common/basic/FormControls";
 import { Pagination, PageButton } from "@/common/basic/NavigationControls";
 import * as List from "./freeboard/styles";
+import { TableRow } from "@/common/basic/TableStyles";
 
 export { PageButton };
 export const PaginationArea = Pagination;
@@ -14,9 +15,7 @@ export const Field = List.Field;
 export const Row = List.Row;
 export const Comment = List.CommentCount;
 export const Action = List.Action;
-export const FirstRow = styled.tr`
-    border-block-end: 1px solid var(--color-divider);
-`;
+export const FirstRow = TableRow;
 
 export const Title = styled.h1`
     font: var(--font-heading-1);

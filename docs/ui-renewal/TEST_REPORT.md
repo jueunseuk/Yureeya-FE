@@ -1,5 +1,26 @@
 # UI 리뉴얼 검증 보고서
 
+## 계정·홈·테이블 추가 개선 검증
+
+Chrome에서 Vite 로컬 서버와 루프백 API 응답을 사용했다. 테스트 데이터를 가진 회원·비회원 화면을 열고 데스크톱 및 모바일 캡처를 비교했다.
+
+| 검증 항목 | 확인 범위 |
+| --- | --- |
+| 계정 | 390px·1440px 라이트·다크, 비회원 로그인 진입, 긴 닉네임, 활동 수치 조회·표시, 모바일 바로가기 펼침, 현재 인벤토리 메뉴 강조 |
+| 홈 | 320·390·768·1024·1440px 라이트·다크, 문서 전체 가로 넘침, 갤러리 12개 항목, 최신 글 이동 상태, 기존 조회 및 응원 요청 |
+| 표 | 30개 표 관련 경로에서 라이트 320·390·768·1440px와 다크 390·1440px를 확인했다. 글 상세의 관련 글 표를 포함해 181회 검사했다. 운영 표 내부 스크롤, 페이지네이션과 요청 파라미터, 수록곡 행 이동, 일정 상세 열기·닫기와 월 이동, 공지 키보드 진입을 확인했다. 회원 홈에서는 스포트라이트 안내를 320px에서 열어 가로 폭을 확인했다. |
+| 빌드 및 검사 | `npm.cmd run build`와 `git diff --check` 통과. 기존 번들 크기 경고가 표시된다. `npm.cmd run lint`는 기존과 같은 오류 357개·경고 436개로 종료 코드 1이다. |
+
+### 비교 화면
+
+| 영역 | 화면 |
+| --- | --- |
+| 계정 | [390px 라이트 비회원](screenshots/editorial/account-guest-390-light.jpg) · [390px 라이트 회원](screenshots/editorial/account-member-390-light.jpg) · [1440px 다크 회원](screenshots/editorial/account-member-1440-dark.jpg) |
+| 홈 | [1440px 라이트](screenshots/editorial/home-1440-light.jpg) · [390px 다크](screenshots/editorial/home-390-dark.jpg) · [갤러리 1440px 다크](screenshots/editorial/home-gallery-1440-dark.jpg) |
+| 표 | [자유 게시판 390px 다크](screenshots/editorial/table-free-390-dark.jpg) · [관리 1440px 라이트](screenshots/editorial/table-manage-1440-light.jpg) · [캘린더 390px 다크](screenshots/editorial/table-calendar-390-dark.jpg) |
+
+운영 API 및 실제 OAuth, 운영 권한에 따른 데이터 변경, YouTube 실재생, 실기기 Safari와 스크린 리더는 이번 검증 범위 밖이다. 테스트 스크립트와 응답 데이터는 로컬 임시 경로에 두었다.
+
 ## Phase 7 최종 검증
 
 격리한 Chrome과 루프백 응답으로 라우트, 반응형, 테마와 실제 UI 인터랙션을 검증했다. 운영 API와 백엔드 데이터는 이 검증에 사용하지 않았다.

@@ -48,17 +48,15 @@ const LoudSpeakerPost = () => {
                 <S.TitleArea>
                     <BC.Icon src={loudspeaker} $w={"15px"} />
                     <S.Text as="h2">스포트라이트</S.Text>
-                    <S.TooltipWrapper>%
-                        <BC.Icon src={information} />
-                        <S.TooltipText>
-                            <p style={{fontSize: "16px", fontWeight:"700", marginBottom:"5px"}}>스포트라이트란?</p>
-                            <p style={{fontSize:"14px"}}>사용자가 확성기 아이템을 사용해</p>
-                            <p style={{fontSize:"14px"}}>메인 페이지에 노출한 게시글입니다.</p>
-                            <p style={{fontSize:"14px"}}>노출은 사용 시점부터 24시간 유지됩니다.</p>
+                    <S.TooltipWrapper>
+                        <S.TooltipButton aria-label="스포트라이트 안내" aria-describedby="home-spotlight-info"><BC.Icon src={information} alt="" /></S.TooltipButton>
+                        <S.TooltipText id="home-spotlight-info" role="tooltip">
+                            <strong>스포트라이트란?</strong>
+                            <p>확성기 아이템으로 메인 페이지에 노출한 게시글입니다. 노출은 사용 시점부터 24시간 유지됩니다.</p>
                         </S.TooltipText>
                     </S.TooltipWrapper>
                 </S.TitleArea>
-                    <S.Table role="table">
+                    <S.Table data-table-density="compact" data-table-interactive="" aria-label="스포트라이트" aria-busy={skeleton} role="table">
                         <colgroup>
                             <col style={{ width: "15%" }} />
                             <col style={{ width: "51%" }} />
@@ -83,7 +81,7 @@ const LoudSpeakerPost = () => {
                                     <S.Column role="cell" $align={"left"}><S.RowAction type="button" onClick={() => handleNavigatePost(post.boardName, post.postId, post.boardId)}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.RowAction></S.Column>
                                     <S.Column role="cell" $align={"left"}><S.RowAction type="button" onClick={() => navigate(`/users/${post.userId}`)}>{post.userNickname}</S.RowAction></S.Column>
                                     <S.Column role="cell"><S.Text $color={"var(--color-text-secondary)"}>{formatDate(post.createdAt, 3)}</S.Text></S.Column>
-                                    <S.Column role="cell"><S.Text $color={"var(--color-text-secondary)"}>{post.viewCnt}</S.Text></S.Column>
+                                    <S.Column data-numeric="" role="cell"><S.Text $color={"var(--color-text-secondary)"}>{post.viewCnt}</S.Text></S.Column>
                                 </S.Row>
                             ))}
                         </tbody>

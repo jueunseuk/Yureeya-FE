@@ -73,7 +73,7 @@ export const ColumnContour = styled.div`
 
 export const Button = styled.button`
     ${buttonDensity}
-    width: 280px;
+    width: min(100%, 280px);
     align-self: center;
     border: none;
     border-radius: var(--radius-lg);
@@ -92,27 +92,11 @@ export const Button = styled.button`
     }
 `;
 
-export const LogWrapper = styled.div`
-    width: 100%;
-    overflow: auto;
+export const LogDescription = styled.div`
     display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-`;
-
-export const LogItem = styled.div`
-    width: 100%;
-    display: flex;
-    justify-content: flex-start;
     align-items: center;
-    padding: 8px 0px;
-    border-radius: var(--radius-sm);
-    border-bottom: 1px solid var(--color-border);
-
-    &:hover {
-        background-color: var(--color-surface-hover);
-    }
+    flex-wrap: wrap;
+    gap: var(--spacing-1) var(--spacing-2);
 `;
 
 export const TextIcon = styled.div`
@@ -120,7 +104,6 @@ export const TextIcon = styled.div`
     background-color: ${({$bg}) => $bg};
     color: ${({$color}) => $color};
     padding: 1px 5px;
-    margin: 0 15px;
     font-size: 12px;
     font-weight: 700;
     border-radius: var(--radius-sm);

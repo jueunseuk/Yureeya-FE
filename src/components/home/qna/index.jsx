@@ -1,3 +1,5 @@
+import { TableStateCell } from "@/common/basic/TableStyles";
+import { activateOnKey } from "@/common/basic/activateOnKey";
 import * as Q from "@/apis/qna.js";
 import * as S from "./styles";
 import { useEffect, useState } from "react";
@@ -47,7 +49,7 @@ const UnresolvedQna = () => {
                     <S.Text $size={"13px"} $color={"var(--color-text-secondary)"}>로그인 후 질문을 확인할 수 있습니다.</S.Text>
                 </S.EmptyArea>
                 :
-                <S.Table role="table">
+                <S.Table data-table-density="compact" data-table-interactive="" aria-label="답변을 기다리는 질문" aria-busy={skeleton} role="table">
                     <colgroup>
                         <col style={{width: "15%"}}/>
                         <col style={{width: "41%"}}/>
@@ -69,9 +71,9 @@ const UnresolvedQna = () => {
                             :
                             questions.length === 0 ?
                                 <S.Row role="row">
-                                    <S.Column role="cell" colSpan={6}>
+                                    <TableStateCell data-table-state="" role="cell" colSpan={6}>
                                         <S.Text $size={"13px"} $color={"var(--color-text-secondary)"}>답변을 기다리는 질문이 없습니다.</S.Text>
-                                    </S.Column>
+                                    </TableStateCell>
                                 </S.Row>
                                 :
                                 questions.slice(0, 5).map((question) => (
@@ -79,11 +81,11 @@ const UnresolvedQna = () => {
                                         <S.FirstColumn role="cell">
                                             <S.Text style={{cursor: "pointer"}}>[질문게시판]</S.Text>
                                         </S.FirstColumn>
-                                        <S.Column role="cell" $align={"left"} style={{cursor: "pointer"}} onClick={() => navigate("/qna")}>{question.title}</S.Column>
-                                        <S.Column role="cell" $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${question.user.userId}`)} style={{cursor: "pointer"}}>{question.user.nickname}</S.Column>
+                                        <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} role="cell" $align={"left"} style={{cursor: "pointer"}} onClick={() => navigate("/qna")}>{question.title}</S.Column>
+                                        <S.Column data-table-action="" tabIndex={0} onKeyDown={activateOnKey} role="cell" $align={"left"} $size={"12px"} onClick={() => navigate(`/users/${question.user.userId}`)} style={{cursor: "pointer"}}>{question.user.nickname}</S.Column>
                                         <S.Column role="cell" $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(question.createdAt, 3)}</S.Column>
-                                        <S.Column role="cell" style={{padding: "0px 16px"}}>
-                                            <S.Text $size={"12px"} $weight={"700"} $color={"white"} style={{display: "block", backgroundColor: "#4AC5F3", borderRadius: "5px", padding: "3px 0px", textAlign: "center"}}>{question.status}</S.Text>
+                                        <S.Column role="cell">
+                                            <S.Status>{question.status}</S.Status>
                                         </S.Column>
                                     </S.Row>
                                 ))
