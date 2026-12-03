@@ -1,3 +1,4 @@
+import searchIcon from "@/assets/icon/etc/search.png";
 import * as S from "./style";
 import * as SE from "@/apis/search";
 import * as BC from "@/common/basic/BasicComponent";
@@ -102,12 +103,11 @@ const SearchComponent = () => {
         const pages = Array.from({ length: pagination.totalPages }, (_, i) => i + 1);
 
         return (
-            <S.PaginationArea>
+            <S.PaginationArea aria-label="목록 페이지">
                 {pages.map((pageNum) => (
                     <S.PageButton
                         key={pageNum}
-                        $weight={page === pageNum - 1 ? "700" : "400"}
-                        $border={page === pageNum - 1 ? "1px" : "0px"}
+                        aria-current={page === pageNum - 1 ? "page" : undefined}
                         onClick={() => handleClickPage(pageNum)}
                     >
                         {pageNum}
@@ -119,57 +119,54 @@ const SearchComponent = () => {
 
     return (
         <>
-            <S.Wrapper style={{backgroundColor: "#fcf9e5ff"}}>
-                <BC.Text $size={"20px"} $weight={"600"} style={{textAlign: "center"}}>검색</BC.Text>
+            <S.Wrapper>
+                <h1 className="typo-heading-1">검색</h1>
                 <BC.VerticalWrapper $gap={"10px"}>
-                    <BC.HorizontalWrapper $jc={"flex-start"} $ai={"center"} $gap={"10px"} style={{width: "100%"}}>
+                    <BC.HorizontalWrapper $jc={"flex-start"} $ai={"center"} $gap={"10px"} style={{width: "100%", flexWrap: "wrap"}}>
                         <BC.Text $size={"15px"} $weight={"700"}>검색 대상</BC.Text>
-                        <BC.Text $size={"15px"} $weight={"700"} style={{margin: "0 5px"}}>|</BC.Text>
-                        <S.SelectItem $select={type === "nickname"} onClick={() => setType("nickname")}>
+                        <S.SelectItem $select={type === "nickname"} aria-pressed={type === "nickname"} type="button" onClick={() => setType("nickname")}>
                             닉네임
                             {type === "nickname" && <BC.Icon src={check} $w={"11px"} />}
                         </S.SelectItem>
-                        <S.SelectItem $select={type === "title"} onClick={() => setType("title")}>
+                        <S.SelectItem $select={type === "title"} aria-pressed={type === "title"} type="button" onClick={() => setType("title")}>
                             제목
                             {type === "title" && <BC.Icon src={check} $w={"11px"} />}
                         </S.SelectItem>
-                        <S.SelectItem $select={type === "content"} onClick={() => setType("content")}>
+                        <S.SelectItem $select={type === "content"} aria-pressed={type === "content"} type="button" onClick={() => setType("content")}>
                             내용
                             {type === "content" && <BC.Icon src={check} $w={"11px"} />}
                         </S.SelectItem>
-                        <S.SelectItem $select={type === "comment"} onClick={() => setType("comment")}>
+                        <S.SelectItem $select={type === "comment"} aria-pressed={type === "comment"} type="button" onClick={() => setType("comment")}>
                             댓글
                             {type === "comment" && <BC.Icon src={check} $w={"11px"} />}
                         </S.SelectItem>
-                        <S.SelectItem $select={type === "gallery"} onClick={() => setType("gallery")}>
+                        <S.SelectItem $select={type === "gallery"} aria-pressed={type === "gallery"} type="button" onClick={() => setType("gallery")}>
                             갤러리
                             {type === "gallery" && <BC.Icon src={check} $w={"11px"} />}
                         </S.SelectItem>
                     </BC.HorizontalWrapper>
-                    <BC.HorizontalWrapper $jc={"flex-start"} $ai={"center"} $gap={"10px"} style={{width: "100%"}}>
+                    <BC.HorizontalWrapper $jc={"flex-start"} $ai={"center"} $gap={"10px"} style={{width: "100%", flexWrap: "wrap"}}>
                         <BC.Text $size={"15px"} $weight={"700"}>정렬 기준</BC.Text>
-                        <BC.Text $size={"15px"} $weight={"700"} style={{margin: "0 5px"}}>|</BC.Text>
-                        <S.SelectItem $select={sort === "createdAt"} onClick={() => setSort("createdAt")}>
+                        <S.SelectItem $select={sort === "createdAt"} aria-pressed={sort === "createdAt"} type="button" onClick={() => setSort("createdAt")}>
                             최신순
                             {sort === "createdAt" && <BC.Icon src={check} $w={"11px"} />}
                         </S.SelectItem>
                     </BC.HorizontalWrapper>
-                    <BC.HorizontalWrapper $jc={"flex-start"} $ai={"center"} $gap={"10px"} style={{width: "100%"}}>
+                    <BC.HorizontalWrapper $jc={"flex-start"} $ai={"center"} $gap={"10px"} style={{width: "100%", flexWrap: "wrap"}}>
                         <BC.Text $size={"15px"} $weight={"700"}>정렬 방향</BC.Text>
-                        <BC.Text $size={"15px"} $weight={"700"} style={{margin: "0 5px"}}>|</BC.Text>
-                        <S.SelectItem $select={direction === "DESC"} onClick={() => setDirection("DESC")}>
+                        <S.SelectItem $select={direction === "DESC"} aria-pressed={direction === "DESC"} type="button" onClick={() => setDirection("DESC")}>
                             내림차순
                             {direction === "DESC" && <BC.Icon src={check} $w={"11px"} />}
                         </S.SelectItem>
-                        <S.SelectItem $select={direction === "ASC"} onClick={() => setDirection("ASC")}>
+                        <S.SelectItem $select={direction === "ASC"} aria-pressed={direction === "ASC"} type="button" onClick={() => setDirection("ASC")}>
                             오름차순
                             {direction === "ASC" && <BC.Icon src={check} $w={"11px"} />}
                         </S.SelectItem>
                     </BC.HorizontalWrapper>
                 </BC.VerticalWrapper>
                 <BC.HorizontalWrapper $jc={"center"}>
-                    <S.SearchInput type="search" value={searchText} onKeyDown={handleKeyDown} onChange={(e) => setSearchText(e.target.value)} placeholder={`${getTypeToKorean(type)}(으)로 검색..`} />
-                    <S.SearchButton onClick={handleSearch} />
+                    <S.SearchInput type="search" aria-label="검색어" value={searchText} onKeyDown={handleKeyDown} onChange={(e) => setSearchText(e.target.value)} placeholder={`${getTypeToKorean(type)}(으)로 검색..`} />
+                    <S.SearchButton onClick={handleSearch} aria-label="검색 실행"><img src={searchIcon} alt="" /></S.SearchButton>
                 </BC.HorizontalWrapper>
             </S.Wrapper>
             <S.Wrapper>

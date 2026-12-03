@@ -1,24 +1,18 @@
 import styled, { keyframes } from "styled-components";
 
 const shimmer = keyframes`
-    0% {
-        background-position: -200px 0;
-    }
-    100% {
-        background-position: 200px 0;
-    }
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
 `;
 
-export const SkeletonItem = styled.div`
-    width: ${({$width}) => $width || "200px"};
-    height: ${({$height}) => $height|| "200px"};
-    background: linear-gradient(
-        135deg,
-        #F5F5F5 0%,
-        #E0E0E0 50%,
-        #F5F5F5 100%
-    );
-    background-size: ${({$size}) => $size || "600px"} 100%;
-    animation: ${shimmer} 5s infinite linear;
-    border-radius: ${({$radius}) => $radius || "8px"};
+export const SkeletonItem = styled.div.attrs({ "aria-hidden": true })`
+    width: ${({ $width }) => $width || "200px"};
+    max-inline-size: 100%;
+    height: ${({ $height }) => $height || "200px"};
+    background: linear-gradient(100deg, var(--color-surface-secondary) 25%, var(--color-surface-hover) 50%, var(--color-surface-secondary) 75%);
+    background-size: ${({ $size }) => $size || "200%"} 100%;
+    animation: ${shimmer} 1.8s linear infinite;
+    border-radius: ${({ $radius }) => $radius || "var(--radius-md)"};
+
+    @media (prefers-reduced-motion: reduce) { animation: none; }
 `;

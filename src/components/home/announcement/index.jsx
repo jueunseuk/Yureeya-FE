@@ -54,40 +54,40 @@ const AnnouncementSummary = () => {
         <>
             <S.Wrapper>
                 <S.TitleArea>
-                    <S.Text $size={"16px"} $weight={"600"}>공지사항</S.Text>
-                    <S.Text $size={"12px"} style={{cursor: "pointer"}} onClick={() => navigate("/announcement")}>더보기</S.Text>
+                    <S.Text as="h2">공지사항</S.Text>
+                    <S.Action type="button" onClick={() => navigate("/announcement")}>더보기</S.Action>
                 </S.TitleArea>
-                <S.Table>
+                <S.Table role="table">
                     <colgroup>
                         <col style={{ width: "15%" }} />
                         <col style={{ width: "65%" }} />
                         <col style={{ width: "10%" }} />
                         <col style={{ width: "10%" }} />
                     </colgroup>
-                    <tbody>
+                    <tbody role="rowgroup">
                         {recentData.map((announcement) => (
-                            <S.Row key={announcement.announcementId}>
-                                    <S.FirstColumn><S.Text>[ {announcement.name} ]</S.Text></S.FirstColumn>
-                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(announcement.announcementId)}><S.Text style={{cursor: "pointer"}}>{announcement.title}</S.Text></S.Column>
-                                    <S.Column $align={"left"}><S.Text onClick={() => navigate(`/users/${announcement.userId}`)} style={{cursor: "pointer"}}>{announcement.nickname}</S.Text></S.Column>
-                                    <S.Column><S.Text $color={"#878787"}>{formatDate(announcement.createdAt, 3)}</S.Text></S.Column>
+                            <S.Row role="row" key={announcement.announcementId}>
+                                    <S.FirstColumn role="cell"><S.Text>[ {announcement.name} ]</S.Text></S.FirstColumn>
+                                    <S.Column role="cell" $align={"left"}><S.RowAction type="button" onClick={() => handleNavigatePost(announcement.announcementId)}>{announcement.title}</S.RowAction></S.Column>
+                                    <S.Column role="cell" $align={"left"}><S.RowAction type="button" onClick={() => navigate(`/users/${announcement.userId}`)}>{announcement.nickname}</S.RowAction></S.Column>
+                                    <S.Column role="cell"><S.Text $color={"var(--color-text-secondary)"}>{formatDate(announcement.createdAt, 3)}</S.Text></S.Column>
                                 </S.Row>
                         ))}
                         {skeleton ? 
                             Array.from({ length: 5 }).map((_, index) => (
-                                <S.Row key={index}>
-                                    <S.FirstColumn><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.FirstColumn>
-                                    <S.Column><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
-                                    <S.Column><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
-                                    <S.Column><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
+                                <S.Row role="row" key={index}>
+                                    <S.FirstColumn role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.FirstColumn>
+                                    <S.Column role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
+                                    <S.Column role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
+                                    <S.Column role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
                                 </S.Row>
                             ))
                             : announcementData.map((announcement) => (
-                                <S.Row key={announcement.announcementId}>
-                                    <S.FirstColumn><S.Text>[ {announcement.name} ]</S.Text></S.FirstColumn>
-                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(announcement.announcementId)}><S.Text style={{cursor: "pointer"}}>{announcement.title}</S.Text></S.Column>
-                                    <S.Column $align={"left"}><S.Text onClick={() => navigate(`/users/${announcement.userId}`)} style={{cursor: "pointer"}}>{announcement.nickname}</S.Text></S.Column>
-                                    <S.Column><S.Text $color={"#878787"}>{formatDate(announcement.createdAt, 3)}</S.Text></S.Column>
+                                <S.Row role="row" key={announcement.announcementId}>
+                                    <S.FirstColumn role="cell"><S.Text>[ {announcement.name} ]</S.Text></S.FirstColumn>
+                                    <S.Column role="cell" $align={"left"}><S.RowAction type="button" onClick={() => handleNavigatePost(announcement.announcementId)}>{announcement.title}</S.RowAction></S.Column>
+                                    <S.Column role="cell" $align={"left"}><S.RowAction type="button" onClick={() => navigate(`/users/${announcement.userId}`)}>{announcement.nickname}</S.RowAction></S.Column>
+                                    <S.Column role="cell"><S.Text $color={"var(--color-text-secondary)"}>{formatDate(announcement.createdAt, 3)}</S.Text></S.Column>
                                 </S.Row>
                         ))}
                     </tbody>

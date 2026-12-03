@@ -1,12 +1,12 @@
+import { contentSurface } from "@/common/basic/contentStyles";
+import { fieldControl } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
+    ${contentSurface}
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 20px;
 `;
 
 export const Title = styled.div`
@@ -14,7 +14,7 @@ export const Title = styled.div`
     justify-content: flex-start;
     align-items: center;
     width: 100%;
-    font-size: 16px;
+    font: var(--font-heading-2);
     font-weight: 600;
 `;
 
@@ -39,11 +39,12 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     gap: ${({$gap}) => $gap || "10px"};
     align-items: center;
 `;
@@ -51,10 +52,10 @@ export const HorizontalWrapper = styled.div`
 export const TextBox = styled.div`
     font-size: 13px;
     font-weight: 700;
-    color: #B3A225;
+    color: var(--color-secondary);
     padding: 7px 13px;
-    background-color: #f4f3e9ff;
-    border-radius: 10px;
+    background-color: var(--color-secondary-subtle);
+    border-radius: var(--radius-lg);
     margin-top: 10px;
 `;
 
@@ -65,18 +66,18 @@ export const Table = styled.table`
 `;
 
 export const Row = styled.tr`
-    border: 1px solid black;
+    border: 1px solid var(--color-border-strong);
     width: 100%;
 `;
 
 export const Column = styled.td`
     font-size: ${({$size}) => $size || "13px"};
-    background-color: ${({$isToday}) => ($isToday ? "#F9F9F9" : "white")};
-    width: 350px;
+    background-color: ${({$isToday}) => ($isToday ? "var(--color-surface-secondary)" : "var(--color-surface)")};
+    width: min(100%, 350px);
     padding: 8px;
     text-align: ${({$align}) => $align || "center"};
-    color: ${({$color}) => $color || "black"};
-    border: 1px solid black;
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
+    border: 1px solid var(--color-border-strong);
 `;
 
 export const TableBox = styled.div`
@@ -93,22 +94,19 @@ export const AttendanceArea = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #F4F3E9;
+    background-color: var(--color-secondary-subtle);
     width: 100%;
     padding: 10px;
     margin-top: 25px;
 `;
 
 export const InputField = styled.textarea`
-    font-size: 14px;
-    width: 735px;
+    ${fieldControl}
+    width: min(100%, 735px);
     height: 65px;
     min-height: 65px;
     max-height: 130px;
-    border: 1px solid #E4E4E4;
-    outline: none;
     padding: 10px;
-    font-size: 14px;
     resize: vertical;
 `;
 
@@ -118,9 +116,9 @@ export const AttendanceButton = styled.div`
     align-items: center;
     width: 65px;
     height: 65px;
-    background-color: ${({disabled}) => (disabled ? "#B8B8B8" : "#C6BC73")};
+    background-color: ${({disabled}) => (disabled ? "var(--color-surface-secondary)" : "var(--color-primary)")};
     font-weight: 700;
-    color: white;
+    color: var(--color-on-primary);
     font-size: 13px;
     cursor: ${({ disabled }) => (disabled ? "" : "pointer")};
 `;
@@ -135,7 +133,7 @@ export const AttendanceBlock = styled.div`
 
 export const UserProfile = styled.img`
     width: 50px;
-    heigth: 50px;
+    height: 50px;
     max-height: 50px;
     border-radius: 50px;
     object-fit: cover;
@@ -147,9 +145,9 @@ export const ContentBox = styled.div`
     position: relative;
     flex-direction: column;
     padding: 13px 15px;
-    background-color: #F4F3E9;
-    width: 750px;
-    border-radius: 10px;
+    background-color: var(--color-secondary-subtle);
+    width: min(100%, 750px);
+    border-radius: var(--radius-lg);
     gap: 10px;
 
     &::before {
@@ -159,7 +157,7 @@ export const ContentBox = styled.div`
         left: -10px;
         width: 0;
         height: 0;
-        border-right: 10px solid #F4F3E9;
+        border-right: 10px solid var(--color-secondary-subtle);
         border-top: 8px solid transparent;
         border-bottom: 8px solid transparent;
     }
@@ -172,7 +170,7 @@ export const IconArea = styled.img`
 
 export const AttendanceTextBox = styled.div`
     width: 100%;
-    background-color: white;
+    background-color: var(--color-surface);
     padding: 10px;
     font-size: 12px;
     font-weight: 500;
@@ -195,5 +193,5 @@ export const Icon = styled.img`
     cursor: pointer;
     position: absolute;
     top: 10px;
-    left: 710px;
+    inset-inline-end: var(--spacing-3);
 `;

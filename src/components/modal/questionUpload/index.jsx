@@ -25,7 +25,7 @@ const QuestionUpload = ({onClose}) => {
 
     return (
         <>
-            <S.Wrapper>
+            <S.Wrapper label="질문 등록" onDismiss={onClose}>
                 <S.Content>
                     <S.Text $size={"20px"} $weight={"700"} style={{textAlign: "center", width: "100%"}}>질문하기</S.Text>
                     <S.VerticalWrapper $gap={"15px"}>
@@ -39,15 +39,15 @@ const QuestionUpload = ({onClose}) => {
                         </S.VerticalWrapper>
                         <S.VerticalWrapper $gap={"5px"}>
                             <S.Text $size={"16px"} $weight={"700"}>모래알</S.Text>
-                            <S.Text $size={"14px"} $weight={"400"} $color={"#878787"}>답변을 해준 사용자에게 제공하는 모래알이니 신중하게 정해주세요.</S.Text>
+                            <S.Text $size={"14px"} $weight={"400"} $color={"var(--color-text-secondary)"}>답변을 해준 사용자에게 제공하는 모래알이니 신중하게 정해주세요.</S.Text>
                             <S.InputNumber value={sandCnt} min={1} max={100} onChange={(e) => setSandCnt(e.target.value)} placeholder="1 ~ 100 사이로 작성" $height={"100px"} />
                         </S.VerticalWrapper>
                     </S.VerticalWrapper>
 
                     <S.HorizontalWrapper $jc={"center"} $gap={"15px"} style={{width: "100%"}}>
                         <S.HorizontalWrapper $jc={"center"} $gap={"15px"} style={{width: "100%"}}>
-                            <S.Button disabled={title.length < 1 || content.length < 1 || sandCnt < 1 || sandCnt > 100} $bg={"#C6BC73"} onClick={requestComplaintUpload}>제출</S.Button>
-                            <S.Button $bg={"#B7B7B7"} onClick={onClose}>취소</S.Button>
+                            <S.Button disabled={title.length < 1 || content.length < 1 || sandCnt < 1 || sandCnt > 100} $bg={"var(--color-primary)"} onClick={requestComplaintUpload}>제출</S.Button>
+                            <S.Button $bg={"var(--color-surface-secondary)"} onClick={onClose}>취소</S.Button>
                         </S.HorizontalWrapper>
                     </S.HorizontalWrapper>
                 </S.Content>

@@ -1,5 +1,5 @@
 import * as S from "./styles";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Experience from "../childGraph/experience";
 import Glass from "../childGraph/glass";
 import Sand from "../childGraph/sand";
@@ -11,18 +11,6 @@ const tabs = ["경험치", "모래알", "유리 조각", "활동 온도", "응�
 
 const ParentGraph = ({userId}) => {
     const [selected, setSelected] = useState(0);
-    const [underline, setUnderline] = useState({ width: 0, offset: 0 });
-    const refs = useRef([]);
-
-    useEffect(() => {
-        if(refs.current[selected]) {
-            const el = refs.current[selected];
-            setUnderline({
-                width: el.offsetWidth,
-                offset: el.offsetLeft,
-            });
-        }
-    }, [selected]);
 
     const getGraphComponent = (selected) => {
         switch (selected) {
@@ -44,13 +32,11 @@ const ParentGraph = ({userId}) => {
                     {tabs.map((tab, idx) => (
                         <S.NavigateText
                             key={tab}
-                            ref={(el) => (refs.current[idx] = el)}
-                            $active={selected === idx}
+                            aria-pressed={selected === idx}
                             onClick={() => setSelected(idx)}>
                             {tab}
                         </S.NavigateText>
                     ))}
-                    <S.Underline $width={underline.width} $offset={underline.offset} />
                 </S.TabWrapper>
             </S.HorizontalWrapper>
             {getGraphComponent(selected)}

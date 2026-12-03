@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { sectionHeading, sectionAction } from "../sectionStyles";
 
 export const Wrapper = styled.div`
     display: flex;
@@ -7,13 +8,7 @@ export const Wrapper = styled.div`
 `;
 
 export const TitleArea = styled.div`
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px;
-    height: 24px;
-    border-bottom: 2px solid black;
-    cursor: defualt;
+    ${sectionHeading}
 `;
 
 export const ContentArea = styled.div`
@@ -32,5 +27,8 @@ export const RankItem = styled.div`
     width: 100%;
     border-radius: 5px;
     padding: 7px 10px;
-    transition: all 0.2s ease;
+`;
+export const More = styled.button`
+    ${sectionAction}
+    font: var(--font-label);
 `;

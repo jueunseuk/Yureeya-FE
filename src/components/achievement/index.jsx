@@ -4,7 +4,7 @@ import * as A from "@/apis/achievement";
 import * as U from "@/apis/user";
 import sand from "@/assets/icon/user/sand.svg";
 import glass from "@/assets/icon/user/glass.svg";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ACHIEVEMENTS } from "@/constants/achievements";
 import { formatDate } from "@/util/dateFormatter";
@@ -13,24 +13,12 @@ const AchievementComponent = () => {
     const navigate = useNavigate();
     const [achieveData, setAchieveData] = useState([]);
     const [selectedTap, setSelectedTap] = useState(0);
-    const [underline, setUnderline] = useState({ width: 0, offset: 0 });
-    const refs = useRef([]);
 
     const [page, setPage] = useState(0);
     const [size, setSize] = useState(100);
     const [sort, setSort] = useState("createdAt");
     const [direction, setDirection] = useState("ASC");
     const [type, setType] = useState(null);
-
-    useEffect(() => {
-        if(refs.current[selectedTap]) {
-            const el = refs.current[selectedTap];
-            setUnderline({
-                width: el.offsetWidth,
-                offset: el.offsetLeft,
-            });
-        }
-    }, [selectedTap]);
 
     const fetchAchieveData = async () => {
         try {
@@ -81,13 +69,11 @@ const AchievementComponent = () => {
                     {ACHIEVEMENTS.map((r, idx) => (
                         <S.NavigateText
                             key={r.id}
-                            ref={(el) => (refs.current[idx] = el)}
-                            $active={selectedTap === idx}
+                            aria-pressed={selectedTap === idx}
                             onClick={() => {setSelectedTap(idx); setType(r.type); }}>
                             {r.name}
                         </S.NavigateText>
                     ))}
-                    <S.Underline $width={underline.width} $offset={underline.offset} />
                 </S.TabWrapper>
                 <BC.Text style={{textAlign: "left", width: "100%"}}>{ACHIEVEMENTS[selectedTap].description}</BC.Text>
             </BC.VerticalWrapper>
@@ -103,9 +89,9 @@ const AchievementComponent = () => {
                                     <BC.Image src={a.imageUrl} $w={"80%"} />
                                     <BC.VerticalWrapper>
                                         <BC.Text $size={"15px"} $weight={"600"}>{a.name}</BC.Text>
-                                        <BC.Text $color={"#878787"}>{a.description}</BC.Text>
+                                        <BC.Text $color={"var(--color-text-secondary)"}>{a.description}</BC.Text>
                                     </BC.VerticalWrapper>
-                                    <BC.Text $color={"#878787"}>{formatDate(a.createdAt, 1)}</BC.Text>
+                                    <BC.Text $color={"var(--color-text-secondary)"}>{formatDate(a.createdAt, 1)}</BC.Text>
                                     <BC.HorizontalWrapper $gap={"10px"}>
                                         {a.achievementRewards.map((ar) => (
                                             <BC.HorizontalWrapper key={ar.achievementRewardId} $gap={"5px"}>

@@ -71,15 +71,15 @@ const MessageListSearch = () => {
             {openChatPageModal && <Chatpage chatRoom={selectChatRoom} onClose={() => {setOpenChatPageModel(false); fetchMessageList()}}/>}
             <BC.HorizontalWrapper $gap={"15px"} style={{width: "100%"}}>
                 <BC.Icon src={search}/>
-                <BC.Input type="search" $w={"70%"} style={{padding: "5px", border: "none", borderBottom: "1px solid black", background: "linear-gradient(0deg, #F8F8F8, white 30%)"}}
+                <BC.Input type="search" $w={"70%"} style={{padding: "5px", border: "none", borderBottom: "1px solid var(--color-border-strong)", background: "linear-gradient(0deg, var(--color-background), var(--color-surface) 30%)"}}
                     placeholder="그룹 이름으로 검색.."
                     onChange={handleSearch}
                 />
             </BC.HorizontalWrapper>
             <BC.Text $size={"12px"} style={{textAlign: "center", padding: "10px 0 0 0"}}>총 <BC.Text $weight={"600"} style={{display: "inline"}}>{filteredData.length}</BC.Text>개의 방</BC.Text>
-            <BC.VerticalWrapper style={{borderTop: "1px solid #ddd"}}>
+            <BC.VerticalWrapper style={{borderTop: "1px solid var(--color-border)"}}>
                 {filteredData.length === 0 ?
-                    <BC.Text $size={"13px"} $color={"#878787"} style={{padding: "20px"}}>채팅 그룹이 없습니다..</BC.Text>
+                    <BC.Text $size={"13px"} $color={"var(--color-text-secondary)"} style={{padding: "20px"}}>채팅 그룹이 없습니다..</BC.Text>
                 :
                     filteredData.map((chatRoom) => (
                         <S.ChatListItem key={chatRoom.chatRoomId} onClick={() => {setSelectChatRoom(chatRoom); setOpenChatPageModel(true);}}>
@@ -87,7 +87,7 @@ const MessageListSearch = () => {
                                 {chatRoom.name}
                                 <BC.Text $weight={"500"} $color={getMemberCountColor(chatRoom.totalMember, chatRoom.maxMember)}>{`${chatRoom.totalMember}/${chatRoom.maxMember}`}</BC.Text>
                             </BC.Text>
-                            <BC.Text $color={"#878787"} style={{minWidth: "35%"}}>마지막 대화 : {formatDate(chatRoom.lastUpdatedAt, 3)}</BC.Text>
+                            <BC.Text $color={"var(--color-text-secondary)"} style={{minWidth: "35%"}}>마지막 대화 : {formatDate(chatRoom.lastUpdatedAt, 3)}</BC.Text>
                             <S.ChatPlusIcon src={join} title="그룹 채팅에 참여하기" onClick={() => handleJoinChatRoom(chatRoom)}/>
                         </S.ChatListItem>
                 ))}

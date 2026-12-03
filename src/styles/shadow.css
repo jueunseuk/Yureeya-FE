@@ -1,0 +1,11 @@
+:root {
+    --shadow-sm: 0 1px 2px rgb(16 23 28 / 5%);
+    --shadow-md: 0 4px 12px rgb(16 23 28 / 8%);
+    --shadow-lg: 0 12px 32px rgb(16 23 28 / 12%);
+}
+
+:root[data-theme="dark"] {
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 20%);
+    --shadow-md: 0 4px 12px rgb(0 0 0 / 28%);
+    --shadow-lg: 0 12px 32px rgb(0 0 0 / 40%);
+}

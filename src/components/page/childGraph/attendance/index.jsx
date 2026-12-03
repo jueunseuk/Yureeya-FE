@@ -59,24 +59,24 @@ const Attendance = ({userId}) => {
                     <S.Text $size={"16px"}>{data.week}</S.Text>
                 </S.FieldWrapper>
                 <S.FieldWrapper>
-                    <S.Text $size={"16px"} $color={"#aaa"}>전주 대비 상승</S.Text>
-                    <S.Text $size={"16px"} $color={"#aaa"}>{data.incrementByWeek}</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>전주 대비 상승</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>{data.incrementByWeek}</S.Text>
                 </S.FieldWrapper>
                 <S.FieldWrapper>
                     <S.Text $size={"16px"}>이번달 출석 수</S.Text>
                     <S.Text $size={"16px"}>{data.month}</S.Text>
                 </S.FieldWrapper>
                 <S.FieldWrapper>
-                    <S.Text $size={"16px"} $color={"#aaa"}>전월 대비 상승</S.Text>
-                    <S.Text $size={"16px"} $color={"#aaa"}>{data.incrementByWeek}</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>전월 대비 상승</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>{data.incrementByWeek}</S.Text>
                 </S.FieldWrapper>
                 <S.FieldWrapper>
                     <S.Text $size={"16px"}>올해 출석 수</S.Text>
                     <S.Text $size={"16px"}>{data.month}</S.Text>
                 </S.FieldWrapper>
                 <S.FieldWrapper>
-                    <S.Text $size={"16px"} $color={"#aaa"}>전년 대비 상승</S.Text>
-                    <S.Text $size={"16px"} $color={"#aaa"}>{data.incrementByMonth}</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>전년 대비 상승</S.Text>
+                    <S.Text $size={"16px"} $color={"var(--color-text-muted)"}>{data.incrementByMonth}</S.Text>
                 </S.FieldWrapper>
             </S.VerticalWrapper>
 

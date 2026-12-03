@@ -135,11 +135,11 @@ const SongDetail = () => {
                         }
                     </BC.HorizontalWrapper>
 
-                    <BC.Text $size={"14px"} $color={"#666"}>
+                    <BC.Text $size={"14px"} $color={"var(--color-text-secondary)"}>
                         {songData.albumTitle}
                     </BC.Text>
 
-                    <BC.Text $size={"13px"} $color={"#888"}>
+                    <BC.Text $size={"13px"} $color={"var(--color-text-secondary)"}>
                         {songData.sequence}번 트랙
                     </BC.Text>
 
@@ -167,7 +167,7 @@ const SongDetail = () => {
                         크레딧
                     </BC.Text>
 
-                    <BC.Text $size={"12px"} $color={"#888"}>
+                    <BC.Text $size={"12px"} $color={"var(--color-text-secondary)"}>
                         참여 인원 {creatorCount}명
                     </BC.Text>
                 </BC.HorizontalWrapper>
@@ -176,7 +176,7 @@ const SongDetail = () => {
                     <S.CreditBox>
                         {Object.entries(groupedCreators).map(([role, creators]) => (
                             <S.CreditRow key={role}>
-                                <BC.Text $size={"13px"} $weight={"600"} $color={"#777"}>
+                                <BC.Text $size={"13px"} $weight={"600"} $color={"var(--color-text-secondary)"}>
                                     {CREATOR_ROLE_NAME[role] ?? role}
                                 </BC.Text>
 

@@ -1,3 +1,4 @@
+import { TableRegion } from "@/common/basic/TableRegion";
 import * as P from "@/apis/post";
 import * as C from "@/apis/comment"
 import * as E from "@/apis/empathy";
@@ -244,14 +245,14 @@ const BasicPost = () => {
                                 </S.HorizontalWrapper>
                                 <S.HorizontalWrapper>
                                     <S.Icon src={view} $width={"10px"} $height={"10px"}/>
-                                    <S.Text $size={"12px"} $color={"#878787"} $weight={"600"}>{postData.viewCnt}</S.Text>
+                                    <S.Text $size={"12px"} $color={"var(--color-text-secondary)"} $weight={"600"}>{postData.viewCnt}</S.Text>
                                 </S.HorizontalWrapper>
                                 <S.HorizontalWrapper>
                                     <S.Icon src={comments} $width={"10px"} $height={"10px"}/>
-                                    <S.Text $size={"12px"} $color={"#878787"} $weight={"600"}>{postData.commentCnt}</S.Text>
+                                    <S.Text $size={"12px"} $color={"var(--color-text-secondary)"} $weight={"600"}>{postData.commentCnt}</S.Text>
                                 </S.HorizontalWrapper>
                                 <S.Icon src={ellipse} $width={"3px"} $height={"3px"}/>
-                                <S.Text $size={"12px"} $color={"#878787"}>{formatDate(postData.createdAt, 4)}</S.Text>
+                                <S.Text $size={"12px"} $color={"var(--color-text-secondary)"}>{formatDate(postData.createdAt, 4)}</S.Text>
                             </S.HorizontalWrapper>
                         </S.VerticalWrapper>
                         <S.Contour />
@@ -262,7 +263,7 @@ const BasicPost = () => {
                         </S.VerticalWrapper>
                         <S.HorizontalWrapper $gap={"10px"} style={{marginBottom: "30px"}}>
                             <S.NavigateButton onClick={handleNavigatePostList}><S.Icon src={list} $width={"13px"} $height={"10px"}/>목록</S.NavigateButton>
-                            <S.EmpathyButton disabled={isDisabled} $bg={alreadyEmpathy ? "#C6BC73" : "#e2e2e2"} onClick={() => handleClickEmpathy(postId)}><S.Icon src={empathy} $width={"13px"} $height={"10px"}/>{empathyCnt}</S.EmpathyButton>
+                            <S.EmpathyButton disabled={isDisabled} $bg={alreadyEmpathy ? "var(--color-primary-subtle)" : "var(--color-surface-secondary)"} onClick={() => handleClickEmpathy(postId)}><S.Icon src={empathy} $width={"13px"} $height={"10px"}/>{empathyCnt}</S.EmpathyButton>
                         </S.HorizontalWrapper>
                     </>
                 )}
@@ -291,7 +292,7 @@ const BasicPost = () => {
                         </BC.HorizontalWrapper>
                         }
                     </BC.HorizontalWrapper>
-                    <S.Text $color={"#878787"} $size={"11px"}>댓글을 작성할 때는 커뮤니티 이용가이드의 댓글 작성 가이드라인을 참고해주세요.</S.Text>
+                    <S.Text $color={"var(--color-text-secondary)"} $size={"11px"}>댓글을 작성할 때는 커뮤니티 이용가이드의 댓글 작성 가이드라인을 참고해주세요.</S.Text>
                 </S.CommentInputArea>
                 <S.CommentList>
                     {fixedCommentData?.length > 0 && (
@@ -312,8 +313,8 @@ const BasicPost = () => {
                                         <S.VerticalWrapper style={{width: "100px", gap: "5px"}}>
                                             <S.InputField style={{minHeight: "100px", width: "700px"}} value={editingContent} onChange={(e) => setEditingContent(e.target.value)}/>
                                             <S.HorizontalWrapper style={{width: "700px", display: "flex", justifyContent: "flex-end", gap: "5px"}}>
-                                                <S.Button $bg={"#C6BC73"} onClick={(() => handleClickUpdateComment(c.commentId))}>수정</S.Button>
-                                                <S.Button $bg={"#e2e2e2ff"} onClick={() => setEditingCommentId(null)}>취소</S.Button>
+                                                <S.Button $bg={"var(--color-primary)"} onClick={(() => handleClickUpdateComment(c.commentId))}>수정</S.Button>
+                                                <S.Button $bg={"var(--color-surface-secondary)"} onClick={() => setEditingCommentId(null)}>취소</S.Button>
                                             </S.HorizontalWrapper>
                                         </S.VerticalWrapper>
                                     )}
@@ -343,8 +344,8 @@ const BasicPost = () => {
                                         <S.VerticalWrapper style={{width: "100px", gap: "5px"}}>
                                             <S.InputField style={{minHeight: "100px", width: "700px"}} value={editingContent} onChange={(e) => setEditingContent(e.target.value)}/>
                                             <S.HorizontalWrapper style={{width: "700px", display: "flex", justifyContent: "flex-end", gap: "5px"}}>
-                                                <S.Button $bg={"#C6BC73"} onClick={(() => handleClickUpdateComment(c.commentId))}>수정</S.Button>
-                                                <S.Button $bg={"#e2e2e2ff"} onClick={() => setEditingCommentId(null)}>취소</S.Button>
+                                                <S.Button $bg={"var(--color-primary)"} onClick={(() => handleClickUpdateComment(c.commentId))}>수정</S.Button>
+                                                <S.Button $bg={"var(--color-surface-secondary)"} onClick={() => setEditingCommentId(null)}>취소</S.Button>
                                             </S.HorizontalWrapper>
                                         </S.VerticalWrapper>
                                     )}
@@ -364,39 +365,41 @@ const BasicPost = () => {
             </S.CommentWrapper>
 
             <BC.VerticalWrapper $ai={"flex-start"}>
-                <BC.Text $size={"15px"} $weight={"600"}><BC.Text $size={"15px"} $weight={"600"} $color={"#C6BC73"} style={{display: "inline"}}>{boardInfo.label}</BC.Text>의 다른 글</BC.Text>
-                <S.Table>
-                    <colgroup>
-                        <col style={{ width: "80px" }} />
-                        <col style={{ width: "400px" }} />
-                        <col style={{ width: "90px" }} />
-                        <col style={{ width: "90px" }} />
-                        <col style={{ width: "90px" }} />
-                        <col style={{ width: "73px" }} />
-                    </colgroup>
-                    <thead>
-                        <S.FirstRow>
-                            <S.Field>번호</S.Field>
-                            <S.Field>제목</S.Field>
-                            <S.Field $align={"left"}>작성자</S.Field>
-                            <S.Field>작성일</S.Field>
-                            <S.Field>조회</S.Field>
-                            <S.Field>추천</S.Field>
-                        </S.FirstRow>
-                    </thead>
-                    <tbody>
-                        {recommendPostData.map((post) => (
-                            <S.Row key={post.postId} $bg={postData.postId === post.postId ? "#F4F3E9" : ""} >
-                                <S.Column>{post.postId}</S.Column>
-                                <S.Column $align={"left"} onClick={() => handleNavigatePost(post.postId)} style={{cursor: "pointer"}}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.Column>
-                                <S.Column $align={"left"} $size={"12px"} style={{cursor: "pointer"}} onClick={() => navigate(`/users/${post.userId}`)}>{post.userNickname}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{formatDate(post.createdAt, 3)}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{post.viewCnt}</S.Column>
-                                <S.Column $color={getEmpathyColor(post.empathyCnt)}>{post.empathyCnt}</S.Column>
-                            </S.Row>
-                        ))}
-                    </tbody>
-                </S.Table>
+                <BC.Text $size={"15px"} $weight={"600"}><BC.Text $size={"15px"} $weight={"600"} $color={"var(--color-primary)"} style={{display: "inline"}}>{boardInfo.label}</BC.Text>의 다른 글</BC.Text>
+                <TableRegion>
+                    <S.Table>
+                        <colgroup>
+                            <col style={{ width: "80px" }} />
+                            <col style={{ width: "400px" }} />
+                            <col style={{ width: "90px" }} />
+                            <col style={{ width: "90px" }} />
+                            <col style={{ width: "90px" }} />
+                            <col style={{ width: "73px" }} />
+                        </colgroup>
+                        <thead>
+                            <S.FirstRow>
+                                <S.Field>번호</S.Field>
+                                <S.Field>제목</S.Field>
+                                <S.Field $align={"left"}>작성자</S.Field>
+                                <S.Field>작성일</S.Field>
+                                <S.Field>조회</S.Field>
+                                <S.Field>추천</S.Field>
+                            </S.FirstRow>
+                        </thead>
+                        <tbody>
+                            {recommendPostData.map((post) => (
+                                <S.Row key={post.postId} $bg={postData.postId === post.postId ? "var(--color-secondary-subtle)" : ""} >
+                                    <S.Column>{post.postId}</S.Column>
+                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(post.postId)} style={{cursor: "pointer"}}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.Column>
+                                    <S.Column $align={"left"} $size={"12px"} style={{cursor: "pointer"}} onClick={() => navigate(`/users/${post.userId}`)}>{post.userNickname}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(post.createdAt, 3)}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{post.viewCnt}</S.Column>
+                                    <S.Column $color={getEmpathyColor(post.empathyCnt)}>{post.empathyCnt}</S.Column>
+                                </S.Row>
+                            ))}
+                        </tbody>
+                    </S.Table>
+                </TableRegion>
             </BC.VerticalWrapper>
         </>
     );

@@ -1,7 +1,7 @@
 import * as S from "./styles";
 import * as BC from "@/common/basic/BasicComponent";
 import * as UI from "@/apis/inventory";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { INVENTORYS } from "@/constants/inventorys";
 import { formatDate } from "@/util/dateFormatter";
 import InventoryUseModal from "@/components/modal/inventoryItemUse";
@@ -12,23 +12,11 @@ const Inventory = () => {
     const [viewImageModalOpen, setViewImageModalOpen] = useState(false);
     const [selectItem, setSelectItem] = useState({});
     const [selectedTap, setSelectedTap] = useState(0);
-    const [underline, setUnderline] = useState({ width: 0, offset: 0 });
-    const refs = useRef([]);
     const [size, setSize] = useState(100);
     const [page, setPage] = useState(0);
     const [sort, setSort] = useState();
     const [direction, setDirection] = useState("DESC");
     const [itemData, setItemData] = useState([]);
-
-    useEffect(() => {
-        if(refs.current[selectedTap]) {
-            const el = refs.current[selectedTap];
-            setUnderline({
-                width: el.offsetWidth,
-                offset: el.offsetLeft,
-            });
-        }
-    }, [selectedTap]);
 
     const fetchShopItemList = async (categoryId) => {
         try {
@@ -86,13 +74,11 @@ const Inventory = () => {
                     {INVENTORYS.map((inventory, idx) => (
                         <S.NavigateText
                             key={inventory.id}
-                            ref={(el) => (refs.current[idx] = el)}
-                            $active={selectedTap === idx}
+                            aria-pressed={selectedTap === idx}
                             onClick={() => setSelectedTap(idx)}>
                             {inventory.name}
                         </S.NavigateText>
                     ))}
-                    <S.Underline $width={underline.width} $offset={underline.offset} />
                 </S.TabWrapper>
                 <S.Text style={{margin: "10px 0", textAlign: "left", width: "100%"}}>{INVENTORYS[selectedTap].description}</S.Text>
                 <S.HorizontalWrapper $jc={"space-between"} style={{width: "100%", padding: "10px 5px"}}>
@@ -114,8 +100,8 @@ const Inventory = () => {
                                     {item.name}
                                     {getItemAmount(item)}
                                 </S.Text>
-                                <S.Text $size={"13px"} $color={"#878787"}>{item.description}</S.Text>
-                                <S.Text $size={"12px"} $color={"#878787"}>{formatDate(item.createdAt, 2)}</S.Text>
+                                <S.Text $size={"13px"} $color={"var(--color-text-secondary)"}>{item.description}</S.Text>
+                                <S.Text $size={"12px"} $color={"var(--color-text-secondary)"}>{formatDate(item.createdAt, 2)}</S.Text>
                             </S.VerticalWrapper>
                         </S.ShopItem>
                     ))}

@@ -1,33 +1,21 @@
+import { fieldControl } from "@/common/basic/FormControls";
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
+import Modal, { ModalPanel } from "@/common/basic/Modal";
 
-export const Wrapper = styled.div`
-    position: fixed;   
-    top: 0;
-    left: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.3);
-    z-index: 999;
-`;
+export const Wrapper = Modal;
 
-export const Content = styled.div`
-    background-color: #F4F3E9;
-    padding: 30px;
-    border-radius: 10px;
-    width: 500px;
+export const Content = styled(ModalPanel)`
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
     gap: 20px;
-    box-shadow: 0px 0px 16px rgb(0, 0, 0, 0.5);
 `;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$justify}) => $justify || "flex-start"};
     align-items: center;
     width: 100%;
@@ -42,7 +30,7 @@ export const Icon = styled.img`
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const InputArea = styled.div`
@@ -56,38 +44,32 @@ export const InputTitle = styled.input.attrs({
     type: "text",
     placeholder: "제목은 간단하게 입력해주세요. (최소 5자, 최대 15자)"
 })`
-    width: 440px;
-    height: 40px;
-    font-size: 13px;
+    ${fieldControl}
+    width: min(100%, 440px);
     padding: 10px;
     background-color: white;
-    border: none;
     border-radius: 8px;
-    outline: none;
 `;
 
 export const InputDesc = styled.textarea.attrs({
     placeholder: "설명은 되도록 자세히 작성해주세요! (최소 10자)"
 })`
-    width: 440px;
+    ${fieldControl}
+    width: min(100%, 440px);
     min-height: 100px;
-    font-size: 13px;
     padding: 10px;
     background-color: white;
-    border: none;
     border-radius: 8px;
     resize: vertical;
-    outline: none;
 `;
 
 export const InputDate = styled.input.attrs({
     type: "date"
 })`
+    ${fieldControl}
     width: 130px;
-    height: 40px;
     padding: 10px;
     background-color: white;
-    border: none;
     border-radius: 8px;
 `;
 
@@ -101,7 +83,7 @@ export const FileArea = styled.div`
 export const FileItem = styled.img`
     width: 80px;
     height: 80px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     cursor: pointer;
     object-fit: cover;
 `;
@@ -119,15 +101,15 @@ export const FileInput = styled.input`
 `;
 
 export const SubmitButton = styled.button`
+    ${buttonDensity}
     align-self: center;
-    width: 330px;
-    height: 40px;
-    background-color: ${({ disabled }) => (disabled ? "#B8B8B8" : "#C6BC73")};
+    width: min(100%, 330px);
+    background-color: ${({ disabled }) => (disabled ? "var(--color-surface-secondary)" : "var(--color-primary)")};
     border: none;
-    border-radius: 15px;
+    border-radius: var(--radius-xl);
     font-weight: 700;
     font-size: 16px;
-    color: white;
+    color: var(--color-on-primary);
     margin-top: 20px;
     cursor: ${({ disabled }) => (disabled ? "" : "pointer")};
 `;
@@ -146,11 +128,11 @@ export const TooltipText = styled.span`
     position: absolute;
     bottom: 150%;
     transform: translateX(-50%);
-    background-color: white;
+    background-color: var(--color-surface);
     color: white;
     padding: 15px;
     border: 1px solid #9C9589;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     white-space: nowrap;
     z-index: 1;
 

@@ -43,8 +43,8 @@ const Cheer = () => {
         <>
             <S.Wrapper>
                 <S.TitleArea>
-                    <S.Text $size={"16px"} $weight={"600"}>응원하기</S.Text>
-                    <S.TooltipWrapper>
+                    <S.Text as="h2">응원하기</S.Text>
+                    <S.TooltipWrapper tabIndex={0} aria-label="응원 안내">
                         <BC.Icon src={information} />
                         <S.TooltipText>
                             <p style={{fontSize: "16px", fontWeight:"700", marginBottom:"5px"}}>응원이란?</p>

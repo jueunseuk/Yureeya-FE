@@ -1,0 +1,76 @@
+:root {
+    --font-display: 700 clamp(2rem, 1.5rem + 2vw, 2.75rem) / 1.2 var(--font-family-base);
+    --font-heading-1: 700 clamp(1.625rem, 1.4rem + 1vw, 2rem) / 1.3 var(--font-family-base);
+    --font-heading-2: 600 clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem) / 1.35 var(--font-family-base);
+    --font-heading-3: 600 clamp(1.125rem, 1rem + 0.6vw, 1.375rem) / 1.4 var(--font-family-base);
+    --font-title-1: 600 1.0625rem / 1.5 var(--font-family-base);
+    --font-title-2: 600 0.9375rem / 1.5 var(--font-family-base);
+    --font-content-1: 400 1rem / 1.65 var(--font-family-base);
+    --font-content-2: 400 0.875rem / 1.6 var(--font-family-base);
+    --font-caption: 400 0.75rem / 1.5 var(--font-family-base);
+    --font-label: 500 0.8125rem / 1.4 var(--font-family-base);
+}
+
+.typo-display {
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+}
+
+.typo-heading-1 {
+    font-size: clamp(1.625rem, 1.4rem + 1vw, 2rem);
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.typo-heading-2 {
+    font-size: clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem);
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.typo-heading-3 {
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.typo-title-1 {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.typo-title-2 {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.typo-content-1 {
+    font-size: 1rem;
+    line-height: 1.65;
+    font-weight: 400;
+}
+
+.typo-content-2 {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.typo-caption {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.typo-label {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    font-weight: 500;
+}

@@ -1,5 +1,4 @@
 import * as S from "./styles";
-import * as BC from "@/common/basic/BasicComponent";
 import notFound from "@/assets/image/404.png";
 
 const WrongPage = ({type}) => {
@@ -13,8 +12,8 @@ const WrongPage = ({type}) => {
 
     return (
         <S.Wrapper>
-            <img src={notFound}></img>
-            <BC.Text $size={"300"}>({getSystemMessage()})</BC.Text>
+            <img src={notFound} alt="" />
+            <h1 className="typo-heading-2">{getSystemMessage()}</h1>
         </S.Wrapper>
     );
 }

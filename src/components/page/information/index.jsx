@@ -90,7 +90,7 @@ const Information = ({isOwner, user}) => {
                         <S.Text $size={"12px"} $weight={"400"} $color={"#1f1f1fff"}>{user.role}</S.Text>
                         <S.Text $size={"14px"} $weight={"700"} $color={user.color}>{user.nickname}</S.Text>
                     </S.HorizontalWrapper>
-                    <S.Text $size={"12px"} $color={"#878787"} style={{height: "14px"}}>{user.email}</S.Text>
+                    <S.Text $size={"12px"} $color={"var(--color-text-secondary)"} style={{height: "14px"}}>{user.email}</S.Text>
                 </S.VerticalWrapper>
                 <S.VerticalWrapper $gap={"15px"} style={{padding: "0 20px"}}>
                     <S.FieldWrapper $jc={"space-between"}>
@@ -122,7 +122,7 @@ const Information = ({isOwner, user}) => {
                     </S.FieldWrapper>
                     <S.ColumnFieldWrapper $ai={"flex-start"} style={{padding: "8px 5px"}}>
                         <S.Text $size={"13px"} $weight={"700"} style={{marginBottom: "3px"}}>한 줄 인사</S.Text>
-                        <S.Text $size={"12px"} $color={"#878787"} style={{textAlign: "left", whiteSpace: "pre-line"}}>{getIntroductionText(user.introduction)}</S.Text>
+                        <S.Text $size={"12px"} $color={"var(--color-text-secondary)"} style={{textAlign: "left", whiteSpace: "pre-line"}}>{getIntroductionText(user.introduction)}</S.Text>
                     </S.ColumnFieldWrapper>
                 </S.VerticalWrapper>
 

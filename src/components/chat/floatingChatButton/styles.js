@@ -1,15 +1,20 @@
 import styled from "styled-components";
 
-export const YulTalk = styled.img`
+export const Trigger = styled.button`
     position: fixed;
-    bottom: 100px;
-    width: 60px;
+    inset-inline-end: max(var(--layout-gutter), env(safe-area-inset-right));
+    inset-block-end: max(var(--spacing-4), env(safe-area-inset-bottom));
+    z-index: var(--z-index-sticky);
+    display: grid;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 56px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
     cursor: pointer;
-    z-index: 999;
-    filter: drop-shadow(3px 4px 4px rgba(0, 0, 0, 0.4));
+    transition: transform var(--transition-fast);
 
-    transition: transform 0.2s ease;
-    &:hover {
-        transform: scale(1.1);
-    }
+    &:hover { transform: translateY(-2px); }
 `;

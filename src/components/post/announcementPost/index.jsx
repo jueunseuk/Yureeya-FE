@@ -83,10 +83,10 @@ const AnnouncementPost = () => {
                                 </S.HorizontalWrapper>
                                 <S.HorizontalWrapper>
                                     <S.Icon src={view} $width={"10px"} $height={"10px"}/>
-                                    <S.Text $size={"12px"} $color={"#878787"} $weight={"600"}>{announcementData.viewCnt}</S.Text>
+                                    <S.Text $size={"12px"} $color={"var(--color-text-secondary)"} $weight={"600"}>{announcementData.viewCnt}</S.Text>
                                 </S.HorizontalWrapper>
                                 <S.Icon src={ellipse} $width={"3px"} $height={"3px"}/>
-                                <S.Text $size={"12px"} $color={"#878787"}>{formatDate(announcementData.createdAt, 4)}</S.Text>
+                                <S.Text $size={"12px"} $color={"var(--color-text-secondary)"}>{formatDate(announcementData.createdAt, 4)}</S.Text>
                             </S.HorizontalWrapper>
                         </S.VerticalWrapper>
                         <S.Contour />

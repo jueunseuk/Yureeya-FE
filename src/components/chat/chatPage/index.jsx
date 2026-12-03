@@ -231,7 +231,7 @@ const Chatpage = ({chatRoom, onClose}) => {
     return (
         <S.Wrapper>
             <BC.VerticalWrapper>
-                <BC.HorizontalWrapper $jc={"space-between"} $ai={"center"} style={{width: "100%", padding: "10px", borderBottom: "1px solid #ddd"}}>
+                <BC.HorizontalWrapper $jc={"space-between"} $ai={"center"} style={{width: "100%", padding: "10px", borderBottom: "1px solid var(--color-border)"}}>
                     <S.TopIcon src={back} onClick={onClose} />
                     <BC.HorizontalWrapper $gap={"5px"}>
                         <BC.Text $size={"18px"} $weight={"700"}>{chatRoom.name}</BC.Text>

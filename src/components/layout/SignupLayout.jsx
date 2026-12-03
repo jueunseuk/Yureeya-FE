@@ -12,12 +12,13 @@ const SignupLayout = () => {
 export default SignupLayout;
 
 const SignupBackGround = styled.div`
-    width: 390px;
-    height: 100vh;
+    width: min(100%, 27rem);
+    min-height: 100dvh;
+    padding: var(--spacing-4) var(--layout-gutter);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    background-color: white;
+    background-color: var(--color-surface);
     margin: 0px;
 `;

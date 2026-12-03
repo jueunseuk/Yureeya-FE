@@ -37,13 +37,13 @@ const NotificationManagement = () => {
 
     return (
         <BC.HorizontalWrapper $jc={"flex-start"} $ai={"flex-end"} $gap={"10px"} style={{width: "100%"}}>
-            <BC.Input type="text" value={text} $w={"50%"} $h={"30px"} style={{border: "none", borderBottom: "1px solid #ccc", padding: "0 7px"}}
+            <BC.Input type="text" value={text} $w={"50%"} $h={"30px"} style={{border: "none", borderBottom: "1px solid var(--color-border)", padding: "0 7px"}}
                 placeholder="메세지를 입력해주세요.."
                 onChange={(e) => setText(e.target.value)}
             />
             <button disabled={text.length < 5}
                 onClick={handleSendNotification}
-                style={{fontWeight: "600", padding: "5px 12px", cursor: text.length < 5 ? "not-allowed" : "pointer", backgroundColor: text.length < 5 ? "#eee" : "#C6BC73", color: text.length < 5 ? "black" : "white", border: "none", borderRadius: "5px"}}
+                style={{fontWeight: "600", padding: "5px 12px", cursor: text.length < 5 ? "not-allowed" : "pointer", backgroundColor: text.length < 5 ? "var(--color-surface-secondary)" : "var(--color-primary)", color: text.length < 5 ? "var(--color-text-secondary)" : "var(--color-on-primary)", border: "none", borderRadius: "5px"}}
             >
                 전송
             </button>

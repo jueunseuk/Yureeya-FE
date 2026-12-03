@@ -1,0 +1,45 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+body {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-base);
+    transition: background-color var(--transition-normal);
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+img {
+    max-inline-size: 100%;
+}
+
+a {
+    color: var(--color-link);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+::selection {
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+}

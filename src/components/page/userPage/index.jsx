@@ -40,12 +40,12 @@ const UserPage = () => {
     return (
         <S.Wrapper>
             <S.VerticalWrapper $gap={"30px"}
-                style={{border: "1px solid #C6BC73",
-                    borderRadius: "25px",
-                    backgroundColor: "#fcf9e5ff",
-                    padding: "30px"
+                style={{border: "1px solid var(--color-border)",
+                    borderRadius: "var(--radius-md)",
+                    backgroundColor: "var(--color-secondary-subtle)",
+                    padding: "clamp(var(--spacing-3), 2vw, var(--spacing-5))"
                 }}>
-                <S.HorizontalWrapper $jc={"space-between"} $ai={"flex-start"} $gap={"41px"}>
+                <S.HorizontalWrapper $jc={"space-between"} $ai={"flex-start"} $gap={"var(--spacing-4)"}>
                     <Information isOwner={false} user={user} />
                     <ParentRecord user={user} />
                 </S.HorizontalWrapper>

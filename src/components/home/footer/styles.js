@@ -1,46 +1,67 @@
 import styled from "styled-components";
+import { media } from "@/styles/breakpoint";
 
-export const Wrapper = styled.div`
-    display: flex;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-    padding: 50px 0;
-    gap: 100px;
-    background:
-        linear-gradient(#f3e6c6, #e9dab3),
-        radial-gradient(circle at 30% 40%, #c8b37a33 0 2px, transparent 2px 8px),
-        radial-gradient(circle at 70% 60%, #c8b37a33 0 2px, transparent 2px 8px),
-        repeating-radial-gradient(circle, #b89d6a22 0 1px, transparent 1px 3px);
-    background-blend-mode: multiply;
-    background-size: cover;
+export const Wrapper = styled.footer`
+    border-block-start: 1px solid var(--color-border);
+    background: var(--color-surface);
 `;
 
-export const VerticalWrapper = styled.div`
+export const Inner = styled.div`
+    max-inline-size: var(--layout-content-max-width);
+    margin-inline: auto;
+    padding: var(--spacing-4) var(--layout-gutter);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-3) var(--spacing-4);
+    color: var(--color-text-secondary);
+    font: var(--font-caption);
+    overflow-wrap: anywhere;
+
+    ${media.desktop} {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr) minmax(0, 0.7fr);
+    }
+`;
+
+export const Group = styled.div`
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 2px;
+    gap: 0;
 `;
 
-export const Text = styled.span`
-    font-size: 13px;
+export const Title = styled.h2`
+    margin-block-end: var(--spacing-1);
+    color: var(--color-text-primary);
+    font: var(--font-title-2);
+`;
+
+export const Text = styled.button`
+    min-block-size: 30px;
+    border: 0;
+    background: transparent;
+    text-align: start;
+    font: inherit;
+    color: var(--color-link);
     cursor: pointer;
 
-    &:hover {
-        text-decoration: underline;
-        font-weight: 500;
-    }
+    &:hover { text-decoration: underline; }
 `;
 
 export const LinkText = styled.a`
-    font-size: 13px;
-    cursor: pointer;
-    text-decoration: none;
+    display: inline-flex;
+    min-block-size: 30px;
+    align-items: center;
+    color: var(--color-link);
+`;
 
-    &:hover {
-        text-decoration: underline;
-        font-weight: 500;
-    }
+export const Brand = styled.div`
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-self: start;
+    gap: var(--spacing-2);
+    color: var(--color-text-primary);
+    font: var(--font-title-1);
+
+    img { inline-size: 24px; }
 `;

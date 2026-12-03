@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { sectionHeading, sectionAction } from "../sectionStyles";
 
 export const Wrapper = styled.div`
     display: flex;
@@ -7,34 +8,32 @@ export const Wrapper = styled.div`
 `;
 
 export const TitleArea = styled.div`
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px;
-    height: 24px;
-    border-bottom: 2px solid black;
-    cursor: defualt;
+    ${sectionHeading}
+    flex-wrap: wrap;
 `;
 
 export const Text = styled.div`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const ContentArea = styled.div`
-    display:flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 5px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+    gap: var(--spacing-2);
     width: 100%;
     padding: 10px 0;
 `;
 
 export const GalleryItem = styled.img`
-    width: 140px;
-    height: 140px;
-    background-image: url(${props => encodeURI(props.$imageUrl)});
+    width: 100%;
+    aspect-ratio: 1;
     cursor: pointer;
     object-fit: cover;
+`;
+export const Action = styled.button`
+    ${sectionAction}
+    font: var(--font-label);
+    &[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
 `;

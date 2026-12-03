@@ -1,3 +1,4 @@
+import { TableRegion } from "@/common/basic/TableRegion";
 import * as A from "@/apis/announcement";
 import * as S from "./styles";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -66,7 +67,7 @@ const AnnouncementBoard = () => {
         return (
             <>
                 {pages.map((pageNum) => (
-                    <S.PageButton $weight={page === pageNum ? "700" : "400"} $border={page === pageNum ? "1px" : "0px"} key={pageNum} onClick={() => handleClickPage(pageNum)}>
+                    <S.PageButton aria-current={page === pageNum ? "page" : undefined} key={pageNum} onClick={() => handleClickPage(pageNum)}>
                         {pageNum}
                     </S.PageButton>
                 ))}
@@ -85,49 +86,51 @@ const AnnouncementBoard = () => {
                         <S.Text $size={"11px"}>개의 글</S.Text>
                     </S.TextArea>
                 </S.TableHeader>
-                <S.Table>
-                        <colgroup>
-                            <col style={{ width: "70px" }} />
-                            <col style={{ width: "110px" }} />
-                            <col style={{ width: "360px" }} />
-                            <col style={{ width: "103px" }} />
-                            <col style={{ width: "90px" }} />
-                            <col style={{ width: "90px" }} />
-                        </colgroup>
-                    <thead>
-                        <S.FirstRow>
-                            <S.Field>번호</S.Field>
-                            <S.Field>유형</S.Field>
-                            <S.Field>제목</S.Field>
-                            <S.Field $align={"left"}>작성자</S.Field>
-                            <S.Field>작성일</S.Field>
-                            <S.Field>조회수</S.Field>
-                        </S.FirstRow>
-                    </thead>
-                    <tbody>
-                        {fixedData.map((announcement, idx) => (
-                            <S.Row key={announcement.announcementId} $fixed={true}>
-                                <S.Column>{announcement.announcementId}</S.Column>
-                                <S.Column>[ {announcement.name} ]</S.Column>
-                                <S.Column $align={"left"} onClick={() => handleNavigatePost(announcement.announcementId)} style={{cursor: "pointer"}}>{announcement.title}</S.Column>
-                                <S.Column $align={"left"} $size={"12px"} style={{cursor: "pointer"}}>{announcement.nickname}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{formatDate(announcement.createdAt, 3)}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{announcement.viewCnt}</S.Column>
-                            </S.Row>
-                        ))}
-                        {announcementData.map((announcement, idx) => (
-                            <S.Row key={announcement.announcementId}>
-                                <S.Column>{announcement.announcementId}</S.Column>
-                                <S.Column>[ {announcement.name} ]</S.Column>
-                                <S.Column $align={"left"} onClick={() => handleNavigatePost(announcement.announcementId)} style={{cursor: "pointer"}}>{announcement.title}</S.Column>
-                                <S.Column $align={"left"} $size={"12px"} style={{cursor: "pointer"}}>{announcement.nickname}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{formatDate(announcement.createdAt, 3)}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{announcement.viewCnt}</S.Column>
-                            </S.Row>
-                        ))}
-                    </tbody>
-                </S.Table>
-                <S.PaginationArea>
+                <TableRegion>
+                    <S.Table>
+                            <colgroup>
+                                <col style={{ width: "70px" }} />
+                                <col style={{ width: "110px" }} />
+                                <col style={{ width: "360px" }} />
+                                <col style={{ width: "103px" }} />
+                                <col style={{ width: "90px" }} />
+                                <col style={{ width: "90px" }} />
+                            </colgroup>
+                        <thead>
+                            <S.FirstRow>
+                                <S.Field>번호</S.Field>
+                                <S.Field>유형</S.Field>
+                                <S.Field>제목</S.Field>
+                                <S.Field $align={"left"}>작성자</S.Field>
+                                <S.Field>작성일</S.Field>
+                                <S.Field>조회수</S.Field>
+                            </S.FirstRow>
+                        </thead>
+                        <tbody>
+                            {fixedData.map((announcement, idx) => (
+                                <S.Row key={announcement.announcementId} $fixed={true}>
+                                    <S.Column>{announcement.announcementId}</S.Column>
+                                    <S.Column>[ {announcement.name} ]</S.Column>
+                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(announcement.announcementId)} style={{cursor: "pointer"}}>{announcement.title}</S.Column>
+                                    <S.Column $align={"left"} $size={"12px"} style={{cursor: "pointer"}}>{announcement.nickname}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(announcement.createdAt, 3)}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{announcement.viewCnt}</S.Column>
+                                </S.Row>
+                            ))}
+                            {announcementData.map((announcement, idx) => (
+                                <S.Row key={announcement.announcementId}>
+                                    <S.Column>{announcement.announcementId}</S.Column>
+                                    <S.Column>[ {announcement.name} ]</S.Column>
+                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(announcement.announcementId)} style={{cursor: "pointer"}}>{announcement.title}</S.Column>
+                                    <S.Column $align={"left"} $size={"12px"} style={{cursor: "pointer"}}>{announcement.nickname}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(announcement.createdAt, 3)}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{announcement.viewCnt}</S.Column>
+                                </S.Row>
+                            ))}
+                        </tbody>
+                    </S.Table>
+                </TableRegion>
+                <S.PaginationArea aria-label="목록 페이지">
                     {getPageComponent()}
                 </S.PaginationArea>
             </S.Wrapper>

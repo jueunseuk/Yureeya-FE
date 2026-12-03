@@ -1,14 +1,17 @@
+import { fieldControl } from "@/common/basic/FormControls";
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     width: 85%;
     justify-content: space-between;
     margin-top: 17px;
 `;
 
 export const Title = styled.div`
-    font-size: 16px;
+    font: var(--font-heading-2);
     font-weight: 700;
 `;
 
@@ -23,7 +26,7 @@ export const SignupForm = styled.div`
     flex-direction: column;
     align-items: center;
     width: 100%;
-    margin-top: 50px;
+    margin-top: var(--spacing-4);
 `;
 
 export const InputArea = styled.div`
@@ -37,7 +40,7 @@ export const InputImage = styled.img`
     width: 100px;
     height: 100px;
     border-radius: 50px;
-    background-color: white;
+    background-color: var(--color-surface);
     object-fit: cover;
     cursor: pointer;
 `;
@@ -45,22 +48,18 @@ export const InputImage = styled.img`
 export const InputField = styled.input.attrs((props) => {
     type: props.type
 })`
-    font-size: 14px;
-    width: 330px;
-    height: 40px;
-    border: none;
+    ${fieldControl}
+    width: min(100%, 330px);
     border-bottom: 1px solid #B8B8B8;
-    outline: none;
-    padding: 15px 5px 0 5px;
 
     &:focus {
-        border-color: #C6BC73;
+        border-color: var(--color-focus);
     }
 `;
 
 export const InputLable = styled.div`
     font-size: 14px;
-    color: #B8B8B8;
+    color: var(--color-text-secondary);
 `;
 
 export const InputProfileLable = styled.div`
@@ -75,7 +74,7 @@ export const Description = styled.span`
 `;
 
 export const Essential = styled.span`
-    color: red;
+    color: var(--color-danger-fg);
     font-weight: 600;
     font-size: 14px;
 `;
@@ -99,23 +98,23 @@ export const GenderSelectArea = styled.div`
 `;
 
 export const GenderButton = styled.button`
+    ${buttonDensity}
     width: 50px;
-    height: 25px;
     border: none;
-    border-radius: 15px;
+    border-radius: var(--radius-xl);
     font-size: 12px;
     font-weight: 600;
     background-color: #E2E2E2;
 `;
 
 export const SubmitButton = styled.button`
-    width: 330px;
-    height: 40px;
-    background-color: ${({ disabled }) => (disabled ? "#B8B8B8" : "#C6BC73")};
+    ${buttonDensity}
+    width: min(100%, 330px);
+    background-color: ${({ disabled }) => (disabled ? "var(--color-surface-secondary)" : "var(--color-primary)")};
     border: none;
-    border-radius: 15px;
+    border-radius: var(--radius-xl);
     font-weight: 700;
-    color: white;
+    color: var(--color-on-primary);
     font-size: 16px;
     margin-top: 20px;
     margin-bottom: 17px;

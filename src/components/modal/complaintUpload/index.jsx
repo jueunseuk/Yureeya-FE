@@ -53,7 +53,7 @@ const ComplaintUpload = ({onClose, resourceUrl, resourceType}) => {
 
     return (
         <>
-            <S.Wrapper>
+            <S.Wrapper label="신고 접수" onDismiss={onClose}>
                 <S.Content>
                     <S.Text $size={"20px"} $weight={"700"} style={{textAlign: "center", width: "100%"}}>신고하기</S.Text>
                     <S.VerticalWrapper $gap={"15px"}>
@@ -94,8 +94,8 @@ const ComplaintUpload = ({onClose, resourceUrl, resourceType}) => {
 
                     <S.HorizontalWrapper $jc={"center"} $gap={"15px"} style={{width: "100%"}}>
                         <S.HorizontalWrapper $jc={"center"} $gap={"15px"} style={{width: "100%"}}>
-                            <S.Button disabled={title.length < 1 || reason.length < 1 || type.length < 1} $bg={"#C6BC73"} onClick={requestComplaintUpload}>제출</S.Button>
-                            <S.Button $bg={"#B7B7B7"} onClick={onClose}>취소</S.Button>
+                            <S.Button disabled={title.length < 1 || reason.length < 1 || type.length < 1} $bg={"var(--color-primary)"} onClick={requestComplaintUpload}>제출</S.Button>
+                            <S.Button $bg={"var(--color-surface-secondary)"} onClick={onClose}>취소</S.Button>
                         </S.HorizontalWrapper>
                     </S.HorizontalWrapper>
                 </S.Content>

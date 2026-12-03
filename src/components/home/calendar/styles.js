@@ -1,28 +1,22 @@
 import styled from "styled-components";
+import { sectionHeading, sectionAction } from "../sectionStyles";
 
 export const Wrapper = styled.div`
     display: flex;
     flex-direction: column;
-    align-height: center;
-    width: 275px;
+    width: 100%;
 `;
 
 export const TitleArea = styled.div`
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    width: 100%;
-    gap: 5px;
-    padding: 5px 10px;
-    height: 24px;
-    border-bottom: 2px solid black;
-    cursor: default;
+    ${sectionHeading}
+    flex-wrap: wrap;
 `;
 
 export const Text = styled.div`
     font-size: ${({$size}) => $size};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color}
+    color: ${({$color}) => $color};
+    overflow-wrap: anywhere;
 `;
 
 export const ContentArea = styled.div`
@@ -30,7 +24,7 @@ export const ContentArea = styled.div`
     flex-direction: column;
     justify-content: flex-start;
     gap: 8px;
-    height: 175px;
+    min-block-size: 150px;
     padding: 5px 5px;
 `;
 
@@ -38,7 +32,7 @@ export const HorizontalWrapper = styled.div`
     display: flex;
     justify-content: ${({$justify}) => $justify || "flex-start"};
     align-items: ${({$align}) => $align || "center"};
-    gap: 10px;
+    gap: var(--spacing-2);
     width: 100%;
 `;
 
@@ -50,6 +44,11 @@ export const LeftDays = styled.div`
     border-radius: 25px;
     color: white;
     background-color: ${({$bg}) => $bg};
-    width: 45px;
+    flex: 0 0 45px;
     height: 25px;
+`;
+export const Action = styled.button`
+    ${sectionAction}
+    font: var(--font-label);
+    &[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
 `;

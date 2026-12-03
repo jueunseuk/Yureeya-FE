@@ -1,4 +1,4 @@
-import * as BC from "@/common/basic/BasicComponent";
+import { Widgets } from "./styles";
 import AnnouncementSummary from "@/components/home/announcement";
 import Cheer from "@/components/home/cheer";
 import CalendarSummary from "@/components/home/calendar";
@@ -18,13 +18,13 @@ const Home = () => {
     return (
         <>
             <AnnouncementSummary />
-            <BC.HorizontalWrapper $jc={"space-between"} style={{width: "100%"}}>
+            <LatestPost />
+            <Widgets>
                 <Cheer />
                 <CalendarSummary />
                 <Link />
-            </BC.HorizontalWrapper>
+            </Widgets>
             <LoudSpeakerPost />
-            <LatestPost />
             <UnresolvedQna />
             <GallerySummary />
             {(user && user.userId) && <InProgressPoll />}

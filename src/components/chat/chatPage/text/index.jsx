@@ -13,7 +13,7 @@ const TextMessage = ({ message, isMine }) => {
               <BC.Text $size="13px" style={{wordBreak: "break-word", boxShadow: "0 1px 2px rgba(0, 0, 0, 0.1)", padding: "8px 12px", backgroundColor: isMine ? "#d7f1f9" : "#f1f1f1", borderRadius: "10px"}}>
                   {message.content}
               </BC.Text>
-              <BC.Text $size="10px" $color={"#878787"}>{formatDate(message.createdAt, 8)}</BC.Text>
+              <BC.Text $size="10px" $color={"var(--color-text-secondary)"}>{formatDate(message.createdAt, 8)}</BC.Text>
             </BC.HorizontalWrapper>
         </S.ContentWrapper>
     </S.TextMessageWrapper>

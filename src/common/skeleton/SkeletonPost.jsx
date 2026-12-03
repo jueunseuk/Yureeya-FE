@@ -1,4 +1,4 @@
-import { SkeletonItem } from "@/styles/skeleton";
+import { SkeletonItem } from "./Skeleton";
 
 const SkeletonPost = () => (
   <>

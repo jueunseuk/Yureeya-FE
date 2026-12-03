@@ -329,12 +329,12 @@ const Guide = () => {
                             </S.Row>
                             <S.Row>
                                 <S.Column colSpan={2}>이용 가이드에 위배된 경우</S.Column>
-                                <S.Column><S.Text $color={"red"} $weight={"600"}>-30</S.Text></S.Column>
+                                <S.Column><S.Text $color={"var(--color-danger-fg)"} $weight={"600"}>-30</S.Text></S.Column>
                                 <S.Column>1회당</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column colSpan={2}>영구 활동 정지</S.Column>
-                                <S.Column><S.Text $color={"red"} $weight={"600"}>0</S.Text></S.Column>
+                                <S.Column><S.Text $color={"var(--color-danger-fg)"} $weight={"600"}>0</S.Text></S.Column>
                                 <S.Column>0으로 설정</S.Column>
                             </S.Row>
                         </tbody>
@@ -387,12 +387,12 @@ const Guide = () => {
                             </S.Row>
                             <S.Row>
                                 <S.Column colSpan={2}>3일 초과 미출석 후 출석</S.Column>
-                                <S.Column><S.Text $color={"red"} $weight={"600"}>-50℃</S.Text></S.Column>
+                                <S.Column><S.Text $color={"var(--color-danger-fg)"} $weight={"600"}>-50℃</S.Text></S.Column>
                                 <S.Column>-</S.Column>
                             </S.Row>
                             <S.Row>
                                 <S.Column colSpan={2}>한 달 이상 미출석 또는 영구 정지</S.Column>
-                                <S.Column><S.Text $color={"red"} $weight={"600"}>0</S.Text></S.Column>
+                                <S.Column><S.Text $color={"var(--color-danger-fg)"} $weight={"600"}>0</S.Text></S.Column>
                                 <S.Column>0으로 설정</S.Column>
                             </S.Row>
                         </tbody>

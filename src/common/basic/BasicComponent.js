@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { TextField } from "./FormControls";
 
 export const HorizontalWrapper = styled.div`
     display: flex;
@@ -19,14 +20,14 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.div`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
     background-color: ${({$bg}) => $bg || "none"};
 `;
 
 export const LinkText = styled.a`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
     text-decoration: underline;
 `;
 
@@ -51,10 +52,9 @@ export const Contour = styled.div`
     background-color: ${({$bg}) => $bg};
 `;
 
-export const Input = styled.input`
+export const Input = styled(TextField)`
     width: ${({$w}) => $w};
     height: ${({$h}) => $h};
-    outline: none;
 `;
 
 export const EmptyBox = styled.div`
@@ -62,7 +62,7 @@ export const EmptyBox = styled.div`
     height: ${({$h}) => $h};
     font-size: ${({$size}) => $size};
     border-radius: ${({$radius}) => $radius};
-    color: #878787;
+    color: var(--color-text-muted);
     display: flex;
     justify-content: center;
     align-items: center;

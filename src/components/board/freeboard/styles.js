@@ -1,135 +1,136 @@
 import styled from "styled-components";
+import { Pagination, PageButton } from "@/common/basic/NavigationControls";
+import { media } from "@/styles/breakpoint";
 
-export const Wrapper = styled.div`
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 20px;
+export const Wrapper = styled.section`
+    min-inline-size: 0;
 `;
 
-export const Title = styled.div`
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    width: 100%;
-    font-size: 16px;
-    font-weight: 600;
-`;
+export const Heading = styled.header`
+    display: grid;
+    gap: var(--spacing-2);
+    padding-block-end: var(--spacing-5);
 
-export const Description = styled.div`
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    width: 100%;
-    font-size: 13px;
-    margin-top: 10px;
-`;
-
-export const TableHeader = styled.div`
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    height: 20px;
-    margin-top: 20px;
-`;
-
-export const TextArea = styled.div`
-    display: flex;
-    align-items: center;
-`;
-
-export const Text = styled.div`
-    font-size: ${({$size}) => $size || "13px"};
-    font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
-`;
-
-export const SortArea = styled.div`
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 7px;
-`;
-
-export const Sort = styled.span`
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: ${({$weight}) => $weight || "400"};
-    cursor: default;
+    p { color: var(--color-text-secondary); }
 `;
 
 export const Table = styled.table`
-    width: 100%;
+    inline-size: 100%;
+    text-align: start;
     border-collapse: collapse;
-`;
+    border-block-start: 2px solid var(--color-primary);
 
-export const Comment = styled.span`
-    padding: 1px 4px;
-    margin-left: 5px;
-    font-size: 10px;
-    color: red;
-    border: 1px solid #B7B7B7;
-    border-radius: 5px;
-`;
+    &, tbody { display: block; }
+    thead {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+    }
 
-export const FirstRow = styled.tr`
-    border-top: 1px solid black;
-    border-bottom: 1px solid #878787;
-`;
+    ${media.tablet} {
+        display: table;
+        table-layout: fixed;
 
-export const Row = styled.tr`
-    border-bottom: 1px solid #B8B8B8;
-    width: 100%;
-
-    &:hover {
-        background-color: rgb(250, 250, 250);;
+        tbody { display: table-row-group; }
+        thead {
+            display: table-header-group;
+            position: static;
+            inline-size: auto;
+            block-size: auto;
+            clip-path: none;
+            overflow: visible;
+        }
     }
 `;
 
 export const Field = styled.th`
-    font-size: 14px;
-    padding: 8px;
-    text-align: ${({$align}) => $align || "center"};
+    padding: var(--spacing-3) var(--spacing-2);
+    border-block-end: 1px solid var(--color-border);
+    background: var(--color-surface-secondary);
+    color: var(--color-text-secondary);
+    text-align: start;
+    font: var(--font-label);
+
+    width: 4rem;
+    &:nth-child(2) { width: auto; }
+    &:nth-child(3) { width: 19%; }
+    &:nth-child(4) { width: 16%; }
+`;
+
+export const Row = styled.tr`
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    column-gap: var(--spacing-3);
+    padding: var(--spacing-2) var(--spacing-3);
+    border-block-end: 1px solid var(--color-divider);
+    background: var(--color-surface);
+
+    &:hover, &:focus-within { background: var(--color-surface-hover); }
+
+    ${media.tablet} {
+        display: table-row;
+        padding: 0;
+    }
 `;
 
 export const Column = styled.td`
-    font-size: ${({$size}) => $size || "13px"};
-    max-width: 350px;
-    padding: 8px;
-    text-align: ${({$align}) => $align || "center"};
-    color: ${({$color}) => $color || "black"};
-    overflow-x: hidden;
-    text-overflow: ellipsis;
+    color: var(--color-text-secondary);
+    font: var(--font-caption);
+    overflow-wrap: anywhere;
+
+    &[data-field="title"] { grid-area: 1 / 1 / 2 / -1; }
+    &[data-field="author"] { grid-area: 2 / 1 / 3 / 2; }
+    &[data-field="date"] { grid-area: 2 / 2 / 3 / -1; }
+    &[data-field="number"] { display: none; }
+
+    &[data-field="views"]::before { content: "조회 "; }
+    &[data-emphasis="red"] { color: var(--color-danger-fg); font-weight: 700; }
+    &[data-emphasis="orange"] { color: var(--color-warning-fg); font-weight: 600; }
+    &[data-field="empathy"]::before { content: "추천 "; }
+
+    ${media.tablet} {
+        padding-inline: var(--spacing-2);
+        &[data-field="number"] { display: table-cell; }
+        &[data-field="views"]::before, &[data-field="empathy"]::before { content: none; }
+    }
+`;
+
+export const Action = styled.button`
+    min-block-size: var(--control-target);
+    max-inline-size: 100%;
+    border: 0;
+    background: transparent;
+    text-align: start;
+    overflow-wrap: anywhere;
+    color: var(--color-text-secondary);
+    font: var(--font-content-2);
+    cursor: pointer;
+
+    &:hover { color: var(--color-primary); text-decoration: underline; }
+
+    &[data-title] {
+        color: var(--color-text-primary);
+        font: var(--font-title-2);
+    }
+
+    ${media.tablet} { min-block-size: 52px; }
+`;
+
+export const CommentCount = styled.span`
+    margin-inline-start: var(--spacing-2);
+    color: var(--color-primary);
+    font: var(--font-label);
     white-space: nowrap;
 `;
 
-export const PaginationArea = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    width: 590px;
-    gap: 10px;
-    font-size: 12px;
-    margin-top: 20px;
-`;
+export { Pagination, PageButton };
 
-export const PageButton = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    border: ${({$border}) => $border || "0px"} solid #C6BC73;
-    color: #C6BC73;
-    font-weight: ${({$weight}) => $weight || "400"};
-
-    &:hover {
-        text-decoration: underline;
-    }
+export const Empty = styled.p`
+    padding: var(--spacing-8) var(--spacing-3);
+    text-align: center;
+    border-block: 1px solid var(--color-divider);
+    color: var(--color-text-secondary);
 `;

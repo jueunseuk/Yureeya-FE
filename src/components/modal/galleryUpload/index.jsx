@@ -1,3 +1,4 @@
+import { IconButton } from "@/common/basic/FormControls";
 import * as G from "@/apis/gallery";
 import * as S from "./styles";
 import * as BC from "@/common/basic/BasicComponent";
@@ -105,7 +106,7 @@ const GalleryUpload = ({onClose}) => {
 
     return (
         <>
-            <S.Wrapper>
+            <S.Wrapper label="갤러리 등록" onDismiss={onClose}>
                 <S.Content>
                     <S.HorizontalWrapper $justify={"space-between"}>
                         <S.TooltipWrapper>
@@ -121,19 +122,19 @@ const GalleryUpload = ({onClose}) => {
                             </S.TooltipText>
                         </S.TooltipWrapper>
                         <S.Icon src={upload} $width={"25px"} $height={"25px"}></S.Icon>
-                        <S.Icon src={cancel} onClick={onClose}></S.Icon>
+                        <IconButton onClick={onClose} aria-label="닫기"><img src={cancel} alt="" /></IconButton>
                     </S.HorizontalWrapper>
                     <S.InputArea>
                         <S.HorizontalWrapper>
                             <S.Text $size={"16px"} $weight={"700"}>제목</S.Text>
                         </S.HorizontalWrapper>
-                        <S.InputTitle value={title} onChange={(e) => setTitle(e.target.value)}></S.InputTitle>
+                        <S.InputTitle aria-label="제목" value={title} onChange={(e) => setTitle(e.target.value)}></S.InputTitle>
                     </S.InputArea>
                     <S.InputArea>
                         <S.HorizontalWrapper>
                             <S.Text $size={"16px"} $weight={"700"}>설명</S.Text>
                         </S.HorizontalWrapper>
-                        <S.InputDesc value={description} onChange={(e) => setDescription(e.target.value)}></S.InputDesc>
+                        <S.InputDesc aria-label="설명" value={description} onChange={(e) => setDescription(e.target.value)}></S.InputDesc>
                     </S.InputArea>
                     <S.InputArea>
                         <S.HorizontalWrapper>
@@ -151,7 +152,7 @@ const GalleryUpload = ({onClose}) => {
                         <S.HorizontalWrapper>
                             <S.Text $size={"16px"} $weight={"700"}>촬영일</S.Text>
                         </S.HorizontalWrapper>
-                        <S.InputDate value={date} max={today} onChange={(e) => setDate(e.target.value)}></S.InputDate>
+                        <S.InputDate aria-label="촬영일" value={date} max={today} onChange={(e) => setDate(e.target.value)}></S.InputDate>
                     </S.InputArea>
                     <S.InputArea>
                         <S.HorizontalWrapper>
@@ -163,7 +164,7 @@ const GalleryUpload = ({onClose}) => {
                                     onChange={(e) => handleChangeTag(idx, e.target.value)}
                                 />
                             ))}
-                            <BC.EmptyBox $w={"100px"} $h={"40px"} $radius={"8px"} $size={"18px"} style={{backgroundColor: "white", cursor: "pointer"}}
+                            <BC.EmptyBox $w={"100px"} $h={"40px"} $radius={"8px"} $size={"18px"} style={{backgroundColor: "var(--color-surface)", cursor: "pointer"}}
                                 onClick={handleAddTag}
                             >+</BC.EmptyBox>
                         </BC.HorizontalWrapper>

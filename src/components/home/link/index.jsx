@@ -21,13 +21,11 @@ const Link = () => {
         <>
             <S.Wrapper>
                 <S.TitleArea>
-                    <S.Text $size={"16px"} $weight={"600"}>{current} 바로가기</S.Text>
+                    <S.Text as="h2">{current} 바로가기</S.Text>
                     <S.ListArea>
-                        <S.Text $size={"12px"} $weight={"600"} $color={current === "유리" ? "black" : "#878787"} onClick={() => setCurrent("유리")}>유리</S.Text>
-                        <S.Text $size={"12px"}>|</S.Text>
-                        <S.Text $size={"12px"} $weight={"600"} $color={current === "유리 숲" ? "black" : "#878787"} onClick={() => setCurrent("유리 숲")}>유리 숲</S.Text>
-                        <S.Text $size={"12px"}>|</S.Text>
-                        <S.Text $size={"12px"} $weight={"600"} $color={current === "네이브" ? "black" : "#878787"} onClick={() => setCurrent("네이브")}>네이브</S.Text>
+                        <S.Action type="button" aria-pressed={current === "유리"} onClick={() => setCurrent("유리")}>유리</S.Action>
+                        <S.Action type="button" aria-pressed={current === "유리 숲"} onClick={() => setCurrent("유리 숲")}>유리 숲</S.Action>
+                        <S.Action type="button" aria-pressed={current === "네이브"} onClick={() => setCurrent("네이브")}>네이브</S.Action>
                     </S.ListArea>
                 </S.TitleArea>
 

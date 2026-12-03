@@ -1,3 +1,4 @@
+import { TableRegion } from "@/common/basic/TableRegion";
 import * as S from "./styles";
 import * as U from "@/apis/user";
 import desc from "@/assets/icon/etc/descending.svg";
@@ -56,7 +57,7 @@ const MyComments = () => {
         return (
             <>
                 {pages.map((pageNum) => (
-                    <S.PageButton $weight={page === pageNum ? "700" : "400"} $border={page === pageNum ? "1px" : "0px"} key={pageNum} onClick={() => handleClickPage(pageNum)}>
+                    <S.PageButton aria-current={page === pageNum ? "page" : undefined} key={pageNum} onClick={() => handleClickPage(pageNum)}>
                         {pageNum}
                     </S.PageButton>
                 ))}
@@ -79,39 +80,41 @@ const MyComments = () => {
                         <S.Icon $direction={direction} $size={"11px"} src={desc} onClick={() => handleClickDirection()} />
                     </S.SortArea>
                 </S.TableHeader>
-                <S.Table>
-                        <colgroup>
-                            <col style={{ width: "5%" }} />
-                            <col style={{ width: "40%" }} />
-                            <col style={{ width: "25%" }} />
-                            <col style={{ width: "10%" }} />
-                            <col style={{ width: "10%" }} />
-                            <col style={{ width: "10%" }} />
-                        </colgroup>
-                    <thead>
-                        <S.FirstRow>
-                            <S.Field>번호</S.Field>
-                            <S.Field>댓글 내용</S.Field>
-                            <S.Field>제목</S.Field>
-                            <S.Field>글쓴이</S.Field>
-                            <S.Field>작성일</S.Field>
-                            <S.Field>조회</S.Field>
-                        </S.FirstRow>
-                    </thead>
-                    <tbody>
-                        {comments.map((comment, index) => (
-                            <S.Row key={comment.commentId}>
-                                <S.Column>{direction === "DESC" ? comments.length - index : index+1}</S.Column>
-                                <S.Column $align={"left"} onClick={() => handleNavigatePost(comment.boardName, comment.postId)}>{comment.content}</S.Column>
-                                <S.Column $align={"left"} onClick={() => handleNavigatePost(comment.boardName, comment.postId)}>{comment.title}</S.Column>
-                                <S.Column $align={"left"} $color={"#878787"} $size={"12px"}>{comment.author}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{formatDate(comment.createdAt, 3)}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{comment.viewCnt}</S.Column>
-                            </S.Row>
-                        ))}
-                    </tbody>
-                </S.Table>
-                <S.PaginationArea>
+                <TableRegion>
+                    <S.Table>
+                            <colgroup>
+                                <col style={{ width: "5%" }} />
+                                <col style={{ width: "40%" }} />
+                                <col style={{ width: "25%" }} />
+                                <col style={{ width: "10%" }} />
+                                <col style={{ width: "10%" }} />
+                                <col style={{ width: "10%" }} />
+                            </colgroup>
+                        <thead>
+                            <S.FirstRow>
+                                <S.Field>번호</S.Field>
+                                <S.Field>댓글 내용</S.Field>
+                                <S.Field>제목</S.Field>
+                                <S.Field>글쓴이</S.Field>
+                                <S.Field>작성일</S.Field>
+                                <S.Field>조회</S.Field>
+                            </S.FirstRow>
+                        </thead>
+                        <tbody>
+                            {comments.map((comment, index) => (
+                                <S.Row key={comment.commentId}>
+                                    <S.Column>{direction === "DESC" ? comments.length - index : index+1}</S.Column>
+                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(comment.boardName, comment.postId)}>{comment.content}</S.Column>
+                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(comment.boardName, comment.postId)}>{comment.title}</S.Column>
+                                    <S.Column $align={"left"} $color={"var(--color-text-secondary)"} $size={"12px"}>{comment.author}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(comment.createdAt, 3)}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{comment.viewCnt}</S.Column>
+                                </S.Row>
+                            ))}
+                        </tbody>
+                    </S.Table>
+                </TableRegion>
+                <S.PaginationArea aria-label="목록 페이지">
                     {getPageComponent()}
                 </S.PaginationArea>
             </S.Wrapper>

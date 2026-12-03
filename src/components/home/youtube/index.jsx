@@ -32,7 +32,7 @@ const YoutubeComponent = () => {
     return (
         <S.Wrapper>
             <S.TitleArea>
-                <BC.Text $size={"16px"} $weight={"600"}>NEW YULTUBE</BC.Text>
+                <h2>유튜브 최신 영상</h2>
                 <BC.Icon src={information} title="공식 유튜브 채널에서 가장 최신 영상을 가져옵니다."/>
             </S.TitleArea>
             <BC.HorizontalWrapper>
@@ -40,6 +40,7 @@ const YoutubeComponent = () => {
                     <S.Iframe
                         src={`https://www.youtube.com/embed/${videoId}`}
                         allow="clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        title="최유리 유튜브 최신 영상"
                         allowFullScreen
                     />
                 )}

@@ -1,3 +1,4 @@
+import { fieldControl } from "@/common/basic/FormControls";
 import styled from "styled-components";
 import logo from "@/assets/branding/logo.svg";
 
@@ -5,8 +6,8 @@ export const Logo = styled.img.attrs({
     src: logo,
     alt: "Logo Image"
 })`
-    width: 300px;
-    margin-top: 220px;
+    width: min(100%, 260px);
+    margin-top: clamp(var(--spacing-8), 10dvh, var(--spacing-20));
     margin-bottom: 40px;
 `;
 
@@ -25,22 +26,18 @@ export const InputArea = styled.div`
 
 export const InputGuideText = styled.div`
     font-size: 14px;
-    color: #B8B8B8;
+    color: var(--color-text-secondary);
 `;
 
 export const InputField = styled.input.attrs((props) => {
     type: props.type
 })`
-    font-size: 14px;
-    width: 330px;
-    height: 40px;
-    border: none;
+    ${fieldControl}
+    width: min(100%, 330px);
     border-bottom: 1px solid #B8B8B8;
-    outline: none;
-    padding: 15px 5px 0 5px;
 
     &:focus {
-        border-color: #C6BC73;
+        border-color: var(--color-focus);
     }
 `;
 
@@ -48,12 +45,12 @@ export const LoginNextButton = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 330px;
+    width: min(100%, 330px);
     height: 40px;
-    background-color: ${({disabled}) => (disabled ? "#B8B8B8" : "#C6BC73")};
-    border-radius: 15px;
+    background-color: ${({disabled}) => (disabled ? "var(--color-surface-secondary)" : "var(--color-primary)")};
+    border-radius: var(--radius-xl);
     font-weight: 700;
-    color: white;
+    color: var(--color-on-primary);
     font-size: 16px;
     cursor: ${({ disabled }) => (disabled ? "" : "pointer")};
 `;
@@ -68,7 +65,11 @@ export const GuideText = styled.div`
     font-size: 12px;
 `;
 
-export const NavigateText = styled.div`
+export const NavigateText = styled.button`
+    color: var(--color-link);
+    background: transparent;
+    border: 0;
+    min-block-size: var(--control-small);
     font-size: 12px;
     font-weight: 600;
     text-decoration: underline;

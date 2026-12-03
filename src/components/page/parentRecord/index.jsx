@@ -43,28 +43,28 @@ const ParentRecord = ({user}) => {
                 <S.ItemBox onClick={() => handleNavigateActivity("posts")}>
                     <S.VerticalWrapper $gap={"8px"} style={{width: "100px"}}>
                         <S.Icon src={posts} />
-                        <S.Text $size={"13px"} $weight={"500"} $color={"#878787"} >작성한 글</S.Text>
+                        <S.Text $size={"13px"} $weight={"500"} $color={"var(--color-text-secondary)"} >작성한 글</S.Text>
                     </S.VerticalWrapper>
                     <S.DataText>{activityData.postCnt}</S.DataText>
                 </S.ItemBox>
                 <S.ItemBox onClick={() => handleNavigateActivity("comments")}>
                     <S.VerticalWrapper $gap={"8px"} style={{width: "100px"}}>
                         <S.Icon src={comments} />
-                        <S.Text $size={"13px"} $weight={"500"} $color={"#878787"} >작성한 댓글</S.Text>
+                        <S.Text $size={"13px"} $weight={"500"} $color={"var(--color-text-secondary)"} >작성한 댓글</S.Text>
                     </S.VerticalWrapper>
                     <S.DataText>{activityData?.commentCnt}</S.DataText>
                 </S.ItemBox>
                 <S.ItemBox onClick={() => handleNavigateActivity("empathized")}>
                     <S.VerticalWrapper $gap={"8px"} style={{width: "100px"}}>
                         <S.Icon src={likePosts} />
-                        <S.Text $size={"13px"} $weight={"500"} $color={"#878787"} >공감한 글</S.Text>
+                        <S.Text $size={"13px"} $weight={"500"} $color={"var(--color-text-secondary)"} >공감한 글</S.Text>
                     </S.VerticalWrapper>
                     <S.DataText>{activityData.empathyCnt}</S.DataText>
                 </S.ItemBox>
                 <S.ItemBox onClick={() => handleNavigateActivity("images")}>
                     <S.VerticalWrapper $gap={"8px"} style={{width: "100px"}}>
                         <S.Icon src={images} />
-                        <S.Text $size={"13px"} $weight={"500"} $color={"#878787"} >업로드한 사진</S.Text>
+                        <S.Text $size={"13px"} $weight={"500"} $color={"var(--color-text-secondary)"} >업로드한 사진</S.Text>
                     </S.VerticalWrapper>
                     <S.DataText>{activityData.imageCnt}</S.DataText>
                 </S.ItemBox>

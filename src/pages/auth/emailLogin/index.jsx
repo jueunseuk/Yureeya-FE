@@ -1,3 +1,4 @@
+import { activateOnKey } from "@/common/basic/activateOnKey";
 import * as A from "@/apis/authentication"
 import * as S from "./styles";
 import { useNavigate } from "react-router-dom";
@@ -62,7 +63,7 @@ const EmailLogin = () => {
                     <S.InputField type="password" name="password" value={password} onChange={handlePasswordChange} onKeyDown={handleKeyDown}/>
                 </S.InputArea>
             </S.VerticalWrapper>
-            <S.LoginNextButton disabled={email === "" || password.length < 8} onClick={handleRequestLogin}>로그인</S.LoginNextButton>
+            <S.LoginNextButton role="button" tabIndex={0} onKeyDown={activateOnKey} disabled={email === "" || password.length < 8} onClick={handleRequestLogin}>로그인</S.LoginNextButton>
             <S.SignupArea>
                 <S.NavigateText onClick={handleNavigateLogin}>처음으로 돌아가기</S.NavigateText>
                 <S.GuideText>|</S.GuideText>

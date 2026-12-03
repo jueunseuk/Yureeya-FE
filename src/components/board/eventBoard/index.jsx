@@ -1,3 +1,4 @@
+import { TableRegion } from "@/common/basic/TableRegion";
 import * as S from "./styles";
 import * as E from "@/apis/event";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -58,7 +59,7 @@ const EventBoard = () => {
         return (
             <>
                 {pages.map((pageNum) => (
-                    <S.PageButton $weight={page === pageNum ? "700" : "400"} $border={page === pageNum ? "1px" : "0px"} key={pageNum} onClick={() => handleClickPage(pageNum)}>
+                    <S.PageButton aria-current={page === pageNum ? "page" : undefined} key={pageNum} onClick={() => handleClickPage(pageNum)}>
                         {pageNum}
                     </S.PageButton>
                 ))}
@@ -98,42 +99,44 @@ const EventBoard = () => {
                         <S.Text $size={"11px"}>개의 글</S.Text>
                     </S.TextArea>
                 </S.TableHeader>
-                <S.Table>
-                        <colgroup>
-                            <col style={{ width: "7%" }} />
-                            <col style={{ width: "13%" }} />
-                            <col style={{ width: "40%" }} />
-                            <col style={{ width: "10%" }} />
-                            <col style={{ width: "10%" }} />
-                            <col style={{ width: "10%" }} />
-                            <col style={{ width: "10%" }} />
-                        </colgroup>
-                    <thead>
-                        <S.FirstRow>
-                            <S.Field>번호</S.Field>
-                            <S.Field>유형</S.Field>
-                            <S.Field>제목</S.Field>
-                            <S.Field>이벤트 마감</S.Field>
-                            <S.Field>작성자</S.Field>
-                            <S.Field>작성일</S.Field>
-                            <S.Field>상태</S.Field>
-                        </S.FirstRow>
-                    </thead>
-                    <tbody>
-                        {eventData.map((event, idx) => (
-                            <S.Row key={event.eventId}>
-                                <S.Column>{event.eventId}</S.Column>
-                                <S.Column>[ {getTypeToKorean(event.type)} ]</S.Column>
-                                <S.Column $align={"left"} onClick={() => handleNavigatePost(event.eventId)} style={{cursor: "pointer"}}>{event.title}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{formatDate(event.closedAt, 1)}</S.Column>
-                                <S.Column $size={"12px"} style={{cursor: "pointer"}} onClick={() => navigate(`/users/${event.userId}`)}>{event.nickname}</S.Column>
-                                <S.Column $color={"#878787"} $size={"12px"}>{formatDate(event.createdAt, 3)}</S.Column>
-                                <S.Column $color={getStatusAttribute(event.status).color} $size={"12px"} style={{fontWeight: "600"}}>{getStatusAttribute(event.status).name}</S.Column>
-                            </S.Row>
-                        ))}
-                    </tbody>
-                </S.Table>
-                <S.PaginationArea>
+                <TableRegion>
+                    <S.Table>
+                            <colgroup>
+                                <col style={{ width: "7%" }} />
+                                <col style={{ width: "13%" }} />
+                                <col style={{ width: "40%" }} />
+                                <col style={{ width: "10%" }} />
+                                <col style={{ width: "10%" }} />
+                                <col style={{ width: "10%" }} />
+                                <col style={{ width: "10%" }} />
+                            </colgroup>
+                        <thead>
+                            <S.FirstRow>
+                                <S.Field>번호</S.Field>
+                                <S.Field>유형</S.Field>
+                                <S.Field>제목</S.Field>
+                                <S.Field>이벤트 마감</S.Field>
+                                <S.Field>작성자</S.Field>
+                                <S.Field>작성일</S.Field>
+                                <S.Field>상태</S.Field>
+                            </S.FirstRow>
+                        </thead>
+                        <tbody>
+                            {eventData.map((event, idx) => (
+                                <S.Row key={event.eventId}>
+                                    <S.Column>{event.eventId}</S.Column>
+                                    <S.Column>[ {getTypeToKorean(event.type)} ]</S.Column>
+                                    <S.Column $align={"left"} onClick={() => handleNavigatePost(event.eventId)} style={{cursor: "pointer"}}>{event.title}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(event.closedAt, 1)}</S.Column>
+                                    <S.Column $size={"12px"} style={{cursor: "pointer"}} onClick={() => navigate(`/users/${event.userId}`)}>{event.nickname}</S.Column>
+                                    <S.Column $color={"var(--color-text-secondary)"} $size={"12px"}>{formatDate(event.createdAt, 3)}</S.Column>
+                                    <S.Column $color={getStatusAttribute(event.status).color} $size={"12px"} style={{fontWeight: "600"}}>{getStatusAttribute(event.status).name}</S.Column>
+                                </S.Row>
+                            ))}
+                        </tbody>
+                    </S.Table>
+                </TableRegion>
+                <S.PaginationArea aria-label="목록 페이지">
                     {getPageComponent()}
                 </S.PaginationArea>
             </S.Wrapper>

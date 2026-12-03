@@ -1,3 +1,4 @@
+import { fieldControl } from "@/common/basic/FormControls";
 import styled, { keyframes } from "styled-components";
 
 export const slideUp = keyframes`
@@ -14,30 +15,30 @@ export const slideUp = keyframes`
 
 export const Wrapper = styled.div`
     position: fixed;
-    width: 360px;
-    height: 70%;
-    min-height: 400px;
-    bottom: 25px;
-    right: 25px;
-    background-color: white;
-    border-radius: 10px;
+    width: min(360px, calc(100% - 2 * var(--layout-gutter)));
+    height: min(70dvh, calc(100dvh - 2 * var(--spacing-4)));
+    min-height: min(400px, calc(100dvh - 2 * var(--spacing-4)));
+    bottom: max(var(--spacing-4), env(safe-area-inset-bottom));
+    right: max(var(--layout-gutter), env(safe-area-inset-right));
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-    z-index: 100;
+    z-index: var(--z-index-dropdown);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    animation: ${slideUp} 0.35s ease-out;
+    animation: ${slideUp} var(--duration-slower) var(--ease-out);
 `;
 
 export const TopIcon = styled.img`
     width: 33px;
     padding: 10px;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
 
-    &: hover {
-        background-color: #eee;
+    &:hover {
+        background-color: var(--color-surface-secondary);
     }
 `;
 
@@ -60,7 +61,7 @@ export const ChatMessageWrapper = styled.div`
 
     &::-webkit-scrollbar-thumb {
         background-color: rgba(0, 0, 0, 0.2);
-        border-radius: 10px;
+        border-radius: var(--radius-lg);
         border: 2px solid transparent;
     }
 
@@ -80,18 +81,16 @@ export const ChatInput = styled.input.attrs({
     type: "text",
     placeholder: "메세지를 입력하세요.."
 })`
+    ${fieldControl}
     flex: 1;
     padding: 5px 15px;
-    outline: none;
-    border: 2px solid #1CA6FC;
     border-radius: 50px;
     margin: 15px 5px;
-    font-size: 1epx;
 `;
 
 export const ImageWrapper = styled.div`
     position: fixed;
-    width: 360px;
+    width: min(360px, calc(100% - 2 * var(--layout-gutter)));
     display: flex;
     justify-content: center;
     background-color: rgba(0, 0, 0, 0.3);
@@ -106,7 +105,7 @@ export const ImagePreview = styled.img`
 
 export const EmoticonWrapper = styled.div`
     position: fixed;
-    width: 360px;
+    width: min(360px, calc(100% - 2 * var(--layout-gutter)));
     max-height: 225px;
     display: flex;
     flex-wrap: wrap;
@@ -124,7 +123,7 @@ export const EmoticonWrapper = styled.div`
 
     &::-webkit-scrollbar-thumb {
         background-color: rgba(255, 255, 255, 0.2);
-        border-radius: 10px;
+        border-radius: var(--radius-lg);
         border: 2px solid transparent;
     }
 

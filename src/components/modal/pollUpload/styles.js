@@ -1,29 +1,16 @@
+import { fieldControl } from "@/common/basic/FormControls";
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
+import Modal, { ModalPanel } from "@/common/basic/Modal";
 
-export const Wrapper = styled.div`
-    position: fixed;   
-    top: 0;
-    left: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.3);
-    z-index: 999;
-`;
+export const Wrapper = Modal;
 
-export const Content = styled.div`
-    background-color: #F4F3E9;
-    padding: 30px;
-    border-radius: 10px;
-    width: 500px;
+export const Content = styled(ModalPanel)`
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
     gap: 20px;
-    box-shadow: 0px 0px 16px rgb(0, 0, 0, 0.5);
 `;
 
 export const Icon = styled.img`
@@ -35,51 +22,46 @@ export const Icon = styled.img`
 export const InputText = styled.input.attrs({
     type: "text"
 })`
-    width: 440px;
-    font-size: 13px;
+    ${fieldControl}
+    width: min(100%, 440px);
     padding: 10px;
     background-color: white;
-    border: none;
     border-radius: 8px;
-    outline: none;
 `;
 
 export const InputDate = styled.input.attrs({
     type: "datetime-local",
     step: "300"
 })`
+    ${fieldControl}
     width: 200px;
-    font-size: 13px;
     padding: 10px;
     background-color: white;
-    border: none;
     border-radius: 8px;
-    outline: none;
     cursor: pointer;
 `;
 
 export const Select = styled.select`
+    ${fieldControl}
     padding: 10px;
-    font-size: 13px;
     font-weight: 500;
-    border: 1px solid #CCC;
     width: 100px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 `;
 
 export const Option = styled.option`
 `;
 
 export const SubmitButton = styled.button`
+    ${buttonDensity}
     align-self: center;
-    width: 330px;
-    height: 40px;
-    background-color: ${({ disabled }) => (disabled ? "#B8B8B8" : "#C6BC73")};
+    width: min(100%, 330px);
+    background-color: ${({ disabled }) => (disabled ? "var(--color-surface-secondary)" : "var(--color-primary)")};
     border: none;
-    border-radius: 15px;
+    border-radius: var(--radius-xl);
     font-weight: 700;
     font-size: 16px;
-    color: white;
+    color: var(--color-on-primary);
     margin-top: 20px;
     cursor: ${({ disabled }) => (disabled ? "" : "pointer")};
 `;
@@ -98,11 +80,11 @@ export const TooltipText = styled.span`
     position: absolute;
     bottom: 150%;
     transform: translateX(-50%);
-    background-color: white;
+    background-color: var(--color-surface);
     color: white;
     padding: 15px;
     border: 1px solid #9C9589;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     white-space: nowrap;
     z-index: 1;
 
@@ -129,7 +111,7 @@ export const FileUploadButton = styled.div`
 export const FileItem = styled.img`
     width: 80px;
     height: 80px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     cursor: pointer;
     object-fit: cover;
 `;
@@ -140,17 +122,17 @@ export const FileInput = styled.input`
 
 
 export const Button = styled.button`
+    ${buttonDensity}
     align-self: center;
-    padding: 10px 50px;
     background-color: ${({$bg}) => $bg};
     border: none;
-    border-radius: 15px;
+    border-radius: var(--radius-xl);
     font-weight: 700;
     font-size: 16px;
     color: white;
     cursor: ${({ disabled }) => (disabled ? "not-allowed" : "pointer")};
 
-    &: hover {
+    &:hover {
         background-color: ${({$hbg}) => $hbg};
     }
 `;
@@ -159,8 +141,8 @@ export const Index = styled.div`
     display: flex;
     width: 35px;
     height: 35px;
-    background-color: white;
-    border-radius: 8px;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
     justify-content: center;
     align-items: center;
 `;
@@ -169,7 +151,7 @@ export const OptionItem = styled.div`
     display: flex;
     width: 100%;
     gap: 5px;
-    transition: all 0.3s ease;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
 
     &:hover {
         scale: 1.03;

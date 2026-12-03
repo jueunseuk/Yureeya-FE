@@ -1,10 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon2.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="DctveqmqBRf3TnTv_E-WoW_Ce6yfdzzjqT-CoKmrt_Q" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+        let preference = "light";
+        try {
+          const saved = localStorage.getItem("yureeya-ui-theme");
+          if (["light", "dark", "system"].includes(saved)) preference = saved;
+        } catch {
+          // Use the default when storage is unavailable.
+        }
+        root.dataset.themePreference = preference;
+        root.dataset.theme = preference === "system" ? (systemTheme.matches ? "dark" : "light") : preference;
+        systemTheme.addEventListener("change", ({ matches }) => {
+          if (root.dataset.themePreference === "system") root.dataset.theme = matches ? "dark" : "light";
+        });
+      })();
+    </script>
     <title>유리야 - 최유리 팬 커뮤니티</title>
     <meta name="description" content="최유리 팬들을 위한 공식 커뮤니티, 유리야" />
     <meta name="keywords" content="최유리, 최유리 커뮤니티, 유리야, Yureeya, 최유리 팬카페, 최유리 팬페이지" />

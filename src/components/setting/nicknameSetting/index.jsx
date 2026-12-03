@@ -3,6 +3,8 @@ import * as UI from "@/apis/inventory";
 import * as UNS from "@/apis/userNicknameSetting";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
+import { Toast } from "@/common/basic/Toast";
+import { Button } from "@/common/basic/FormControls";
 
 const NicknameSetting = () => {
     const [colorData, setColorData] = useState([]);
@@ -50,14 +52,6 @@ const NicknameSetting = () => {
         fetchUserNicknameColor();
     }, []);
 
-    const getMessageColor = (type) => {
-        switch(type) {
-            case "loading": return "#aaa";
-            case "success": return "#4CAF50";
-            case "error": return "#E74C3C";
-        }
-    };
-
     return (
         <BC.VerticalWrapper $jc={"space-between"} $ai={"flex-start"} $gap={"15px"} style={{width: "100%", marginTop: "20px"}}>
             <BC.HorizontalWrapper $jc={"flex-start"} $gap={"5px"} style={{flexWrap: "wrap", width: "100%"}}>
@@ -74,8 +68,8 @@ const NicknameSetting = () => {
                 }
             </BC.HorizontalWrapper>
             <BC.VerticalWrapper $ai={"flex-end"}>
-                <Button $bg={"#C6BC73"} $color={"white"} onClick={handleUserNicknameColor}>저장하기</Button>
-                {statusMessage && <BC.Text $size={"11px"} $color={getMessageColor(statusMessage.type)} style={{width: "80px", textAlign: "center"}}>{statusMessage.message}</BC.Text>}
+                <Button $size="small" $variant="primary" onClick={handleUserNicknameColor}>저장하기</Button>
+                {statusMessage.message && <Toast $tone={statusMessage.type === "error" ? "danger" : statusMessage.type === "success" ? "success" : "information"}>{statusMessage.message}</Toast>}
             </BC.VerticalWrapper>
         </BC.VerticalWrapper>
     );
@@ -96,22 +90,5 @@ export const ColorItem = styled.div`
 
     &:hover {
         scale: 1.02;
-    }
-`;
-
-export const Button = styled.button`
-    width: 80px;
-    padding: 8px 0;
-    border: none;
-    border-radius: 7px;
-    font-weight: 700;
-    font-size: 13px;
-    outline: none;
-    transition: all 0.2s ease;
-    cursor: pointer;
-
-    &: hover {
-        background-color: ${({$bg}) => $bg};
-        color: ${({$color}) => $color || "black"};
     }
 `;

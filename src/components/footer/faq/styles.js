@@ -1,14 +1,14 @@
+import { documentSurface } from "@/common/basic/contentStyles";
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
+    ${documentSurface}
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    width: 100%;
-    padding: 24px;
-    border: 1px solid #e7e7e7;
-    border-radius: 8px;
-    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
     box-sizing: border-box;
 
     @media (max-width: 768px) {
@@ -30,8 +30,8 @@ export const Contour = styled.hr`
 
 export const Title = styled.h1`
     margin: 0 0 12px;
-    font-size: 30px;
-    color: #303030;
+    font: var(--font-heading-2);
+    color: var(--color-text-primary);
 
     @media (max-width: 768px) {
         font-size: 24px;
@@ -67,21 +67,21 @@ export const FaqList = styled.div`
     display: flex;
     flex-direction: column;
     width: 100%;
-    border-top: 1px solid #e7e7e7;
+    border-top: 1px solid var(--color-border);
 `;
 
 export const FaqItem = styled.div`
     width: 100%;
-    border-bottom: 1px solid #e7e7e7;
+    border-bottom: 1px solid var(--color-border);
 `;
 
 export const QuestionButton = styled.button`
+    ${buttonDensity}
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
     min-height: 56px;
-    padding: 15px 14px;
     border: 0;
     background-color: transparent;
     color: #404040;
@@ -93,7 +93,7 @@ export const QuestionButton = styled.button`
     }
 
     &:focus-visible {
-        outline: 2px solid #c6bc73;
+        outline: 2px solid var(--color-primary);
         outline-offset: -2px;
     }
 `;

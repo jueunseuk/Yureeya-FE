@@ -14,7 +14,7 @@ const EmoticonMessage = ({ message, isMine }) => (
                       alt="chat-image"
                       style={{ width: "120px", borderRadius: "10px" }}
                       />
-                  <BC.Text $size="10px" $color={"#878787"}>{formatDate(message.createdAt, 8)}</BC.Text>
+                  <BC.Text $size="10px" $color={"var(--color-text-secondary)"}>{formatDate(message.createdAt, 8)}</BC.Text>
               </BC.HorizontalWrapper>
           </S.ContentWrapper>
     </S.TextMessageWrapper>

@@ -71,11 +71,11 @@ const GalleryPost = () => {
                             </S.HorizontalWrapper>
                             <S.HorizontalWrapper $gap={"5px"}>
                                 <S.Icon src={camera} $width={"10px"} $height={"10px"}/>
-                                <S.Text $size={"12px"} $color={"#878787"}>{formatDate(formData.picturedAt, 5)}</S.Text>
+                                <S.Text $size={"12px"} $color={"var(--color-text-secondary)"}>{formatDate(formData.picturedAt, 5)}</S.Text>
                             </S.HorizontalWrapper>
                             <S.HorizontalWrapper $gap={"5px"}>
                                 <S.Icon src={view} $width={"10px"} $height={"10px"}/>
-                                <S.Text $size={"12px"} $color={"#878787"}>{formData.viewCnt}</S.Text>
+                                <S.Text $size={"12px"} $color={"var(--color-text-secondary)"}>{formData.viewCnt}</S.Text>
                             </S.HorizontalWrapper>
                         </S.HorizontalWrapper>
                     </S.VerticalWrapper>
@@ -95,7 +95,7 @@ const GalleryPost = () => {
                     </S.VerticalWrapper>
                     <BC.HorizontalWrapper $jc={"flex-start"} $gap={"5px"} style={{width: "100%", padding: "20px"}}>
                         {formData.tags.map((tag, idx) => (
-                            <BC.Text key={idx} $size={"14px"} $color={"#878787"} $weight={"600"} style={{cursor: "pointer"}}
+                            <BC.Text key={idx} $size={"14px"} $color={"var(--color-text-secondary)"} $weight={"600"} style={{cursor: "pointer"}}
                                 onClick={() => navigate(`/gallery?name=${tag}`)}
                             >#{tag}</BC.Text>
                         ))}

@@ -19,10 +19,10 @@ const GallerySearch = ({data, pagination}) => {
                         <BC.HorizontalWrapper $gap={"3px"}>
                             <BC.Text $size={"15px"} $weight={"600"} dangerouslySetInnerHTML={{ __html: gallery.title }}/>
                             <BC.Text>+{gallery.imageCnt}</BC.Text>
-                            <BC.Text $size={"13px"} $color={"#878787"} style={{marginLeft: "5px"}}>{formatDate(gallery.createdAt, 1)}</BC.Text>
+                            <BC.Text $size={"13px"} $color={"var(--color-text-secondary)"} style={{marginLeft: "5px"}}>{formatDate(gallery.createdAt, 1)}</BC.Text>
                         </BC.HorizontalWrapper>
-                        <BC.Text $color={"#878787"} $size={"13px"}>{gallery.content}</BC.Text>
-                        <BC.Text $color={"#878787"} $size={"13px"}>촬영 : {formatDate(gallery.picturedAt, 1)}</BC.Text>
+                        <BC.Text $color={"var(--color-text-secondary)"} $size={"13px"}>{gallery.content}</BC.Text>
+                        <BC.Text $color={"var(--color-text-secondary)"} $size={"13px"}>촬영 : {formatDate(gallery.picturedAt, 1)}</BC.Text>
                     </BC.VerticalWrapper>
                     <S.Image src={gallery.thumbnailUrl} />
                 </S.GalleryItem>

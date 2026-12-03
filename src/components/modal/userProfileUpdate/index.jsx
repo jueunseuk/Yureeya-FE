@@ -1,3 +1,4 @@
+import { IconButton } from "@/common/basic/FormControls";
 import * as S from "./styles";
 import * as U from "@/apis/user";
 import * as BC from "@/common/basic/BasicComponent";
@@ -83,20 +84,20 @@ const UserProfileUpdateModal = ({onClose, user}) => {
     };
 
     return (
-        <S.Wrapper>
+        <S.Wrapper label="프로필 수정" onDismiss={onClose}>
             <S.Content>
                 <S.HorizontalWrapper $jc={"center"} >
                     <S.Text $size={"18px"} $weight={"700"} >내 정보 수정</S.Text>
-                    <S.Icon src={cancel} onClick={onClose} />
+                    <IconButton onClick={onClose} aria-label="닫기"><img src={cancel} alt="" /></IconButton>
                 </S.HorizontalWrapper>
                 <S.VerticalWrapper $gap={"20px"}>
                     <S.VerticalWrapper $ai={"flex-start"} $gap={"5px"}>
                         <S.Text $size={"15px"} $weight={"600"} style={{paddingLeft: "5px"}} onClick={handleDivClick}>프로필 사진</S.Text>
                         <S.InputImage src={imagePreview ? imagePreview : userRevision.profileUrl} onClick={handleDivClick}></S.InputImage>
-                        <BC.Text $size={"12px"} $color={"#878787"} style={{cursor: "pointer", width: "150px", textAlign: "center"}}
+                        <BC.Text $size={"12px"} $color={"var(--color-text-secondary)"} style={{cursor: "pointer", width: "150px", textAlign: "center"}}
                             onClick={handleClickDefault}
                         >기본으로 설정</BC.Text>
-                        <BC.Text $size={"12px"} $color={"#878787"} style={{cursor: "pointer", width: "150px", textAlign: "center"}}
+                        <BC.Text $size={"12px"} $color={"var(--color-text-secondary)"} style={{cursor: "pointer", width: "150px", textAlign: "center"}}
                             onClick={handleClickRandom}
                         >랜덤으로 설정</BC.Text>
                         <S.FileInput type="file" accept="image/png, image/jpg, image/jpeg" ref={fileInputRef} onChange={handleImageChange}/>

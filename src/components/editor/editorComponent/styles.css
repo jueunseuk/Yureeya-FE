@@ -6,3 +6,20 @@
     min-height: 500px;
     font-size: 14px;
 }
+.ql-editor {
+    overflow-wrap: anywhere;
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+}
+
+.ql-toolbar.ql-snow, .ql-container.ql-snow {
+    border-color: var(--color-border-strong);
+}
+
+.ql-snow .ql-picker, .ql-snow .ql-editor.ql-blank::before {
+    color: var(--color-text-secondary);
+}
+
+.ql-snow .ql-stroke { stroke: var(--color-text-secondary); }
+.ql-snow .ql-fill { fill: var(--color-text-secondary); }
+.ql-snow .ql-picker-options { background: var(--color-surface); }

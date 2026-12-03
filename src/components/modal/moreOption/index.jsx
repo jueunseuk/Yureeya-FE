@@ -1,3 +1,4 @@
+import { Toast } from "@/common/basic/Toast";
 import * as S from "./styles";
 import * as M from "@/apis/manager";
 import DeleteModal from "@/components/modal/postDelete";
@@ -91,7 +92,7 @@ const MoreOption = ({formData, type}) => {
                 type === "gallery" 
                     ? <GalleryUpdate onClose={handleCloseModal} prevData={formData} /> : null)}
             <S.MoreOptionWrapper>
-                <S.MoreIcon onClick={handleOpenOption} src={isOptionOpen ? cancel : more} />
+                <S.MoreIcon $size="small" onClick={handleOpenOption} aria-label="더보기" aria-expanded={isOptionOpen}><img src={isOptionOpen ? cancel : more} alt="" /></S.MoreIcon>
                 {isOptionOpen && (
                     <S.OptionBox>
                         {(user.userId === formData.authorId || user.userId === formData.userId) && (
@@ -110,7 +111,7 @@ const MoreOption = ({formData, type}) => {
                     </S.OptionBox>
                 )}
             </S.MoreOptionWrapper>
-            <S.ShareResultMessage $copy={isCopy}>클립보드에 복사 완료!</S.ShareResultMessage>
+            {isCopy && <Toast $tone="success">클립보드에 복사 완료!</Toast>}
         </>
     );
 }

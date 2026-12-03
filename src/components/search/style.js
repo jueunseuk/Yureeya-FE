@@ -1,75 +1,44 @@
+import { contentSurface } from "@/common/basic/contentStyles";
+import { Pagination } from "@/common/basic/NavigationControls";
+import { PageButton as SharedPageButton } from "@/common/basic/NavigationControls";
 import styled from "styled-components";
-import search from "@/assets/icon/etc/search.png";
+import { IconButton, TextField } from "@/common/basic/FormControls";
 
 export const Wrapper = styled.div`
+    ${contentSurface}
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 20px;
-    gap: 30px;
+    gap: var(--spacing-4);
 `;
 
-export const SearchInput = styled.input.attrs({
-    type: "search"
-})`
-    padding: 0 12px;
-    width: 50%;
-    height: 35px;
-    font-size: 15x;
-    border: solid 2px #C6BC73;
-    outline: none;
+export const SearchInput = styled(TextField)`
+    flex: 1;
 `;
 
-export const SearchButton = styled.img.attrs({
-    src: search
-})`
-    width: 35px;
-    height: 35px;
-    cursor: pointer;
-`;
+export const SearchButton = IconButton;
 
-export const SelectItem = styled.div`
+export const SelectItem = styled.button`
     display: flex;
     justify-content: space-between;
     gap: 3px;
-    width: 90px;
+    align-items: center;
+    min-block-size: var(--control-small);
+    border: 1px solid transparent;
+    color: var(--color-text-primary);
     padding: 8px;
     font-size: 13px;
     font-weight: ${({$select}) => $select ? "600" : "400"};
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    background-color: ${({$select}) => $select ? "#f5ecb7ff" : ""};
+    background-color: ${({$select}) => $select ? "var(--color-primary-subtle)" : "var(--color-surface)"};
     transition: background-color 0.2s ease;
 
     &:hover {
-        background-color: #f5efd1ff;
+        background-color: var(--color-surface-hover);
     }
 `;
 
-export const PaginationArea = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    gap: 10px;
-    font-size: 12px;
-`;
+export const PaginationArea = Pagination;
 
-export const PageButton = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    border: ${({$border}) => $border || "0px"} solid #C6BC73;
-    color: #C6BC73;
-    font-weight: ${({$weight}) => $weight || "400"};
-
-    &:hover {
-        text-decoration: underline;
-    }
-`;
+export const PageButton = SharedPageButton;

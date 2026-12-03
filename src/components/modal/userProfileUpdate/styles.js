@@ -1,34 +1,22 @@
+import { fieldControl } from "@/common/basic/FormControls";
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
+import Modal, { ModalPanel } from "@/common/basic/Modal";
 
-export const Wrapper = styled.div`
-    position: fixed;   
-    top: 0;
-    left: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.3);
-    z-index: 999;
-`;
+export const Wrapper = Modal;
 
-export const Content = styled.div`
+export const Content = styled(ModalPanel)`
     position: relative;
-    background-color: #fcf9e5ff;
-    padding: 30px;
-    border-radius: 10px;
-    width: 500px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
     gap: 40px;
-    box-shadow: 0px 0px 16px rgb(0, 0, 0, 0.5);
 `;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$jc}) => $jc || "flex-start"};
     align-items: ${({$ai}) => $ai || "center"};
     width: 100%;
@@ -54,7 +42,7 @@ export const Icon = styled.img`
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const InputArea = styled.div`
@@ -71,54 +59,48 @@ export const FileInput = styled.input`
 export const Input = styled.input.attrs({
     type: "text"
 })`
+    ${fieldControl}
     width: ${({$width}) => $width};
-    height: 40px;
-    font-size: 13px;
     padding: 10px;
     background-color: white;
-    border: none;
     border-radius: 8px;
-    outline: none;
 `;
 
 export const TextArea = styled.textarea`
-    font-size: 14px;
+    ${fieldControl}
     width: 100%;
     min-height: 60px;
     max-height: 100px;
-    border: none;
     padding: 10px;
-    font-size: 13px;
     resize: vertical;
 
 `;
 
 export const Select = styled.select`
-    border: none;
+    ${fieldControl}
     width: 150px;
-    height: 40px;
     padding: 10px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 `;
 
 export const InputImage = styled.img`
     width: 150px;
     height: 150px;
     border-radius: 150px;
-    background-color: white;
+    background-color: var(--color-surface);
     object-fit: cover;
     cursor: pointer;
 `;
 
 export const SubmitButton = styled.button`
+    ${buttonDensity}
     align-self: center;
-    width: 330px;
-    height: 40px;
-    background-color: ${({ disabled }) => (disabled ? "#B8B8B8" : "#C6BC73")};
+    width: min(100%, 330px);
+    background-color: ${({ disabled }) => (disabled ? "var(--color-surface-secondary)" : "var(--color-primary)")};
     border: none;
-    border-radius: 15px;
+    border-radius: var(--radius-xl);
     font-weight: 700;
     font-size: 16px;
-    color: white;
+    color: var(--color-on-primary);
     cursor: ${({ disabled }) => (disabled ? "" : "pointer")};
 `;

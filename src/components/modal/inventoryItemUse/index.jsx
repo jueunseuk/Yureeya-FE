@@ -79,19 +79,19 @@ const InventoryUseModal = ({onClose, selectItem}) => {
     
     return (
         <>
-            <S.Wrapper>
+            <S.Wrapper label="아이템 사용" onDismiss={onClose}>
                 <S.Content>
                     <S.Text $size={"18px"}><S.Text $size={"18px"} $weight={"600"}>{selectItem.name}</S.Text> 아이템을 {targetName ? `"${targetName}"에게 `: ""}사용하시겠습니까?</S.Text>
-                    {selectItem.description && <BC.Text $color={"#878787"}>{selectItem.description}</BC.Text>}
+                    {selectItem.description && <BC.Text $color={"var(--color-text-secondary)"}>{selectItem.description}</BC.Text>}
                     <BC.Text></BC.Text>
                     <S.HorizontalWrapper>
-                        <S.Button $bg={"#C6BC73"} style={{color: "white"}} onClick={() => handleClickInventoryItem(selectItem)}>사용</S.Button>
-                        <S.Button $bg={"#E7E7E7"} onClick={onClose}>취소</S.Button>
+                        <S.Button $bg={"var(--color-primary)"} style={{color: "white"}} onClick={() => handleClickInventoryItem(selectItem)}>사용</S.Button>
+                        <S.Button $bg={"var(--color-surface-secondary)"} onClick={onClose}>취소</S.Button>
                     </S.HorizontalWrapper>
                 </S.Content>
                 {selectItem.shopItemId === 402 &&
                     <BC.VerticalWrapper $gap={"3px"} 
-                        style={{backgroundColor: "white", width: "240px", maxHeight: "500px", boxShadow: "0px 0px 16px rgb(0, 0, 0, 0.5)", padding: "15px 25px", borderRadius: "10px", overflowY: "auto", cursor: "pointer"}}
+                        style={{backgroundColor: "var(--color-surface)", width: "240px", maxHeight: "500px", boxShadow: "0px 0px 16px rgb(0, 0, 0, 0.5)", padding: "15px 25px", borderRadius: "10px", overflowY: "auto", cursor: "pointer"}}
                     >
                         <BC.Text $size={"15px"} $weight={"600"}>사용자 목록</BC.Text>
                         {data?.map((user) => (
@@ -99,7 +99,7 @@ const InventoryUseModal = ({onClose, selectItem}) => {
                                 onClick={() => {setTargetId(user.userId); setTargetName(user.nickName);}}
                             >
                                 <UserProfileImage user={user} height={"30px"} width={"30px"} radius={"30px"} />
-                                <BC.Text $size={"11px"} $weight={"600"} style={{backgroundColor: "#eee", borderRadius: "5px", padding: "1px 5px"}}>{user.role}</BC.Text>
+                                <BC.Text $size={"11px"} $weight={"600"} style={{backgroundColor: "var(--color-surface-secondary)", borderRadius: "5px", padding: "1px 5px"}}>{user.role}</BC.Text>
                                 <BC.Text $size={"13px"}>{user.nickName}</BC.Text>
                             </BC.HorizontalWrapper>
                         ))}
@@ -107,7 +107,7 @@ const InventoryUseModal = ({onClose, selectItem}) => {
                 }
                 {selectItem.shopItemId === 405 &&
                     <BC.VerticalWrapper $gap={"3px"} 
-                        style={{backgroundColor: "white", width: "300px", maxHeight: "500px", boxShadow: "0px 0px 16px rgb(0, 0, 0, 0.5)", padding: "15px 25px", borderRadius: "10px", overflowY: "auto", cursor: "pointer"}}
+                        style={{backgroundColor: "var(--color-surface)", width: "300px", maxHeight: "500px", boxShadow: "0px 0px 16px rgb(0, 0, 0, 0.5)", padding: "15px 25px", borderRadius: "10px", overflowY: "auto", cursor: "pointer"}}
                     >
                         <BC.Text $size={"15px"} $weight={"600"}>작성 게시글 목록</BC.Text>
                         {data?.map((post) => (

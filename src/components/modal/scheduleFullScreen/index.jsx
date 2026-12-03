@@ -9,7 +9,7 @@ const ScheduleFullScreen = ({onClose, selectedSchedule}) => {
             case "UNIV" : return {"color": "#3F51B5", "name": "대학 행사"}; // indigo
             case "FESTIVAL" : return {"color": "#2196F3", "name": "페스티벌"}; // blue
             case "ANNIVERSARY" : return {"color": "#4CAF50", "name": "기념일"}; // green
-            case "BIRTHDAY" : return {"color": "#C6BC73", "name": "생일"}; // signiture
+            case "BIRTHDAY" : return {"color": "var(--primary-700)", "name": "생일"}; // signiture
             case "RELEASE" : return {"color": "#FF3399", "name": "앨범 발매"}; // pink
             case "SALE" : return {"color": "#795548", "name": "판매"}; // brown
             case "ETC" : return {"color": "#878787", "name": "기타"}; // gray
@@ -17,7 +17,7 @@ const ScheduleFullScreen = ({onClose, selectedSchedule}) => {
     };
 
     return (
-        <S.Wrapper onClick={onClose} >
+        <S.Wrapper label="일정 상세" onDismiss={onClose} onClick={onClose} >
             <S.Content>
                 {selectedSchedule.imageUrl ? <S.Image src={selectedSchedule.imageUrl}/> : <S.NoImage>No image</S.NoImage>}
                 <S.VerticalWrapper>

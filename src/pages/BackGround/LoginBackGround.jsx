@@ -13,10 +13,9 @@ export default BackGround;
 
 const BackGroundWrapper = styled.div`
     width: 100%;
-    min-width: 400px;
-    height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #F8F8F8;
+    background-color: var(--color-background);
 `;

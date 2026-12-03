@@ -6,12 +6,12 @@ export const PostItem = styled.div`
     align-items: center;
     padding: 10px;
     width: 100%;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     gap: 10px;
     cursor: pointer;
 
     &:hover {
-        background-color: #eee;
+        background-color: var(--color-surface-secondary);
     }
 
     mark {

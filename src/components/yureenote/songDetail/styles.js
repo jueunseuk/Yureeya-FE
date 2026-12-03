@@ -1,22 +1,23 @@
+import { buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
     width: 100%;
-    border: 1px solid #E7E7E7;
+    border: 1px solid var(--color-border);
     padding: 30px;
 `;
 
 export const BackButton = styled.button`
+    ${buttonDensity}
     margin-bottom: 20px;
-    padding: 0;
     border: none;
     background: none;
-    color: #777;
+    color: var(--color-text-secondary);
     font-size: 13px;
     cursor: pointer;
 
     &:hover {
-        color: #333;
+        color: var(--color-text-primary);
         text-decoration: underline;
     }
 `;
@@ -26,7 +27,7 @@ export const SongHeader = styled.div`
     align-items: flex-start;
     gap: 25px;
     padding-bottom: 30px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--color-border);
 `;
 
 export const SongImagePlaceholder = styled.div`
@@ -36,17 +37,17 @@ export const SongImagePlaceholder = styled.div`
     width: 160px;
     height: 160px;
     flex-shrink: 0;
-    border-radius: 8px;
-    background-color: #f3f1e8;
-    color: #999;
+    border-radius: var(--radius-md);
+    background-color: var(--color-secondary-subtle);
+    color: var(--color-text-muted);
     font-size: 13px;
 `;
 
 export const TitleBadge = styled.div`
     padding: 2px 5px;
-    border: 1px solid #C6BC73;
-    border-radius: 5px;
-    color: #C6BC73;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    color: var(--color-primary);
     font-size: 9px;
     font-weight: 500;
     line-height: 1;
@@ -55,7 +56,7 @@ export const TitleBadge = styled.div`
 
 export const Introduction = styled.div`
     max-width: 650px;
-    color: #666;
+    color: var(--color-text-secondary);
     font-size: 13px;
     line-height: 20px;
     white-space: pre-wrap;
@@ -66,14 +67,14 @@ export const MusicLink = styled.a`
     align-items: center;
     min-height: 30px;
     padding: 0 12px;
-    border: 1px solid #c6bc73;
-    border-radius: 5px;
-    color: #766c32;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    color: var(--color-secondary);
     font-size: 12px;
     text-decoration: none;
 
     &:hover {
-        background-color: #f7f5e9;
+        background-color: var(--color-secondary-subtle);
     }
 `;
 
@@ -82,12 +83,12 @@ export const Section = styled.div`
     flex-direction: column;
     gap: 17px;
     padding: 27px 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--color-border);
 `;
 
 export const CreditBox = styled.div`
     width: 100%;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--color-border);
 `;
 
 export const CreditRow = styled.div`
@@ -98,10 +99,10 @@ export const CreditRow = styled.div`
     min-height: 47px;
     padding: 9px 12px;
     box-sizing: border-box;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--color-border);
 
     &:hover {
-        background-color: #faf9f4;
+        background-color: var(--color-surface-hover);
     }
 `;
 
@@ -115,17 +116,17 @@ export const CreatorBox = styled.div`
 
 export const CreatorName = styled.div`
     padding: 4px 9px;
-    border-radius: 5px;
-    background-color: #f3f1e6;
-    color: #665d31;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-secondary-subtle);
+    color: var(--color-secondary);
     font-size: 12px;
 `;
 
 export const Lyrics = styled.div`
     padding: 22px;
-    border-radius: 8px;
-    background-color: #fafafa;
-    color: #555;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-secondary);
+    color: var(--color-text-secondary);
     font-size: 14px;
     line-height: 28px;
     white-space: pre-wrap;
@@ -134,9 +135,9 @@ export const Lyrics = styled.div`
 export const EmptySection = styled.div`
     width: 100%;
     padding: 35px 0;
-    border-radius: 8px;
-    background-color: #fafafa;
-    color: #999;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-secondary);
+    color: var(--color-text-muted);
     font-size: 13px;
     text-align: center;
 `;
@@ -144,7 +145,7 @@ export const EmptySection = styled.div`
 export const MessageBox = styled.div`
     width: 100%;
     padding: 80px 0;
-    color: #888;
+    color: var(--color-text-secondary);
     font-size: 14px;
     text-align: center;
 `;

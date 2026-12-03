@@ -1,23 +1,9 @@
 import styled from "styled-components";
+import Modal, { ModalPanel } from "@/common/basic/Modal";
 
-export const Wrapper = styled.div`
-    position: fixed;   
-    top: 0;
-    left: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.3);
-    z-index: 999;
-`;
+export const Wrapper = Modal;
 
-export const Content = styled.div`
-    background-color: #F4F3E9;
-    padding: 30px;
-    border-radius: 10px;
-    width: 500px;
+export const Content = styled(ModalPanel)`
     max-height: 80%;
     overflow: auto;
     display: flex;
@@ -25,7 +11,6 @@ export const Content = styled.div`
     justify-content: flex-start;
     align-items: flex-start;
     gap: 20px;
-    box-shadow: 0px 0px 16px rgb(0, 0, 0, 0.5);
 
     &::-webkit-scrollbar {
         width: 10px;
@@ -48,6 +33,7 @@ export const Content = styled.div`
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$justify}) => $justify || "flex-start"};
     align-items: center;
     width: 100%;
@@ -65,8 +51,8 @@ export const ContentItem = styled.div`
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    background-color: white;
-    border-radius: 10px;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
     padding: 15px;
 `;
 
@@ -79,5 +65,5 @@ export const Icon = styled.img`
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;

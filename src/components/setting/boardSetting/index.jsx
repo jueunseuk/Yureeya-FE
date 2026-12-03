@@ -1,3 +1,4 @@
+import { IconButton } from "@/common/basic/FormControls";
 import * as BC from "@/common/basic/BasicComponent";
 import * as UBS from "@/apis/userBoardSetting";
 import bookmark from "@/assets/icon/etc/bookmark.svg";
@@ -40,12 +41,7 @@ const BoardSetting = () => {
     }, []);
 
     return (
-        <BC.HorizontalWrapper
-            $jc={"space-between"}
-            $ai={"flex-start"}
-            $gap={"15px"}
-            style={{ width: "100%", marginTop: "20px" }}
-        >
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 13rem), 1fr))", gap: "var(--spacing-2)", marginTop: "var(--spacing-3)" }}>
             {settingGroups.map((group) => (
                 <BC.VerticalWrapper
                     key={group.key}
@@ -53,7 +49,7 @@ const BoardSetting = () => {
                     $gap={"7px"}
                     style={{
                         padding: "10px",
-                        border: "1px solid #C6BC73",
+                        border: "1px solid var(--color-border)",
                     }}
                 >
                     <BC.Text
@@ -89,20 +85,17 @@ const BoardSetting = () => {
                                     }
                                 </BC.Text>
 
-                                <BC.DotLine $margin={"15px"}/>
+                                <BC.DotLine $margin={"var(--spacing-2)"} />
 
-                                <BC.Icon
-                                    $w={"15px"}
-                                    src={isBookmarked ? bookmark : not_bookmark}
-                                    style={{ cursor: "pointer" }}
-                                    onClick={() => updateUserBoard(board.id)}
-                                />
+                                <IconButton $size="small" aria-pressed={isBookmarked} aria-label={board.label + " 즐겨찾기"} onClick={() => updateUserBoard(board.id)}>
+                                    <img src={isBookmarked ? bookmark : not_bookmark} alt="" />
+                                </IconButton>
                             </BC.HorizontalWrapper>
                         );
                     })}
                 </BC.VerticalWrapper>
             ))}
-        </BC.HorizontalWrapper>
+        </div>
     );
 };
 

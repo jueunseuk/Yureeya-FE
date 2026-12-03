@@ -1,39 +1,25 @@
+import { buttonDensity } from "@/common/basic/FormControls";
+import { fieldControl } from "@/common/basic/FormControls";
 import styled from "styled-components";
+import Modal, { ModalPanel } from "@/common/basic/Modal";
 
-export const Wrapper = styled.div`
-    position: fixed;
-    top: 0;
-    left: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    padding: 20px;
-    background-color: rgba(0, 0, 0, 0.3);
-    box-sizing: border-box;
-    z-index: 999;
-`;
+export const Wrapper = Modal;
 
-export const Content = styled.div`
+export const Content = styled(ModalPanel)`
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
-    width: 600px;
     max-width: 100%;
     max-height: 85vh;
-    padding: 30px;
     gap: 20px;
-    border-radius: 10px;
-    background-color: #F4F3E9;
     box-sizing: border-box;
-    box-shadow: 0px 0px 16px rgb(0, 0, 0, 0.5);
     overflow-y: auto;
 `;
 
 export const HorizontalWrapper = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: ${({$jc}) => $jc || "flex-start"};
     align-items: ${({$ai}) => $ai || "flex-start"};
     gap: ${({$gap}) => $gap};
@@ -50,7 +36,7 @@ export const VerticalWrapper = styled.div`
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "15px"};
     font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const ModalHeader = styled.div`
@@ -66,13 +52,13 @@ export const CloseButton = styled.button`
     padding: 0;
     border: none;
     background-color: transparent;
-    color: #878787;
+    color: var(--color-text-secondary);
     font-size: 28px;
     line-height: 1;
     cursor: pointer;
 
     &:hover {
-        color: black;
+        color: var(--color-text-primary);
     }
 `;
 
@@ -83,14 +69,14 @@ export const QuestionArea = styled.div`
     width: 100%;
     gap: 15px;
     padding: 18px;
-    border-radius: 8px;
-    background-color: white;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
     box-sizing: border-box;
 `;
 
 export const Status = styled.span`
     padding: 3px 8px;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     background-color: ${({$bg}) => $bg};
     color: ${({$color}) => $color};
     font-size: 11px;
@@ -100,7 +86,7 @@ export const Status = styled.span`
 export const Sand = styled.span`
     flex-shrink: 0;
     padding: 4px 9px;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     background-color: #EDE2B8;
     color: #806D2D;
     font-size: 11px;
@@ -119,7 +105,7 @@ export const ProfileImage = styled.img`
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background-color: #E7E7E7;
+    background-color: var(--color-surface-secondary);
     object-fit: cover;
 `;
 
@@ -157,9 +143,9 @@ export const AnswerItem = styled.div`
     padding: 15px;
     gap: 12px;
     border: 1px solid ${({$adopted}) => $adopted ? "#57B97A" : "#D7D5C6"};
-    border-left: 5px solid ${({$adopted}) => $adopted ? "#57B97A" : "#C6BC73"};
-    border-radius: 8px;
-    background-color: ${({$adopted}) => $adopted ? "#F1FAF3" : "white"};
+    border-left: 5px solid ${({$adopted}) => $adopted ? "#57B97A" : "var(--color-primary)"};
+    border-radius: var(--radius-md);
+    background-color: ${({$adopted}) => $adopted ? "#F1FAF3" : "var(--color-surface)"};
     box-sizing: border-box;
 `;
 
@@ -180,10 +166,10 @@ export const AnswerContent = styled.div`
 `;
 
 export const AdoptButton = styled.button`
-    padding: 6px 15px;
+    ${buttonDensity}
     border: 1px solid #57B97A;
-    border-radius: 8px;
-    background-color: white;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
     color: #45A467;
     font-size: 12px;
     font-weight: 700;
@@ -196,7 +182,7 @@ export const AdoptButton = styled.button`
 
 export const AdoptedBadge = styled.span`
     padding: 2px 7px;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     background-color: #57B97A;
     color: white;
     font-size: 10px;
@@ -215,8 +201,8 @@ export const EmptyArea = styled.div`
     align-items: center;
     width: 100%;
     height: 90px;
-    border-radius: 8px;
-    background-color: white;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
 `;
 
 export const AnswerUploadArea = styled.div`
@@ -229,30 +215,27 @@ export const AnswerUploadArea = styled.div`
 `;
 
 export const AnswerInput = styled.textarea`
+    ${fieldControl}
     width: 100%;
     height: 100px;
     padding: 12px;
-    border: none;
-    border-radius: 8px;
-    background-color: white;
-    outline: none;
+    border-radius: var(--radius-md);
     resize: none;
     font-family: inherit;
-    font-size: 14px;
     line-height: 1.6;
     box-sizing: border-box;
 
     &:focus {
-        outline: 1px solid #C6BC73;
+        outline: 1px solid var(--color-primary);
     }
 `;
 
 export const Button = styled.button`
+    ${buttonDensity}
     align-self: center;
-    padding: 10px 50px;
     background-color: ${({$bg}) => $bg};
     border: none;
-    border-radius: 15px;
+    border-radius: var(--radius-xl);
     font-weight: 700;
     font-size: 16px;
     color: white;
@@ -264,8 +247,8 @@ export const Loading = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 500px;
+    width: min(100%, 500px);
     height: 200px;
-    border-radius: 10px;
-    background-color: #F4F3E9;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-secondary-subtle);
 `;

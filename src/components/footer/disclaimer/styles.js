@@ -1,13 +1,10 @@
 import styled from "styled-components";
+import { documentSurface } from "@/common/basic/contentStyles";
 
 export const Wrapper = styled.div`
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-    border: 1px solid #E7E7E7;
-    padding: 20px;
-    gap: 5px;
+    ${documentSurface}
+    display: grid;
+    gap: var(--spacing-3);
 `;
 
 export const Blank = styled.br`
@@ -17,26 +14,26 @@ export const Blank = styled.br`
 export const Contour = styled.hr`
     width: 100%;
     border: 0;
-    background-color: #C6BC73;
+    background-color: var(--color-primary);
     height: 3px;
     margin: 15px 0;
     width: 50%;
 `
 
 export const Title = styled.h1`
-    font-size: 30px;
+    font: var(--font-heading-2);
 `;
 
 export const SubTitle = styled.span`
     font-size: 16px;
     font-weight: 600;
-    color: red;
+    color: var(--color-danger-fg);
 `;
 
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "15px"};
     font-weight: ${({$weight}) => $weight || "500"};
-    color: ${({$color}) => $color || "black"};
+    color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
 export const List = styled.ol`
