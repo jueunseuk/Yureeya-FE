@@ -1,4 +1,14 @@
 import styled from "styled-components";
+import { media } from "@/styles/breakpoint";
+
+export const ProfileOverview = styled.div`
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-5);
+    align-items: start;
+
+    ${media.tablet} { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+`;
 
 export const Wrapper = styled.div`
     display: flex;
@@ -30,11 +40,8 @@ export const FieldWrapper = styled.div`
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    padding: 8px 5px;
-    
-    &:hover {
-        scale: 1.01;
-    }
+    padding: var(--spacing-2) 0;
+    border-block-end: 1px solid var(--color-divider);
 `;
 
 export const ColumnFieldWrapper = styled.div`
@@ -51,6 +58,8 @@ export const ColumnFieldWrapper = styled.div`
 `;
 
 export const Text = styled.div`
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     font-size: ${({$size}) => $size || "13px"};
     font-weight: ${({$weight}) => $weight || "400"};
     color: ${({$color}) => $color || "var(--color-text-primary)"};
@@ -59,13 +68,13 @@ export const Text = styled.div`
 export const ProfileImage = styled.img.attrs({
     alt: ""
 })`
-    width: 150px;
-    height: 150px;
-    border: 3px solid var(--color-primary);
+    inline-size: 5rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-border);
     border-radius: 150px;
     object-fit: cover;
 
-    &: hover {
+    &:hover {
         cursor: pointer;
     }
 `;
@@ -84,7 +93,5 @@ export const Icon = styled.img.attrs((props) => {
 
 export const DotLine = styled.div`
     flex: 1;
-    border-bottom: 1px dotted var(--color-border-strong);
-    margin: 0 20px;
-    user-select: none;
+    min-inline-size: var(--spacing-2);
 `;

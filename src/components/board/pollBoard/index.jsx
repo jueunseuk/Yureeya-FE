@@ -1,6 +1,5 @@
 import * as S from "./styles";
 import * as BC from "@/common/basic/BasicComponent";
-import * as P from "@/apis/poll";
 import pollIcon from "@/assets/icon/board_sub/notification_poll.svg";
 import { useParams } from "react-router-dom";
 import { BOARD_BY_PATH } from "@/constants/boardGroup";
@@ -18,7 +17,6 @@ const PollBoard = () => {
     const [openPollUploadModal, setOpenPollUploadModal] = useState(false);
 
     const boardInfo = BOARD_BY_PATH[subPath];
-    const boardId = boardInfo.id;
 
     return (
         <S.Wrapper>
@@ -33,12 +31,12 @@ const PollBoard = () => {
                     투표 만들기
                 </S.UploadButton>
             }
-            <BC.VerticalWrapper $gap={"50px"} style={{marginTop: "25px"}}>
+            <S.PollSections>
                 <InProgressPoll />
                 <ClosedPoll />
                 <FinishedPoll />
                 <CanceledPoll />
-            </BC.VerticalWrapper>
+            </S.PollSections>
         </S.Wrapper>
     )
 }

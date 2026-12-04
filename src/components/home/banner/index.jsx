@@ -34,13 +34,9 @@ const Banner = ({ menuOpen, menuButton, onMenuToggle }) => {
     const handleRequestLogout = async () => {
         try {
             await A.requestLogout();
-            localStorage.removeItem("userInfo");
-            
             window.location.reload();
         } catch(error) {
-            console.error('로그아웃 실패', error);
-        } finally {
-            window.location.reload();
+            console.error("로그아웃 실패");
         }
     };
 
@@ -119,7 +115,7 @@ const Banner = ({ menuOpen, menuButton, onMenuToggle }) => {
                     <S.Account>
                         {user?.userId ? (
                             <>
-                                <S.TextAction onClick={() => navigate("/mypage")}>{user.nickname}</S.TextAction>
+                                <S.AccountName title={user.nickname} onClick={() => navigate("/mypage")}>{user.nickname}</S.AccountName>
                                 <S.TextAction onClick={() => navigate("/setting")}>설정</S.TextAction>
                                 <S.TextAction onClick={handleRequestLogout}>로그아웃</S.TextAction>
                                 <S.NotificationButton aria-label={`알림 ${unreadCnt}개`} aria-expanded={openNotificatinoModal} onClick={handleClickNotification}>
@@ -134,7 +130,7 @@ const Banner = ({ menuOpen, menuButton, onMenuToggle }) => {
                             </>
                         )}
                     </S.Account>
-                    {openNotificatinoModal && <NotificationList onClose={handleCloseNotification} />}
+                    {user?.userId && openNotificatinoModal && <NotificationList onClose={handleCloseNotification} />}
                 </S.HeaderInner>
             </S.Header>
             <S.Hero $visible={pathname === "/"} aria-label="최유리 팬 커뮤니티">

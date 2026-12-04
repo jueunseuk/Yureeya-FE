@@ -1,4 +1,4 @@
-import { css } from "styled-components";
+import styled, { css } from "styled-components";
 
 export const contentSurface = css`
     inline-size: 100%;
@@ -16,4 +16,12 @@ export const documentSurface = css`
     overflow-wrap: anywhere;
     color: var(--color-text-primary);
     line-height: 1.65;
+`;
+
+export const ContentState = styled.p`
+    grid-column: 1 / -1;
+    padding-block: var(--spacing-4);
+    color: var(--color-text-secondary);
+    text-align: center;
+    font: var(--font-content-2);
 `;

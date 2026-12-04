@@ -1,5 +1,6 @@
+import { ContentState } from "@/common/basic/contentStyles";
+import { MediaPreview, MerchandiseCard, MerchandiseGrid } from "@/common/basic/MediaGrid";
 import * as S from "./styles";
-import * as BC from "@/common/basic/BasicComponent";
 import * as UI from "@/apis/inventory";
 import { useEffect, useState } from "react";
 import { INVENTORYS } from "@/constants/inventorys";
@@ -84,9 +85,9 @@ const Inventory = () => {
                 <S.HorizontalWrapper $jc={"space-between"} style={{width: "100%", padding: "10px 5px"}}>
                     <S.Text><S.Text $weight={"700"}>{itemData.length}</S.Text>개의 구매한 상품</S.Text>
                 </S.HorizontalWrapper>
-                <S.ShopItemWrapper>
-                    {itemData.map((item) => (
-                        <S.ShopItem key={item.shopItemId} onClick={() => {
+                <MerchandiseGrid>
+                    {itemData.length ? itemData.map((item) => (
+                        <MerchandiseCard key={item.shopItemId} onClick={() => {
                             if(selectedTap === 4) {
                                 setUseModalOpen(true);
                             } else {
@@ -94,8 +95,8 @@ const Inventory = () => {
                             }
                             setSelectItem(item);
                         }}>
-                            <S.VerticalWrapper $gap={"5px"}>
-                                {item.imageUrl ? <S.ItemImage src={item.imageUrl}/> : <BC.EmptyBox $w={"162px"} $h={"162px"}>No Images</BC.EmptyBox>}
+                            <S.VerticalWrapper as="span" $ai="start" $gap="var(--spacing-1)">
+                                <MediaPreview src={item.imageUrl} fit="contain" />
                                 <S.Text $size="15px" $weight="700" $color={item.shopCategoryId === 3 ? item.description : ""}>
                                     {item.name}
                                     {getItemAmount(item)}
@@ -103,9 +104,9 @@ const Inventory = () => {
                                 <S.Text $size={"13px"} $color={"var(--color-text-secondary)"}>{item.description}</S.Text>
                                 <S.Text $size={"12px"} $color={"var(--color-text-secondary)"}>{formatDate(item.createdAt, 2)}</S.Text>
                             </S.VerticalWrapper>
-                        </S.ShopItem>
-                    ))}
-                </S.ShopItemWrapper>
+                        </MerchandiseCard>
+                    )) : <ContentState>이 분류에 상품이 없어요.</ContentState>}
+                </MerchandiseGrid>
             </S.VerticalWrapper>
         </S.Wrapper>
     );

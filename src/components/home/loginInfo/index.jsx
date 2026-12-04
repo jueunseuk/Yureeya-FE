@@ -1,4 +1,5 @@
-import * as U from "@/apis/user";
+import { userSidebarState } from "@/recoil/atom";
+import { useRecoilValue } from "recoil";
 import * as A from "@/apis/authentication";
 import * as S from "./styles";
 import { Button } from "@/common/basic/FormControls";
@@ -13,7 +14,7 @@ import inventory from "@/assets/icon/user/inventory.svg";
 import sandbox from "@/assets/icon/user/sandbox.svg";
 import note from "@/assets/icon/user/note.svg";
 import achievement from "@/assets/icon/user/achievement.svg";
-import useUserInfo from "@/hooks/localStorage";
+import useUserInfo, { useRefreshUserSidebar } from "@/hooks/localStorage";
 import ImageFullScreen from "@/components/modal/imageFullScreen";
 import { formatDate } from "@/util/dateFormatter";
 import { useEffect, useId, useState } from "react";
@@ -26,12 +27,14 @@ const LoginInfo = () => {
     const { pathname } = useLocation();
     const shortcutId = useId();
     const [expanded, setExpanded] = useState(false);
-    const [userAmount, setUserAmount] = useState({
+    const sidebar = useRecoilValue(userSidebarState);
+    const userAmount = sidebar && sidebar.userId === user?.userId ? sidebar : {
         expCnt: 0,
         glass: 0,
         sand: 0,
         temperature: 0
-    });
+    };
+    const refreshUserSidebar = useRefreshUserSidebar();
     const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
     const handleNavigateWrite = () => {
@@ -47,29 +50,15 @@ const LoginInfo = () => {
     };
 
     useEffect(() => {
-        const fetchExp = async () => {
-            if(!user) return;
-            try {
-                const response = await U.getUserSidebar();
-                setUserAmount(response.data);
-            } catch (error) {
-
-            }
-        };
-    
-        fetchExp();
-    }, []);
+        if (user?.userId) refreshUserSidebar();
+    }, [user?.userId, refreshUserSidebar]);
 
     const handleRequestLogout = async () => {
         try {
             await A.requestLogout();
-            localStorage.removeItem("userInfo");
-            
             navigate("/");
-        } catch(error) {
-            
-        } finally {
             window.location.reload();
+        } catch {
         }
     };
 

@@ -1,3 +1,4 @@
+import { ProfileOverview } from "../information/styles";
 import * as S from "./styles";
 import * as U from "@/apis/user";
 import Information from "../information";
@@ -10,7 +11,7 @@ import { useEffect, useState } from "react";
 
 const UserPage = () => {
     const navigate = useNavigate();
-    const myUserId = useUserInfo().userId;
+    const myUserId = useUserInfo()?.userId;
     const {userId} = useParams();
     const [user, setUser] = useState({});
     const [isLoading, setIsLoading] = useState(true);
@@ -39,17 +40,10 @@ const UserPage = () => {
     
     return (
         <S.Wrapper>
-            <S.VerticalWrapper $gap={"30px"}
-                style={{border: "1px solid var(--color-border)",
-                    borderRadius: "var(--radius-md)",
-                    backgroundColor: "var(--color-secondary-subtle)",
-                    padding: "clamp(var(--spacing-3), 2vw, var(--spacing-5))"
-                }}>
-                <S.HorizontalWrapper $jc={"space-between"} $ai={"flex-start"} $gap={"var(--spacing-4)"}>
-                    <Information isOwner={false} user={user} />
-                    <ParentRecord user={user} />
-                </S.HorizontalWrapper>
-            </S.VerticalWrapper>
+            <ProfileOverview>
+                <Information isOwner={false} user={user} />
+                <ParentRecord user={user} />
+            </ProfileOverview>
             <ParentGraph userId={userId} />
         </S.Wrapper>
     )

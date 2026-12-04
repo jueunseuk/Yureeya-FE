@@ -35,3 +35,11 @@ export const ModalPanel = styled.div`
     box-shadow: var(--shadow-lg);
     color: var(--color-text-primary);
 `;
+
+export const ModalActions = styled.div`
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--spacing-2);
+    inline-size: 100%;
+`;

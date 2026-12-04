@@ -74,25 +74,6 @@ export const AlbumCard = styled.button`
     &:hover [data-album-title] { color: var(--color-primary); text-decoration: underline; }
 `;
 
-export const Cover = styled.img`
-    display: block;
-    inline-size: 100%;
-    aspect-ratio: 1;
-    block-size: auto;
-    object-fit: contain;
-    background: var(--color-surface-secondary);
-    border-radius: var(--radius-md);
-`;
-
-export const ImagePlaceholder = styled.span`
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-    border-radius: var(--radius-md);
-    background: var(--color-secondary-subtle);
-    color: var(--color-secondary);
-`;
-
 export const AlbumContent = styled.span`
     display: grid;
     gap: var(--spacing-2);

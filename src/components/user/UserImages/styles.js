@@ -1,8 +1,9 @@
-import { contentSurface } from "@/common/basic/contentStyles";
+import { ContentState, contentSurface } from "@/common/basic/contentStyles";
 import { buttonDensity } from "@/common/basic/FormControls";
 import { Pagination } from "@/common/basic/NavigationControls";
 import { PageButton as SharedPageButton } from "@/common/basic/NavigationControls";
-import styled, { keyframes } from "styled-components";
+import styled from "styled-components";
+import { MediaGrid } from "@/common/basic/MediaGrid";
 
 export const Wrapper = styled.div`
     ${contentSurface}
@@ -32,9 +33,11 @@ export const Description = styled.div`
 export const Header = styled.div`
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2);
     width: 100%;
-    margin-top: 20px;
+    margin-block: var(--spacing-3);
 `;
 
 export const TextArea = styled.div`
@@ -85,79 +88,13 @@ export const Sort = styled.span`
     cursor: default;
 `;
 
-export const Contour = styled.hr`
-    width: 100%;
-    border: 0;
-    background-color: black;
-    height: 2px;
-    margin: 0;
-    margin-top: 5px;
-    margin-bottom: 10px;
-`;
-
-export const GalleryArea = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    width: 100%;
-    gap: 7px;
-`;
-
-export const GalleryItem = styled.div`
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    position: relative;
-    width: 200px;
-    height: 200px;
-    background-color: black;
-    background-image: url(${props => encodeURI(props.$imageUrl)});
-    background-size: cover;
-    background-position: center;
-    cursor: pointer;
-    overflow: hidden;
-
-    &::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 200px;
-        height: 200px;
-        background-color: rgba(0, 0, 0, 0);
-        transition: background 0.3s ease;
-    }
-
-    &:hover::after {
-        background-color: rgba(0, 0, 0, 0.65);
-    }
-
-    &:hover div {
-        opacity: 1;
-    }
-`;
-
-export const OverlayText = styled.div`
-    z-index: 2;
-    color: white;
-    width: 75%;
-    text-align: center;
-    font-size: ${({$size}) => $size};
-    font-weight: ${({$weight}) => $weight};
-    opacity: 0;
-    transition: opacity 0.3s ease;
+export const GalleryArea = styled(MediaGrid)`
+    border-block-start: 1px solid var(--color-divider);
+    padding-block-start: var(--spacing-3);
 `;
 
 export const PaginationArea = Pagination;
 
 export const PageButton = SharedPageButton;
 
-export const EmptyData = styled.div`
-    width: 100%;
-    height: 300px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--color-text-secondary);
-`;
+export const EmptyData = ContentState;

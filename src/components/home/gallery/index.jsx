@@ -1,3 +1,5 @@
+import { MediaPreview } from "@/common/basic/MediaGrid";
+import { ContentState } from "@/common/basic/contentStyles";
 import * as G from "@/apis/gallery";
 import * as S from "./styles";
 import * as BC from "@/common/basic/BasicComponent";
@@ -53,11 +55,11 @@ const GallerySummary = () => {
             <S.ContentArea data-mosaic={skeleton || images?.length >= 3} aria-busy={skeleton}>
                 {skeleton ? Array.from({ length: 12 }).map((_, index) => (
                     <SkeletonItem key={index} $width="100%" $height="auto" style={{ aspectRatio: 1 }} />
-                )) : images?.map((image, index) => (
+                )) : images?.length ? images.map((image, index) => (
                     <S.GalleryItem key={image.galleryImageId} type="button" aria-label={`갤러리 사진 ${index + 1} 열기`} onClick={() => handleNavigateGalleryPost(image.galleryId)}>
-                        <img src={encodeURI(image.imageUrl)} alt="" width="200" height="200" loading="lazy" />
+                        <MediaPreview src={image.imageUrl && encodeURI(image.imageUrl)} />
                     </S.GalleryItem>
-                ))}
+                )) : <ContentState>표시할 사진이 없어요.</ContentState>}
             </S.ContentArea>
         </S.Wrapper>
     );

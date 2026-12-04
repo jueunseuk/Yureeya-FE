@@ -1,3 +1,5 @@
+import { ContentState } from "@/common/basic/contentStyles";
+import { MediaPreview, PhotoTile } from "@/common/basic/MediaGrid";
 import * as G from "@/apis/gallery";
 import * as T from "@/apis/tag";
 import * as S from "./styles";
@@ -22,6 +24,7 @@ const GalleryBoard = () => {
     const [images, setImages] = useState([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [skeleton, setSkeleton] = useState(true);
+    const [failed, setFailed] = useState(false);
     const [isToggleOpen, setIsToggleOpen] = useState(false);
     const [tagData, setTagData] = useState([]);
 
@@ -63,6 +66,7 @@ const GalleryBoard = () => {
     const fetchImages = async () => {
         try {
             setSkeleton(true);
+            setFailed(false);
             if(name) {
                 const response = await G.getAllGalleryImages({page: page > 0 ? page - 1 : 0, sort, "name": name});
                 setImages(response.data.content);
@@ -75,7 +79,7 @@ const GalleryBoard = () => {
                 setTotalPage(response.data.totalPages);
             }
         } catch(error) {
-            
+            setFailed(true);
         } finally {
             setSkeleton(false);
         }
@@ -146,29 +150,20 @@ const GalleryBoard = () => {
                         <S.Icon src={upload}></S.Icon>유리 사진 업로드
                     </S.GalleryUploadButton>
                     <S.SortArea>
-                        <S.Sort title="최근에 찍은 사진 순으로 정렬" onClick={() => handleClickSort("picturedAt")} $weight={sort === "picturedAt" ? 700 : ""}>New</S.Sort>
-                        <S.Text $size={"11px"}>|</S.Text>
-                        <S.Sort title="사용자의 최근 업로드 순으로 정렬" onClick={() => handleClickSort("createdAt")} $weight={sort === "createdAt" ? 700 : ""}>History</S.Sort>
+                        <S.Sort title="최근에 찍은 사진 순으로 정렬" onClick={() => handleClickSort("picturedAt")} aria-pressed={sort === "picturedAt"}>New</S.Sort>
+                        <S.Sort title="사용자의 최근 업로드 순으로 정렬" onClick={() => handleClickSort("createdAt")} aria-pressed={sort === "createdAt"}>History</S.Sort>
                     </S.SortArea>
                 </S.Header>
-                <S.Contour />
-                <S.GalleryArea>
-                    {skeleton ? 
-                        (
-                            Array.from({length: 16}).map((_, idx) => (
-                                <SkeletonItem key={idx}/>
-                            ))
-                        ) :
-                        (
-                            images?.map((image) => (
-                                <S.GalleryItem key={image.galleryImageId} $imageUrl={image.imageUrl} onClick={() => handleNavigateGallery(image.galleryId)}>
-                                    <S.OverlayText $size={"13px"} $weight={"300"} style={{color: "#dadadaff"}}>{formatDate(image.pictureAt, 2)}</S.OverlayText>
-                                    <S.OverlayText $size={"15px"} $weight={"600"} >{image.title}</S.OverlayText>
-                                    <S.OverlayText $size={"11px"} $weight={"500"} style={{color: "#dadadaff"}}>@{image.nickname}</S.OverlayText>
-                                </S.GalleryItem>
-                            ))
-                        )
-                    }
+                <S.GalleryArea aria-busy={skeleton}>
+                    {skeleton ? Array.from({ length: 16 }, (_, idx) => (
+                        <SkeletonItem key={idx} $width="100%" $height="auto" style={{ aspectRatio: 1 }} />
+                    )) : failed ? <ContentState>사진을 불러올 수 없어요.</ContentState> : images?.length ? images.map((image) => (
+                        <PhotoTile key={image.galleryImageId} onClick={() => handleNavigateGallery(image.galleryId)}>
+                            <MediaPreview src={image.imageUrl && encodeURI(image.imageUrl)} />
+                            <strong>{image.title}</strong>
+                            <small>{formatDate(image.pictureAt, 2)} · @{image.nickname}</small>
+                        </PhotoTile>
+                    )) : <ContentState>표시할 사진이 없어요.</ContentState>}
                 </S.GalleryArea>
                 <S.PaginationArea aria-label="목록 페이지">
                     {getPageComponent()}

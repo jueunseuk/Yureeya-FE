@@ -1,13 +1,14 @@
 import styled from "styled-components";
+import { Button } from "@/common/basic/FormControls";
 
 export const Wrapper = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    gap: 30px;
-    width: 100%;
-    height: 100%;
+    gap: var(--spacing-3);
+    inline-size: 100%;
+    min-inline-size: 0;
 `;
 
 export const HorizontalWrapper = styled.div`
@@ -36,39 +37,31 @@ export const Text = styled.div`
 export const DataText = styled.div`
     font-size: 17px;
     font-weight: 800;
-    text-decoration: underline;
-    width: 50px;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
 `;
 
 export const Icon = styled.img.attrs((props) => {
     src: props.src
     alt: "Icon"
 })`
-    width: ${({$width}) => $width || "35px"};
+    width: ${({$width}) => $width || "18px"};
 `;
 
 export const ItemList = styled.div`
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 15px;
-    width: 100%;
-    height: 100%;
+    display: grid;
+    gap: var(--spacing-1);
+    inline-size: 100%;
 `;
 
-export const ItemBox = styled.div`
-    display: flex;
-    padding: 0 20px;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    height: 100px;
-    background-color: var(--color-surface);
-    border-radius: var(--radius-xl);
-
-    &:hover {
-        background-color: var(--color-surface-hover);
-        cursor: pointer;
-        border: 2px solid var(--color-border-strong);
-    };
+export const ItemBox = styled(Button).attrs({ $variant: "ghost" })`
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    justify-content: stretch;
+    gap: var(--spacing-2);
+    min-block-size: var(--control-target);
+    inline-size: 100%;
+    border-block-end-color: var(--color-divider);
+    color: var(--color-text-primary);
+    text-align: start;
 `;

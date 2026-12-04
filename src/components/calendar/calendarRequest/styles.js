@@ -1,4 +1,4 @@
-import { fieldControl } from "@/common/basic/FormControls";
+import { Button, FormRow, TextArea } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
@@ -34,42 +34,27 @@ export const Text = styled.span`
 `;
 
 export const RequestArea = styled.div`
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: var(--color-secondary-subtle);
-    width: 100%;
-    padding: 10px;
-    margin-top: 10px;
+    display: grid;
+    gap: var(--spacing-2);
+    background: var(--color-secondary-subtle);
+    inline-size: 100%;
+    padding: var(--spacing-3);
+    margin-block-start: var(--spacing-3);
+    border-radius: var(--radius-sm);
 `;
 
-export const InputField = styled.textarea`
-    ${fieldControl}
-    width: min(100%, 735px);
-    height: 65px;
-    min-height: 65px;
-    max-height: 130px;
-    padding: 10px;
-    resize: vertical;
+export const RequestForm = FormRow;
+
+export const InputField = styled(TextArea)`
+    min-block-size: 4rem;
 `;
 
-export const RequestButton = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 65px;
-    height: 65px;
-    background-color: ${({disabled}) => (disabled ? "var(--color-surface-secondary)" : "var(--color-primary)")};
-    font-weight: 700;
-    color: var(--color-on-primary);
-    font-size: 13px;
-    cursor: ${({ disabled }) => (disabled ? "" : "pointer")};
-`;
+export const RequestButton = styled(Button).attrs({ $variant: "primary" })``;
 
 export const RequestBlock = styled.div`
     display: flex;
     width: 100%;
-    justify-content: space-between;
+    gap: var(--spacing-3);
     align-items: flex-start;
     margin-top: 20px;
 `;
@@ -87,7 +72,9 @@ export const ContentBox = styled.div`
     flex-direction: column;
     padding: 13px 15px;
     background-color: var(--color-secondary-subtle);
-    width: min(100%, 750px);
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     border-radius: var(--radius-lg);
     gap: 10px;
 `;

@@ -1,3 +1,4 @@
+import { MediaPreview } from "@/common/basic/MediaGrid";
 import * as S from "./styles";
 import { TextField } from "@/common/basic/FormControls";
 import * as A from "@/apis/album";
@@ -79,11 +80,7 @@ const AlbumList = () => {
                     {filteredAlbumData.map((album, index) => (
                         <li key={album.albumId}>
                             <S.AlbumCard type="button" onClick={() => handleAlbumClick(album.albumId)}>
-                                {album.imageUrl ? (
-                                    <S.Cover src={album.imageUrl} alt="" width="256" height="256" loading={index > 2 ? "lazy" : undefined} />
-                                ) : (
-                                    <S.ImagePlaceholder className="typo-label">앨범 이미지</S.ImagePlaceholder>
-                                )}
+                                <MediaPreview src={album.imageUrl} fit="contain" loading={index > 2 ? "lazy" : "eager"} />
                                 <S.AlbumContent>
                                     <S.Metadata className="typo-caption">
                                         <span>{ALBUM_FILTERS.find((filter) => filter.value === album.albumType)?.label ?? album.albumType}</span>

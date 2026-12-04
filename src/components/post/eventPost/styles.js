@@ -1,6 +1,5 @@
 import { contentSurface } from "@/common/basic/contentStyles";
-import { buttonDensity } from "@/common/basic/FormControls";
-import { fieldControl } from "@/common/basic/FormControls";
+import { Button as SharedButton, FormRow, TextArea, buttonDensity } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
@@ -125,41 +124,29 @@ export const CommentInputArea = styled.div`
     width: 100%;
 `;
 
-export const InputField = styled.textarea`
-    ${fieldControl}
-    width: min(100%, 750px);
-    height: 65px;
-    padding: 10px;
-    resize: none;
+export const CommentForm = FormRow;
+
+export const InputField = styled(TextArea)`
+    min-block-size: 4rem;
 `;
 
-export const CommentButton = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 65px;
-    height: 65px;
-    background-color: ${({disabled}) => (disabled ? "var(--color-surface-secondary)" : "var(--color-primary)")};
-    font-weight: 700;
-    color: var(--color-on-primary);
-    font-size: 15px;
-    cursor: ${({ disabled }) => (disabled ? "" : "pointer")};
-`;
+export const CommentButton = styled(SharedButton)``;
 
 export const CommentList = styled.div`
     display: flex;
     width: 100%;
     flex-direction: column;
-    min-height: 150px;
-    justify-content: center;
-    padding: 25px;
+    gap: var(--spacing-3);
+    padding-block: var(--spacing-3);
 `;
 
 export const CommentItem = styled.div`
     display: flex;
     width: 100%;
-    padding: 10px;
-    height: 100%;
+    min-inline-size: 0;
+    padding: var(--spacing-2);
+    border-block-start: 1px solid var(--color-divider);
+    overflow-wrap: anywhere;
     justify-content: flex-start;
 `;
 

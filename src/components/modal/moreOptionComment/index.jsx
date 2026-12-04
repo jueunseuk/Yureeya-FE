@@ -56,6 +56,8 @@ const MoreOptionComment = ({formData, postData, fetchComment, fetchFixedComment,
         setIsEditModalOpen(false);
     };
     
+    if (!user?.userId) return null;
+
     return (
         <>
             {isComplaintModalOpen && <ComplaintUpload onClose={() => setIsComplaintModalOpen(false)} resourceUrl={location.pathname} resourceType={"comment"} />}

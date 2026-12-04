@@ -1,5 +1,6 @@
 import { contentSurface } from "@/common/basic/contentStyles";
 import styled from "styled-components";
+import { Button } from "@/common/basic/FormControls";
 
 export const Wrapper = styled.div`
     ${contentSurface}
@@ -48,34 +49,31 @@ export const Icon = styled.img.attrs((props) => {
     width: ${({$width}) => $width || "15px"};
 `;
 
-export const ItemImage = styled.img`
-    width: 100%;
-`;
-
 export { TabList as TabWrapper, Tab as NavigateText } from "@/common/basic/NavigationControls";
 
-export const ShopItemWrapper = styled.div`
+export const Filters = styled.div`
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 15px;
-    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-1) var(--spacing-2);
+    inline-size: 100%;
+    margin-block-end: var(--spacing-2);
 `;
 
-export const ShopItem = styled.div`
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 194px;
-    padding: 10px 15px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    transition: background-color var(--transition-fast), color var(--transition-fast);
+export const IncludePurchased = styled.label`
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    min-block-size: var(--control-target);
+    color: var(--color-text-secondary);
+    font: var(--font-label);
     cursor: pointer;
-    gap: 10px;
-    
-    &:hover {
-        box-shadow: 0 0 16px rgba(0, 0, 0, 0.1);
-        scale: 1.03;
+`;
+
+export const SortButton = styled(Button).attrs({ $variant: "ghost", $size: "small" })`
+    &[aria-pressed="true"] {
+        background: var(--color-primary-subtle);
+        color: var(--color-primary);
     }
 `;

@@ -7,7 +7,6 @@ export const Wrapper = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-height: 800px;
 `;
 
 export const HorizontalWrapper = styled.div`
@@ -59,19 +58,20 @@ export const Content = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px;
-    width: 100%;
-    gap: 20px;
+    padding-block: var(--spacing-4);
+    inline-size: 100%;
+    gap: var(--spacing-4);
 `;
 
 export const DescriptionArea = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 50%;
-    padding: 20px 30px;
+    inline-size: min(100%, var(--layout-reading-max-width));
+    padding: var(--spacing-3);
+    overflow-wrap: anywhere;
     background-color: var(--color-secondary-subtle);
-    gap: 20px;
+    gap: var(--spacing-3);
 `;
 
 export const ImageArea = styled.div`

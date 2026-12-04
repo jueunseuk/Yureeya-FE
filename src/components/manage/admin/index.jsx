@@ -1,3 +1,4 @@
+import useUserInfo, { useRefreshUserInfo } from "@/hooks/localStorage";
 import { TableRegion } from "@/common/basic/TableRegion";
 import * as S from "./styles";
 import * as BC from "@/common/basic/BasicComponent";
@@ -8,6 +9,8 @@ import { UserProfileImage } from "@/common/func/UserProfile";
 import { formatDate } from "@/util/dateFormatter";
 
 const AdminManagement = () => {
+    const myUserId = useUserInfo()?.userId;
+    const refreshUserInfo = useRefreshUserInfo();
     const [userData, setUserData] = useState([]);
     const [filteredData, setFilteredData] = useState([]);
     const [status, setStatus] = useState("");
@@ -46,6 +49,7 @@ const AdminManagement = () => {
     const handleUserRole = async (user, role) => {
         try {
             await A.updateUserRole(user.userId, {"role": role});
+            if (user.userId === myUserId) refreshUserInfo({ afterChange: true }).catch(() => {});
         } catch(error) {
 
         } finally {

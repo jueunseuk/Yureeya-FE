@@ -141,7 +141,7 @@ const BasicPost = () => {
         fetchFixedComment();
         fetchUserEmoticon();
         fetchRecommendPost();
-    }, []);
+    }, [user?.userId]);
     
     const handleClickComment = async () => {
         if(!comment || comment.trim() === "") {
@@ -273,10 +273,10 @@ const BasicPost = () => {
             <S.CommentWrapper>
                 <S.Text $size={"17px"} $weight={"700"} style={{textAlign: "left", paddingLeft: "15px", marginBottom: "10px", marginTop: "10px"}}>댓글 ({postData.commentCnt})</S.Text>
                 <S.CommentInputArea>
-                    <S.HorizontalWrapper style={{marginBottom: "5px"}}>
-                        <S.InputField value={comment} onChange={(e) => setComment(e.target.value)}/>
-                        <S.CommentButton onClick={handleClickComment} disabled={comment.length < 5 || user.role === "GUEST"}>등록</S.CommentButton>
-                    </S.HorizontalWrapper>
+                    <S.CommentForm>
+                        <S.InputField aria-label="댓글 내용" value={comment} onChange={(e) => setComment(e.target.value)}/>
+                        <S.CommentButton onClick={handleClickComment} $variant={comment.length < 5 || !user || user.role === "GUEST" ? "outline" : "primary"}>등록</S.CommentButton>
+                    </S.CommentForm>
                     <BC.HorizontalWrapper $jc={"flex-start"} $gap={"5px"} style={{width: "100%", padding: "0 20px", cursor: "pointer"}} onClick={() => {setOpenEmoticonModal(!openEmoticonModal); setSelectEmoticon(null)}}>
                         <BC.Icon src={openEmoticonModal ? emoticon_select : emoticon} />
                         <BC.Text $weight={"600"} $color={openEmoticonModal ? "#1CA6FC" : "#878787"}>이모티콘</BC.Text>
@@ -301,25 +301,25 @@ const BasicPost = () => {
                         <S.CommentItem key={c.commentId}>
                             <S.HorizontalWrapper $gap={"15px"} style={{width: "100%", alignItems: "flex-start"}}>
                                 <UserProfileImage2 userId={c.userId} profileUrl={c.profileUrl} width={"50px"} height={"50px"} radius={"50px"} />
-                                <S.VerticalWrapper style={{height: "50%", flex: "1", justifyContent: "flex-start", gap: "5px"}}>
+                                <S.CommentBody>
                                     <S.HorizontalWrapper>
                                         {c.userId === postData.userId && <S.Icon src={author}/>}
                                         <S.Text $size="14px" $weight="600">{c.userName}</S.Text>
-                                        <S.Text $size="12px" $color="#878787">{formatDate(c.createdAt, 3)}</S.Text>
+                                        <S.Text $size="12px" $color="var(--color-text-secondary)">{formatDate(c.createdAt, 3)}</S.Text>
                                         {c.fixed && <BC.Icon src={fixed} $h={"12px"} />}
                                     </S.HorizontalWrapper>
                                     {c.emoticonUrl && <BC.Image src={c.emoticonUrl} $w={"100px"} />}
                                     <S.Text $size="13px" style={{textAlign: "left", whiteSpace: "pre-line"}}>{c.content}</S.Text>
                                     {editingCommentId === c.commentId && (
-                                        <S.VerticalWrapper style={{width: "100px", gap: "5px"}}>
-                                            <S.InputField style={{minHeight: "100px", width: "700px"}} value={editingContent} onChange={(e) => setEditingContent(e.target.value)}/>
-                                            <S.HorizontalWrapper style={{width: "700px", display: "flex", justifyContent: "flex-end", gap: "5px"}}>
-                                                <S.Button $bg={"var(--color-primary)"} onClick={(() => handleClickUpdateComment(c.commentId))}>수정</S.Button>
-                                                <S.Button $bg={"var(--color-surface-secondary)"} onClick={() => setEditingCommentId(null)}>취소</S.Button>
-                                            </S.HorizontalWrapper>
-                                        </S.VerticalWrapper>
+                                        <>
+                                            <S.InputField aria-label="댓글 수정 내용" rows={3} value={editingContent} onChange={(e) => setEditingContent(e.target.value)}/>
+                                            <S.EditActions>
+                                                <S.EditButton $variant="primary" onClick={() => handleClickUpdateComment(c.commentId)}>수정</S.EditButton>
+                                                <S.EditButton onClick={() => setEditingCommentId(null)}>취소</S.EditButton>
+                                            </S.EditActions>
+                                        </>
                                     )}
-                                </S.VerticalWrapper>
+                                </S.CommentBody>
                                 <MoreOptionComment formData={c} postData={postData} fetchComment={fetchComment} onEdit={() => {
                                     setEditingCommentId(c.commentId);
                                     setEditingContent(c.content)}}/>
@@ -332,25 +332,25 @@ const BasicPost = () => {
                         <S.CommentItem key={c.commentId}>
                             <S.HorizontalWrapper $gap={"15px"} style={{width: "100%", alignItems: "flex-start"}}>
                                 <UserProfileImage2 userId={c.userId} profileUrl={c.profileUrl} width={"50px"} height={"50px"} radius={"50px"} />
-                                <S.VerticalWrapper style={{height: "50%", flex: "1", justifyContent: "flex-start", gap: "5px"}}>
+                                <S.CommentBody>
                                     <S.HorizontalWrapper>
                                         {c.userId === postData.userId && <S.Icon src={author}/>}
                                         <S.Text $size="14px" $weight="600">{c.userName}</S.Text>
-                                        <S.Text $size="12px" $color="#878787">{formatDate(c.createdAt, 3)}</S.Text>
+                                        <S.Text $size="12px" $color="var(--color-text-secondary)">{formatDate(c.createdAt, 3)}</S.Text>
                                         {c.fixed && <BC.Icon src={fixed} $h={"12px"} />}
                                     </S.HorizontalWrapper>
                                     {c.emoticonUrl && <BC.Image src={c.emoticonUrl} $w={"120px"} />}
                                     <S.Text $size="13px" style={{textAlign: "left", whiteSpace: "pre-line"}}>{c.content}</S.Text>
                                     {editingCommentId === c.commentId && (
-                                        <S.VerticalWrapper style={{width: "100px", gap: "5px"}}>
-                                            <S.InputField style={{minHeight: "100px", width: "700px"}} value={editingContent} onChange={(e) => setEditingContent(e.target.value)}/>
-                                            <S.HorizontalWrapper style={{width: "700px", display: "flex", justifyContent: "flex-end", gap: "5px"}}>
-                                                <S.Button $bg={"var(--color-primary)"} onClick={(() => handleClickUpdateComment(c.commentId))}>수정</S.Button>
-                                                <S.Button $bg={"var(--color-surface-secondary)"} onClick={() => setEditingCommentId(null)}>취소</S.Button>
-                                            </S.HorizontalWrapper>
-                                        </S.VerticalWrapper>
+                                        <>
+                                            <S.InputField aria-label="댓글 수정 내용" rows={3} value={editingContent} onChange={(e) => setEditingContent(e.target.value)}/>
+                                            <S.EditActions>
+                                                <S.EditButton $variant="primary" onClick={() => handleClickUpdateComment(c.commentId)}>수정</S.EditButton>
+                                                <S.EditButton onClick={() => setEditingCommentId(null)}>취소</S.EditButton>
+                                            </S.EditActions>
+                                        </>
                                     )}
-                                </S.VerticalWrapper>
+                                </S.CommentBody>
                                 <MoreOptionComment formData={c} postData={postData} fetchComment={fetchComment} fetchFixedComment={fetchFixedComment} onEdit={() => {
                                     setEditingCommentId(c.commentId);
                                     setEditingContent(c.content)}}/>
@@ -358,7 +358,7 @@ const BasicPost = () => {
                         </S.CommentItem>
                         ))
                     ) : (
-                        <S.Text $size="14px" $color="#878787">
+                        <S.Text $size="14px" $color="var(--color-text-secondary)">
                             아직 댓글이 없습니다...
                         </S.Text>
                     )}

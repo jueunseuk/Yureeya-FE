@@ -110,3 +110,20 @@ export const TextArea = styled.textarea`
 export const SelectField = styled.select`
     ${fieldControl}
 `;
+
+export const FormRow = styled.div`
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: 100%;
+    align-items: center;
+    gap: var(--spacing-2);
+
+    ${media.tablet} { grid-template-columns: minmax(0, 1fr) auto; }
+`;
+
+export const Checkbox = styled.input.attrs({ type: "checkbox" })`
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex: none;
+    accent-color: var(--color-primary);
+`;

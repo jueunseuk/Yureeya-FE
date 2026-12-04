@@ -1,3 +1,5 @@
+import { ContentState } from "@/common/basic/contentStyles";
+import { ProfileOverview } from "../information/styles";
 import * as S from "./styles";
 import * as U from "@/apis/user";
 import useUserInfo from "@/hooks/localStorage";
@@ -42,28 +44,23 @@ const MyPage = () => {
     };
     
     useEffect(() => {
-        getUserProfileData();
-    }, [location]);
+        if (userInfo?.userId) getUserProfileData();
+    }, [location, userInfo?.userId]);
+
+    if (!userInfo?.userId) return <ContentState>로그인 후 이용할 수 있어요.</ContentState>;
 
     return (
         <S.Wrapper>
-            <S.VerticalWrapper $gap={"30px"}
-                style={{border: "1px solid var(--color-border)",
-                    borderRadius: "var(--radius-md)",
-                    backgroundColor: "var(--color-secondary-subtle)",
-                    padding: "clamp(var(--spacing-3), 2vw, var(--spacing-5))"
-                }}>
-                <S.HorizontalWrapper $jc={"space-between"} $ai={"flex-start"} $gap={"var(--spacing-4)"}>
-                    <Information isOwner={true} user={user} />
-                    <ParentRecord user={user} />
-                </S.HorizontalWrapper>
-                <S.HorizontalWrapper $gap={"5px"}>
-                    <S.Icon src={refresh} ></S.Icon>
-                    <S.Text $color={"var(--color-text-secondary)"} >
-                        <S.LinkText onClick={() => syncronizeUserActivityCount()}>여기서</S.LinkText> 프로필을 강제로 갱신할 수 있습니다.
-                    </S.Text>
-                </S.HorizontalWrapper>
-            </S.VerticalWrapper>
+            <ProfileOverview>
+                <Information isOwner={true} user={user} />
+                <ParentRecord user={user} />
+            </ProfileOverview>
+            <S.HorizontalWrapper $gap={"5px"}>
+                <S.Icon src={refresh} alt="" />
+                <S.Text $color="var(--color-text-secondary)">
+                    <S.LinkText onClick={() => syncronizeUserActivityCount()}>여기서</S.LinkText> 프로필을 강제로 갱신할 수 있습니다.
+                </S.Text>
+            </S.HorizontalWrapper>
             <ParentGraph userId={userInfo.userId} />
         </S.Wrapper>
     )

@@ -1,6 +1,7 @@
 import * as C from "@/apis/calendar";
 import * as S from "./styles";
-import * as BC from "@/common/basic/BasicComponent";
+import { ContentState } from "@/common/basic/contentStyles";
+import { formatDate } from "@/util/dateFormatter";
 import { useEffect, useState } from "react";
 import ScheduleFullScreen from "@/components/modal/scheduleFullScreen";
 import { useNavigate } from "react-router-dom";
@@ -73,39 +74,35 @@ const CalendarSummary = () => {
     const currentSchedule = period === "after" ? afterSchedule : beforeSchedule;
 
     return (
-        <>
-            <S.Wrapper>
-                {isScheduleModalOpen && <ScheduleFullScreen onClose={() => setIsScheduleModalOpen(false)} selectedSchedule={selectedSchedule}/>}
-                <S.TitleArea>
-                    <S.Text as="h2">일정</S.Text>
-                    <S.Action type="button" aria-pressed={period === "after"} onClick={() => handlePeriodClick("after")}>다가오는 일정</S.Action>
-                    <S.Action type="button" aria-pressed={period === "before"} onClick={() => handlePeriodClick("before")}>지난 일정</S.Action>
-                    <S.Action type="button"
-                        onClick={() => navigate("/calendar")}
-                    >더보기</S.Action>
-                </S.TitleArea>
-                <S.ContentArea>
-                <S.ContentArea>
-                    {currentSchedule.length === 0 ? (
-                        <BC.EmptyBox $w={"100%"} $h={"100%"} $size={"13px"}>일정이 없습니다..</BC.EmptyBox>
-                    ) : (
-                        currentSchedule.slice(0, 5).map((item) => {
-                            const leftText = getLeft(item.date);
-                            return (
-                                <S.HorizontalWrapper key={item.calendarId} onClick={() => {setSelectedSchedule(item); setIsScheduleModalOpen(true)}} style={{cursor: "pointer"}}>
-                                    <S.LeftDays $bg={getScheduleColor(item.type)}>
-                                        {leftText}
-                                    </S.LeftDays>
-                                    <S.Text title={`${item.type} : ${item.description}`} $size={"13px"}>{item.title}</S.Text>
-                                </S.HorizontalWrapper>
-                            )
-                        })
-                    )}
-                </S.ContentArea>
-                </S.ContentArea>
-            </S.Wrapper>
-        </>
+        <S.Wrapper aria-labelledby="home-calendar">
+            {isScheduleModalOpen && <ScheduleFullScreen onClose={() => setIsScheduleModalOpen(false)} selectedSchedule={selectedSchedule} />}
+            <S.TitleArea>
+                <h2 id="home-calendar">일정</h2>
+                <S.More onClick={() => navigate("/calendar")}>캘린더 <span aria-hidden="true">↗</span></S.More>
+            </S.TitleArea>
+            <S.Period aria-label="일정 기간">
+                <S.PeriodButton aria-pressed={period === "after"} onClick={() => handlePeriodClick("after")}>다가오는 일정</S.PeriodButton>
+                <S.PeriodButton aria-pressed={period === "before"} onClick={() => handlePeriodClick("before")}>지난 일정</S.PeriodButton>
+            </S.Period>
+            {currentSchedule.length === 0 ? (
+                <ContentState>표시할 일정이 없어요.</ContentState>
+            ) : (
+                <S.ScheduleList>
+                    {currentSchedule.slice(0, 5).map((item) => (
+                        <li key={item.calendarId}>
+                            <S.ScheduleAction onClick={() => {setSelectedSchedule(item); setIsScheduleModalOpen(true);}}>
+                                <S.ScheduleDate>
+                                    <time dateTime={item.date}>{formatDate(item.date, 2)}</time>
+                                    <span data-today={getLeft(item.date) === "TODAY"}>{getLeft(item.date)}</span>
+                                </S.ScheduleDate>
+                                <S.ScheduleTitle $accent={getScheduleColor(item.type)} title={item.description}>{item.title}</S.ScheduleTitle>
+                            </S.ScheduleAction>
+                        </li>
+                    ))}
+                </S.ScheduleList>
+            )}
+        </S.Wrapper>
     );
-}
+};
 
 export default CalendarSummary;

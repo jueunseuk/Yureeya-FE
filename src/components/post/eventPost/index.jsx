@@ -53,7 +53,7 @@ const EventPost = () => {
         
         fetchPost();
         fetchComment();    
-    }, []);
+    }, [user?.userId]);
 
     const fetchPost = async () => {
         try {
@@ -215,10 +215,10 @@ const EventPost = () => {
             <S.CommentWrapper style={{display: eventData.useComment ? "":"none"}}>
                 <S.Text $size={"17px"} $weight={"700"} style={{textAlign: "left", paddingLeft: "15px", marginBottom: "10px", marginTop: "10px"}}>댓글 ({eventData.commentCnt})</S.Text>
                 <S.CommentInputArea>
-                    <S.HorizontalWrapper style={{marginBottom: "5px"}}>
-                        <S.InputField value={comment} onChange={(e) => setComment(e.target.value)}/>
-                        <S.CommentButton onClick={handleUploadComment} disabled={comment.length < 5 || user.role === "GUEST"}>등록</S.CommentButton>
-                    </S.HorizontalWrapper>
+                    <S.CommentForm>
+                        <S.InputField aria-label="댓글 내용" value={comment} onChange={(e) => setComment(e.target.value)}/>
+                        <S.CommentButton onClick={handleUploadComment} $variant={comment.length < 5 || !user || user.role === "GUEST" ? "outline" : "primary"}>등록</S.CommentButton>
+                    </S.CommentForm>
                     <BC.HorizontalWrapper $jc={"flex-start"} $gap={"5px"} style={{width: "100%", padding: "0 20px", cursor: "pointer"}}>
                         <BC.Icon src={file ? images_select : images} $w={"15px"} onClick={() => handleClickFileUpload()}/>
                         <BC.Text $weight={"600"} $color={file ? "#1CA6FC" : "#878787"} onClick={() => handleClickFileUpload()}>이미지</BC.Text>
@@ -243,7 +243,7 @@ const EventPost = () => {
                                     <S.HorizontalWrapper>
                                         <S.Text $size="14px" $weight="600">{c.nickname}</S.Text>
                                         <S.Text $size="12px" $color="#878787">{formatDate(c.createdAt, 3)}</S.Text>
-                                        {user.userId === c.userId && <S.Text $size={"12px"} $weight={"500"} $color={"var(--color-danger-fg)"} style={{cursor: "pointer"}} onClick={() => handleDeleteComment(c.eventCommentId)}>삭제</S.Text>}
+                                        {user?.userId === c.userId && <S.Text $size={"12px"} $weight={"500"} $color={"var(--color-danger-fg)"} style={{cursor: "pointer"}} onClick={() => handleDeleteComment(c.eventCommentId)}>삭제</S.Text>}
                                     </S.HorizontalWrapper>
                                     {c.imageUrl && <BC.Image src={c.imageUrl} $w={"300px"} $h={"auto"} $fit={"cover"} onClick={() => handleImageFullScreen(c.imageUrl)} style={{cursor: "pointer"}}/>}
                                     <S.Text $size="13px" style={{textAlign: "left", whiteSpace: "pre-line"}}>{c.content}</S.Text>

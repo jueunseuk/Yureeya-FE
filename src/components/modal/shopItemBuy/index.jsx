@@ -19,8 +19,8 @@ const ShopBuyModal = ({onClose, selectItem}) => {
                 <S.Content>
                     <S.Text $size={"20px"}><S.Text $size={"20px"} $weight={"600"}>{selectItem.name}</S.Text> 아이템을 구매하시겠습니까?</S.Text>
                     <S.HorizontalWrapper>
-                        <S.Button $bg={"var(--color-primary)"} style={{color: "white"}} onClick={() => handleClickShopItem(selectItem)}>구매</S.Button>
-                        <S.Button $bg={"var(--color-surface-secondary)"} onClick={onClose}>취소</S.Button>
+                        <S.Button $variant="primary" onClick={() => handleClickShopItem(selectItem)}>구매</S.Button>
+                        <S.Button onClick={onClose}>취소</S.Button>
                     </S.HorizontalWrapper>
                 </S.Content>
             </S.Wrapper>

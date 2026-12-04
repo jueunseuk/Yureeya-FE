@@ -48,36 +48,4 @@ export const Icon = styled.img.attrs((props) => {
     width: ${({$width}) => $width || "15px"};
 `;
 
-export const ItemImage = styled.img`
-    width: 162px;
-    height: 162px;
-    object-fit: contain;
-`;
-
 export { TabList as TabWrapper, Tab as NavigateText } from "@/common/basic/NavigationControls";
-
-export const ShopItemWrapper = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 15px;
-    width: 100%;
-`;
-
-export const ShopItem = styled.div`
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 194px;
-    padding: 10px 15px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    transition: background-color var(--transition-fast), color var(--transition-fast);
-    cursor: pointer;
-    gap: 10px;
-    
-    &:hover {
-        box-shadow: 0 0 16px rgba(0, 0, 0, 0.1);
-        scale: 1.03;
-    }
-`;

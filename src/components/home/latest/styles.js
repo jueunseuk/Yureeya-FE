@@ -26,17 +26,11 @@ export const Loading = styled.div`
 
 export const Item = styled.li`
     display: grid;
-    gap: var(--spacing-1);
-    padding: var(--spacing-3) var(--spacing-2);
+    gap: 0 var(--spacing-2);
+    min-inline-size: 0;
+    padding: var(--spacing-2);
     border-block-end: 1px solid var(--color-divider);
     transition: background-color var(--transition-fast);
-
-    &:first-child {
-        background: var(--color-surface);
-        padding: var(--spacing-4);
-        padding-inline-start: var(--spacing-3);
-        border-inline-start: 2px solid var(--color-primary);
-    }
 
     &:hover, &:focus-within { background: var(--color-surface-hover); }
 `;
@@ -52,7 +46,6 @@ export const PostTitle = styled.button`
     cursor: pointer;
     overflow-wrap: anywhere;
 
-    li:first-child & { font: var(--font-heading-3); }
     &:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 `;
 
@@ -72,6 +65,7 @@ export const Metadata = styled.div`
     font-variant-numeric: tabular-nums;
 
     button {
+        max-inline-size: 100%;
         border: 0;
         background: transparent;
         color: var(--color-link);

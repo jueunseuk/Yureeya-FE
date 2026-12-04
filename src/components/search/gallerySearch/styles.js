@@ -1,8 +1,9 @@
 import styled from "styled-components";
 
 export const GalleryItem = styled.div`
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    overflow-wrap: anywhere;
     align-items: center;
     padding: 10px;
     width: 100%;
@@ -22,7 +23,7 @@ export const GalleryItem = styled.div`
 `;
 
 export const Image = styled.img`
-    width: 75px;
-    height: 75px;
+    inline-size: clamp(3rem, 15vw, 4.75rem);
+    aspect-ratio: 1;
     object-fit: cover;
 `;

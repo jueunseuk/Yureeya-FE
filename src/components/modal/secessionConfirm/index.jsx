@@ -20,6 +20,8 @@ const SecessionConfirm = ({onClose}) => {
         }
     };
 
+    if (!user?.userId) return null;
+
     return (
         <>
             <S.Wrapper label="회원 탈퇴" onDismiss={onClose}>
