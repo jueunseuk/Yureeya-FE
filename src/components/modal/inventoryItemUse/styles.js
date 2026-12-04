@@ -1,25 +1,17 @@
-import { buttonDensity } from "@/common/basic/FormControls";
+import { Button as SharedButton } from "@/common/basic/FormControls";
 import styled from "styled-components";
-import Modal, { ModalPanel } from "@/common/basic/Modal";
+import Modal, { ModalActions, ModalPanel } from "@/common/basic/Modal";
 
 export const Wrapper = Modal;
 
 export const Content = styled(ModalPanel)`
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
+    display: grid;
+    inline-size: min(100%, 24rem);
+    gap: var(--spacing-3);
+    overflow-wrap: anywhere;
 `;
 
-export const HorizontalWrapper = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    gap: 50px;
-`;
+export const HorizontalWrapper = ModalActions;
 
 export const Text = styled.span`
     font-size: ${({$size}) => $size || "13px"};
@@ -28,12 +20,4 @@ export const Text = styled.span`
     text-align: center;
 `;
 
-export const Button = styled.button`
-    ${buttonDensity}
-    font-size: 15px;
-    font-weight: 600;
-    background-color: ${({$bg}) => $bg};
-    border: none;
-    border-radius: var(--radius-md);
-    cursor : pointer;
-`;
+export const Button = SharedButton;

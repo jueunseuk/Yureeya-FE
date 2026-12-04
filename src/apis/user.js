@@ -1,26 +1,9 @@
 import instance from "./instance";
+import { authTimeout } from "./authSession";
 
-export const getUserSidebar = async () => {
-    try {
-        const response = await instance.get(`/user/sidebar`);
-        return response;
-    } catch (error) {
-        const errorCode = error.response.code;
+export const getUserSidebar = () => instance.get("/user/sidebar");
 
-        throw error;
-    }
-};
-
-export const getLocalInfo = async () => {
-    try {
-        const response = await instance.get(`/user/me/basic`);
-        return response;
-    } catch (error) {
-        const errorCode = error.response.data.code;
-
-        throw error;
-    }
-};
+export const getLocalInfo = () => instance.get("/user/me/basic", { timeout: authTimeout });
 
 export const getUserProfileData = async () => {
     try {

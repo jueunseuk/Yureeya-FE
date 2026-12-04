@@ -1,6 +1,6 @@
 import { Table as SharedTable, TableRow, TableCell } from "@/common/basic/TableStyles";
 import { contentSurface } from "@/common/basic/contentStyles";
-import { fieldControl } from "@/common/basic/FormControls";
+import { Button, FormRow, IconButton, TextArea } from "@/common/basic/FormControls";
 import styled from "styled-components";
 
 export const Wrapper = styled.div`
@@ -82,44 +82,42 @@ export const TableBox = styled.div`
 `;
 
 export const AttendanceArea = styled.div`
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: var(--color-secondary-subtle);
-    width: 100%;
-    padding: 10px;
-    margin-top: 25px;
+    display: grid;
+    gap: var(--spacing-2);
+    background: var(--color-secondary-subtle);
+    inline-size: 100%;
+    padding: var(--spacing-3);
+    margin-block-start: var(--spacing-5);
+    border-radius: var(--radius-sm);
 `;
 
-export const InputField = styled.textarea`
-    ${fieldControl}
-    width: min(100%, 735px);
-    height: 65px;
-    min-height: 65px;
-    max-height: 130px;
-    padding: 10px;
-    resize: vertical;
+export const Composer = FormRow;
+
+export const ComposerField = styled.div`
+    position: relative;
+    min-inline-size: 0;
 `;
 
-export const AttendanceButton = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 65px;
-    height: 65px;
-    background-color: ${({disabled}) => (disabled ? "var(--color-surface-secondary)" : "var(--color-primary)")};
-    font-weight: 700;
-    color: var(--color-on-primary);
-    font-size: 13px;
-    cursor: ${({ disabled }) => (disabled ? "" : "pointer")};
+export const InputField = styled(TextArea)`
+    display: block;
+    min-block-size: 4rem;
+    padding-inline-end: calc(var(--control-target) + var(--spacing-2));
 `;
+
+export const RefreshButton = styled(IconButton)`
+    position: absolute;
+    inset-block-start: var(--spacing-1);
+    inset-inline-end: var(--spacing-1);
+`;
+
+export const AttendanceButton = styled(Button)``;
 
 export const AttendanceBlock = styled.div`
     display: flex;
     width: 100%;
-    justify-content: space-between;
+    gap: var(--spacing-3);
     align-items: flex-start;
-    margin-top: 20px;
+    margin-top: var(--spacing-4);
 `;
 
 export const UserProfile = styled.img`
@@ -137,7 +135,9 @@ export const ContentBox = styled.div`
     flex-direction: column;
     padding: 13px 15px;
     background-color: var(--color-secondary-subtle);
-    width: min(100%, 750px);
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     border-radius: var(--radius-lg);
     gap: 10px;
 
@@ -170,19 +170,10 @@ export const AttendanceTextBox = styled.div`
 export const NoAttendanceWrapper = styled.div`
     margin-top: 20px;
     width: 100%;
-    height: 200px;
+    padding-block: var(--spacing-6);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
-`;
-
-export const Icon = styled.img`
-    width: ${({$width}) => $width || "15px"};
-    height: ${({$height}) => $height || "15px"};
-    cursor: pointer;
-    position: absolute;
-    top: 10px;
-    inset-inline-end: var(--spacing-3);
+    gap: var(--spacing-2);
 `;

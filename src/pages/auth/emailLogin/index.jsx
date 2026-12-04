@@ -1,3 +1,4 @@
+import { useSignIn } from "@/hooks/localStorage";
 import { activateOnKey } from "@/common/basic/activateOnKey";
 import * as A from "@/apis/authentication"
 import * as S from "./styles";
@@ -8,6 +9,7 @@ const EmailLogin = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
+    const signIn = useSignIn();
 
     const handleNavigateResetPassword = () => {
         navigate('/auth/login/email/verify');
@@ -27,16 +29,7 @@ const EmailLogin = () => {
 
     const handleRequestLogin = async () => {
         try {
-            const response = await A.requestLogin(email, password, {withCredentials: true});
-
-            localStorage.setItem("userInfo", JSON.stringify({
-                userId: response.data.userId,
-                nickname: response.data.nickname,
-                role: response.data.role,
-                name: response.data.name,
-                createdAt: response.data.createdAt,
-                profileUrl: response.data.profileUrl
-            }));
+            await signIn(() => A.requestLogin(email, password, {withCredentials: true}));
 
             navigate('/');
         } catch (error) {

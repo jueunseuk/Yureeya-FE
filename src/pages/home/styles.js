@@ -17,12 +17,13 @@ export const Feed = styled.div`
     ${media.tablet} {
         grid-template-columns: minmax(0, 1.9fr) minmax(14rem, 1fr);
         gap: var(--spacing-5);
+
+        &:has([data-feed-compact]) { grid-template-columns: minmax(0, 1fr); }
     }
 `;
 
 export const CommunityRail = styled.aside`
     min-inline-size: 0;
-    padding: 0 var(--spacing-3) var(--spacing-3);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
@@ -35,7 +36,7 @@ export const CommunityRail = styled.aside`
 
     ${media.tablet} {
         grid-template-columns: minmax(0, 1fr);
-        padding-inline: var(--spacing-4);
+        :has([data-feed-compact]) > & { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
     }
 `;
 

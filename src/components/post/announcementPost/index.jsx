@@ -52,7 +52,7 @@ const AnnouncementPost = () => {
         }
 
         fetchPost();
-    }, []);
+    }, [user?.userId]);
     
     if(notFound) {
         return <WrongPage type={"post"}/>;

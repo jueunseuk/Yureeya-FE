@@ -96,14 +96,15 @@ export const Actions = styled.div`
 export const Account = styled.div`
     grid-area: account;
     justify-content: flex-end;
-    max-inline-size: min(49vw, 230px);
+    inline-size: min(52vw, 16rem);
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 0 var(--spacing-1);
     min-inline-size: 0;
 
-    ${media.desktop} { max-inline-size: 380px; }
+    > button { flex: none; white-space: nowrap; }
+
+    ${media.desktop} { inline-size: auto; max-inline-size: 24rem; }
 `;
 
 export const TextAction = styled.button`
@@ -121,6 +122,13 @@ export const TextAction = styled.button`
         color: var(--color-primary);
         text-decoration: underline;
     }
+`;
+
+export const AccountName = styled(TextAction)`
+    && { flex: 0 1 auto; }
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 `;
 
 export const MenuButton = styled(Button)`

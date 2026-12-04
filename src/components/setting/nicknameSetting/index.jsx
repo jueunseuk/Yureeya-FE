@@ -4,9 +4,11 @@ import * as UNS from "@/apis/userNicknameSetting";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { Toast } from "@/common/basic/Toast";
+import { useRefreshUserInfo } from "@/hooks/localStorage";
 import { Button } from "@/common/basic/FormControls";
 
 const NicknameSetting = () => {
+    const refreshUserInfo = useRefreshUserInfo();
     const [colorData, setColorData] = useState([]);
     const [selectItem, setSelectItem] = useState();
     const [statusMessage, setStatusMessage] = useState({
@@ -42,6 +44,7 @@ const NicknameSetting = () => {
             setStatusMessage({ message: "저장 중..", type: "loading" });
             await UNS.postUserNicknameColor({"shopItemId": selectItem ? selectItem.shopItemId : null});
             setStatusMessage({ message: "저장 완료", type: "success" });
+            refreshUserInfo({ afterChange: true }).catch(() => {});
         } catch(error) {
             setStatusMessage({ message: "저장 실패", type: "error" });
         }

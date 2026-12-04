@@ -125,7 +125,7 @@ const AttendanceBoard = () => {
                                     <S.Column as="th" scope="col" $isToday={day === 3}>수</S.Column>
                                     <S.Column as="th" scope="col" $isToday={day === 4}>목</S.Column>
                                     <S.Column as="th" scope="col" $isToday={day === 5}>금</S.Column>
-                                    <S.Column as="th" scope="col" $isToday={day === 6} $color={"blue"}>토</S.Column>
+                                    <S.Column as="th" scope="col" $isToday={day === 6} $color="var(--color-information-fg)">토</S.Column>
                                 </S.Row>
                             </thead>
                             <tbody>
@@ -155,7 +155,7 @@ const AttendanceBoard = () => {
                                         <S.Text>{cntData.friday !== 0 ? `${cntData.friday}명` : ""}</S.Text>
                                     </S.TableBox></S.Column>
                                     <S.Column $isToday={day === 6}><S.TableBox>
-                                        <S.Text $color={"blue"} $weight={"700"}>{date[6].getDate()}</S.Text>
+                                        <S.Text $color="var(--color-information-fg)" $weight={"700"}>{date[6].getDate()}</S.Text>
                                         <S.Text>{cntData.saturday !== 0 ? `${cntData.saturday}명` : ""}</S.Text>
                                     </S.TableBox></S.Column>
                                 </S.Row>
@@ -164,11 +164,13 @@ const AttendanceBoard = () => {
                     </TableRegion>
 
                     <S.AttendanceArea>
-                        <S.HorizontalWrapper style={{marginBottom: "5px", position: "relative"}}>
-                            <S.Icon src={refresh} onClick={() => handleChangeAttendanceMessgae()} />
-                            <S.InputField value={comment} onChange={(e) => setComment(e.target.value)} />
-                            <S.AttendanceButton onClick={handleClickAttendance} disabled={comment.length < 5 || user.role === "GUEST"}>출석하기</S.AttendanceButton>
-                        </S.HorizontalWrapper>
+                        <S.Composer>
+                            <S.ComposerField>
+                                <S.InputField aria-label="출석 메시지" value={comment} onChange={(e) => setComment(e.target.value)} />
+                                <S.RefreshButton aria-label="출석 메시지 바꾸기" onClick={handleChangeAttendanceMessgae}><img src={refresh} alt="" /></S.RefreshButton>
+                            </S.ComposerField>
+                            <S.AttendanceButton onClick={handleClickAttendance} $variant={comment.length < 5 || !user || user.role === "GUEST" ? "outline" : "primary"}>출석하기</S.AttendanceButton>
+                        </S.Composer>
                         <S.Text $color={"var(--color-text-secondary)"} $size={"11px"}>출석과 함께 하고 싶은 말을 남겨보세요! 매일 출석하면 경험치를 얻을 수 있습니다.</S.Text>
                     </S.AttendanceArea>
 
@@ -182,8 +184,8 @@ const AttendanceBoard = () => {
                             <UserProfileImage2 userId={attendance.userId} profileUrl={attendance.profileImageUrl} width={"50px"} height={"50px"} radius={"50px"} />
                             <S.ContentBox>
                                 <S.HorizontalWrapper>
-                                    <S.HorizontalWrapper $gap={"5px"}>
-                                        <S.IconArea src={pencil} />
+                                    <S.HorizontalWrapper $gap="var(--spacing-1)" style={{ flexWrap: "nowrap", minWidth: 0 }}>
+                                        <S.IconArea src={pencil} alt="" />
                                         <S.Text $weight={"700"}>{attendance.userNickname}</S.Text>
                                     </S.HorizontalWrapper>
                                     <S.HorizontalWrapper $gap={"5px"}>

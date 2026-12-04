@@ -1,3 +1,4 @@
+import { useSignIn } from "@/hooks/localStorage";
 import * as A from "@/apis/authentication"
 import * as S from "./styles";
 import { useEffect, useRef, useState } from "react";
@@ -12,6 +13,7 @@ const MAX_SIZE = 5 * 1024 * 1024;
 
 const SignupForm = () => {
     const navigate = useNavigate();
+    const signIn = useSignIn();
     const location = useLocation();
     const authenticated = location.state?.authenticated ?? false;
     const [state] = useRecoilState(signupState);
@@ -88,21 +90,12 @@ const SignupForm = () => {
                 formDataToSend.append("profileImage", formData.profileImage);
             }
     
-            const response = await A.requestSignup(formDataToSend, { withCredentials: true });
-
-            localStorage.setItem("userInfo", JSON.stringify({
-                userId: response.data.userId,
-                nickname: response.data.nickname,
-                role: response.data.role,
-                name: response.data.name,
-                createdAt: response.data.createdAt,
-                profileUrl: response.data.profileUrl
-            }));
+            await signIn(() => A.requestSignup(formDataToSend, { withCredentials: true }));
     
             alert("성공적으로 가입했습니다!\n정회원 요청을 통해 정식으로 카페에서 활동해보세요!");
             navigate('/');
         } catch (error) {
-            console.error("회원가입 실패:", error);
+            console.error("회원가입 실패");
         }
     };
 

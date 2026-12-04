@@ -5,7 +5,6 @@ import * as BC from "@/common/basic/BasicComponent";
 import default_profile from "@/assets/image/default_profile.jpg";
 import { useRef, useState } from "react";
 import cancel from "@/assets/icon/etc/cancel.svg";
-import useUserInfo from "@/hooks/localStorage";
 
 const MAX_SIZE = 5 * 1024 * 1024;
 
@@ -14,7 +13,6 @@ const UserProfileUpdateModal = ({onClose, user}) => {
     const [userProfileRevision, setUserProfileRevisoin] = useState(null);
     const fileInputRef = useRef(null);
     const [imagePreview, setImagePreview] = useState(userRevision.profileUrl);
-    const prevUser = useUserInfo();
 
     const handleDivClick = () => {
         fileInputRef.current.click();
@@ -30,12 +28,7 @@ const UserProfileUpdateModal = ({onClose, user}) => {
 
     const handleClickRandom = async () => {
         try {
-            const profileResponse = await U.patchUserProfileRandom();
-
-            localStorage.setItem("userInfo", JSON.stringify({
-                ...prevUser,
-                profileUrl: profileResponse?.data
-            }));
+            await U.patchUserProfileRandom();
             alert("변경 완료!\n페이지가 새로고침 됩니다.");
             window.location.reload();
         } catch (error) {
@@ -60,22 +53,14 @@ const UserProfileUpdateModal = ({onClose, user}) => {
 
     const handleReviseUserInformation = async () => {
         try {
-            const infoResponse = await U.patchUserInformation(userRevision);
-
-            let profileResponse = null;
+            await U.patchUserInformation(userRevision);
             if(userProfileRevision) {
                 const formData = new FormData();
                 formData.append("request", userProfileRevision);
-                profileResponse = await U.patchUserProfile(formData);
+                await U.patchUserProfile(formData);
             }
 
-            localStorage.setItem("userInfo", JSON.stringify({
-                ...prevUser,
-                nickname: infoResponse.data.nickname,
-                name: infoResponse.data.name,
-                profileUrl: profileResponse?.data || prevUser.profileUrl
-            }));
-            
+
             alert("수정 완료!");
             window.location.reload();
         } catch (error) {

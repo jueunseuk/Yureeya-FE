@@ -1,3 +1,5 @@
+import { ContentState } from "@/common/basic/contentStyles";
+import { MediaGrid, MediaPreview } from "@/common/basic/MediaGrid";
 import * as S from "./styles";
 import * as BC from "@/common/basic/BasicComponent";
 import * as A from "@/apis/achievement";
@@ -79,14 +81,14 @@ const AchievementComponent = () => {
             </BC.VerticalWrapper>
             <BC.VerticalWrapper>
                 <BC.Text style={{textAlign: "left", width: "100%"}}>총 <BC.Text $weight={"600"} style={{display: "inline"}}>{achieveData.length}</BC.Text>개의 업적</BC.Text>
-                <BC.HorizontalWrapper $jc={"flex-start"} $gap={"7px"} style={{flexWrap: "wrap", width: "100%"}}>
+                <MediaGrid>
                     {(!achieveData || achieveData.length === 0) ?
-                        <BC.EmptyBox $w={"100%"} $h={"100px"}>획득한 업적이 없어요..</BC.EmptyBox>
+                        <ContentState>획득한 업적이 없어요.</ContentState>
                         :
                         <>
                             {achieveData.map((a) => (
                                 <S.AchievementItem key={a.achievementLogId}>
-                                    <BC.Image src={a.imageUrl} $w={"80%"} />
+                                    <MediaPreview src={a.imageUrl} fit="contain" />
                                     <BC.VerticalWrapper>
                                         <BC.Text $size={"15px"} $weight={"600"}>{a.name}</BC.Text>
                                         <BC.Text $color={"var(--color-text-secondary)"}>{a.description}</BC.Text>
@@ -104,7 +106,7 @@ const AchievementComponent = () => {
                             ))}
                         </>
                     }
-                </BC.HorizontalWrapper>
+                </MediaGrid>
             </BC.VerticalWrapper>
         </S.Wrapper>
     )

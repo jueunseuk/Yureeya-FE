@@ -1,113 +1,70 @@
 import styled, { css, keyframes } from "styled-components";
+import { Button, IconButton } from "@/common/basic/FormControls";
 import { sectionHeading } from "../sectionStyles";
-import cheerBackground from "@/assets/image/cheer_bg.png"
 
-export const Wrapper = styled.div`
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+export const Wrapper = styled.section`
+    min-inline-size: 0;
 `;
 
-export const TitleArea = styled.div`
+export const TitleArea = styled.header`
     ${sectionHeading}
-    flex-wrap: wrap;
-`;
-
-export const Text = styled.div`
-    font-size: ${({$size}) => $size};
-    font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color}
-`;
-
-export const CountText = styled.div`
-    font-size: 16px;
-    font-weight: 700;
-    color: white;
-    
-    ${({ $animate }) =>
-        $animate &&
-        css`
-        animation: ${spinAndScale} var(--duration-slower) var(--ease-standard);
-        scale: 1.1;
-    `}
-`;
-
-export const IconArea = styled.img`
-    width: 13px;
-    height: 13px;
-`;
-
-export const ContentArea = styled.div`
-    display:flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 100%;
-    height: 175px;
-    background-image: url(${cheerBackground});
-    background-size: cover;
-    background-position: center;
+    position: relative;
 `;
 
 export const Content = styled.div`
     display: flex;
-    flex-direction: column;
     align-items: center;
-    width: 100px;
-    margin-left: 30px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3);
+    background: var(--color-surface-secondary);
 `;
 
-export const CheerButton = styled.button`
-    width: 70px;
-    min-height: var(--control-target);
-    color: var(--color-text-primary);
-    font-size: 13px;
-    font-weight: 700;
-    background-color: var(--color-surface);
-    border: none;
-    border-radius: 10px;
-    margin-top : 30px;
-    
-    &:hover {
-        cursor: pointer;
-        background-color: var(--color-surface-hover);
-    }
+export const Count = styled.div`
+    display: grid;
+    min-inline-size: 0;
+    color: var(--color-text-secondary);
+    font: var(--font-caption);
 `;
+
+const countPulse = keyframes`
+    50% { transform: scale(1.06); }
+`;
+
+export const CountText = styled.strong`
+    color: var(--color-text-primary);
+    font: var(--font-heading-2);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    transform-origin: left center;
+
+    ${({ $animate }) => $animate && css`
+        @media (prefers-reduced-motion: no-preference) {
+            animation: ${countPulse} var(--duration-slower) var(--ease-standard);
+        }
+    `}
+`;
+
+export const CheerButton = styled(Button).attrs({ $variant: "primary" })``;
+
+export const InfoButton = styled(IconButton).attrs({ $size: "small" })``;
 
 export const TooltipWrapper = styled.div`
-    position: relative;
-    display: inline-block;
-
-    &:hover span, &:focus-within span {
-        visibility: visible;
-        opacity: 1;
-    }
+    &:hover [role="tooltip"], &:focus-within [role="tooltip"] { visibility: visible; }
 `;
 
-export const TooltipText = styled.span`
+export const TooltipText = styled.div`
     position: absolute;
-    bottom: 120%;
+    inset-block-start: 100%;
     inset-inline-end: 0;
-    background-color: var(--color-surface);
-    color: var(--color-text-primary);
-    padding: 15px;
-    border: 1px solid var(--color-border-strong);
-    border-radius: 4px;
-    inline-size: min(16rem, 72vw);
-    z-index: var(--z-index-tooltip);
-
-    opacity: 0;
+    inline-size: min(100%, 16rem);
     visibility: hidden;
-    transition: opacity var(--transition-normal);
-`;
-
-const spinAndScale = keyframes`
-  0% {
-    transform: rotateX(0deg) scale(1);
-  }
-  50% {
-    transform: rotateX(360deg) scale(1.05);
-  }
-  100% {
-    transform: rotateX(720deg) scale(1);
-  }
+    padding: var(--spacing-2) var(--spacing-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font: var(--font-content-2);
+    z-index: var(--z-index-tooltip);
 `;

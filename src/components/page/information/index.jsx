@@ -78,7 +78,7 @@ const Information = ({isOwner, user}) => {
     return (
         <S.Wrapper>
             {userUpdateModal && <UserProfileUpdateModal user={user} onClose={() => closeUserProfileUpdateModal()} />}
-            <S.VerticalWrapper $gap={"30px"}>
+            <S.VerticalWrapper $gap="var(--spacing-3)">
                 <S.HorizontalWrapper $gap={"8px"}>
                     <S.Text $size={"18px"} $weight={"700"}>{isOwner ? "내" : "사용자"} 정보</S.Text>
                     {isOwner && <S.Icon src={pencil} onClick={() => handleUserProfileUpdateModal()} />}
@@ -86,13 +86,13 @@ const Information = ({isOwner, user}) => {
                 <S.VerticalWrapper>
                     {isProfileModalOpen && <ImageFullScreen onClose={handleCloseModal} profile={user.profileUrl}/>}
                     <S.ProfileImage src={user.profileUrl ? user.profileUrl : default_profile} style={{marginBottom: "10px"}} onClick={() => handleImageFullScreen()} />
-                    <S.HorizontalWrapper $gap={"5px"} style={{height: "16px"}}>
-                        <S.Text $size={"12px"} $weight={"400"} $color={"#1f1f1fff"}>{user.role}</S.Text>
+                    <S.HorizontalWrapper $gap={"5px"} >
+                        <S.Text $size={"12px"} $weight={"400"} $color="var(--color-text-secondary)">{user.role}</S.Text>
                         <S.Text $size={"14px"} $weight={"700"} $color={user.color}>{user.nickname}</S.Text>
                     </S.HorizontalWrapper>
-                    <S.Text $size={"12px"} $color={"var(--color-text-secondary)"} style={{height: "14px"}}>{user.email}</S.Text>
+                    <S.Text $size={"12px"} $color={"var(--color-text-secondary)"}>{user.email}</S.Text>
                 </S.VerticalWrapper>
-                <S.VerticalWrapper $gap={"15px"} style={{padding: "0 20px"}}>
+                <S.VerticalWrapper $gap="var(--spacing-1)">
                     <S.FieldWrapper $jc={"space-between"}>
                         <S.Text $size={"13px"} $weight={"700"} style={{width: "35px"}}>이름</S.Text>
                         <S.DotLine />
@@ -126,7 +126,7 @@ const Information = ({isOwner, user}) => {
                     </S.ColumnFieldWrapper>
                 </S.VerticalWrapper>
 
-                {(isOwner && isNeeded) && <S.Text $color={"#ff0000ff"}>비밀번호를 변경한 지 90일이 지났습니다.</S.Text>}
+                {(isOwner && isNeeded) && <S.Text $color="var(--color-danger-fg)">비밀번호를 변경한 지 90일이 지났습니다.</S.Text>}
             </S.VerticalWrapper>
         </S.Wrapper>
     );

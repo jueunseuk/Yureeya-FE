@@ -1,3 +1,4 @@
+import { ContentState } from "@/common/basic/contentStyles";
 import * as P from "@/apis/post";
 import * as S from "./styles";
 import { useEffect, useState } from "react";
@@ -10,6 +11,7 @@ const LatestPost = () => {
     const sort = "createdAt";
     const [posts, setPosts] = useState([]);
     const [skeleton, setSkeleton] = useState(true);
+    const [failed, setFailed] = useState(false);
     const navigate = useNavigate();
 
     const handleNavigatePost = (boardName, id, boardId) => {
@@ -28,7 +30,7 @@ const LatestPost = () => {
                 setPosts(response.data.content);
 
             } catch(error) {
-                
+                setFailed(true);
             } finally {
                 setSkeleton(false);
             }
@@ -37,17 +39,19 @@ const LatestPost = () => {
     }, []);
 
     return (
-        <S.Wrapper aria-labelledby="home-latest">
+        <S.Wrapper aria-labelledby="home-latest" data-feed-compact={!skeleton && posts.length < 3 ? "" : undefined}>
             <S.TitleArea>
                 <h2 id="home-latest">최신글</h2>
                 <S.Action type="button" onClick={() => navigate("/new")}>전체 게시글 <span aria-hidden="true">↗</span></S.Action>
             </S.TitleArea>
             {skeleton ? (
                 <S.Loading role="status" aria-label="최신글 불러오는 중">
-                    {Array.from({ length: 15 }).map((_, index) => (
+                    {Array.from({ length: 3 }).map((_, index) => (
                         <SkeletonItem key={index} $width={index === 0 ? "90%" : "70%"} $height="20px" />
                     ))}
                 </S.Loading>
+            ) : posts.length === 0 ? (
+                <ContentState>{failed ? "최신글을 불러올 수 없어요." : "아직 올라온 글이 없어요."}</ContentState>
             ) : (
                 <S.Items>
                     {posts.slice(0, 15).map((post) => (

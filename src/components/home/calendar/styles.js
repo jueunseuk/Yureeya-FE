@@ -1,54 +1,68 @@
 import styled from "styled-components";
-import { sectionHeading, sectionAction } from "../sectionStyles";
+import { Button } from "@/common/basic/FormControls";
+import { sectionHeading } from "../sectionStyles";
 
-export const Wrapper = styled.div`
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+export const Wrapper = styled.section`
+    min-inline-size: 0;
 `;
 
-export const TitleArea = styled.div`
+export const TitleArea = styled.header`
     ${sectionHeading}
+`;
+
+export const More = styled(Button).attrs({ $variant: "ghost", $size: "small" })``;
+
+export const Period = styled.div.attrs({ role: "group" })`
+    display: flex;
     flex-wrap: wrap;
+    gap: var(--spacing-1);
+    padding-block: var(--spacing-1);
 `;
 
-export const Text = styled.div`
-    font-size: ${({$size}) => $size};
-    font-weight: ${({$weight}) => $weight || "400"};
-    color: ${({$color}) => $color};
-    overflow-wrap: anywhere;
+export const PeriodButton = styled(More)`
+    &[aria-pressed="true"] {
+        background: var(--color-primary-subtle);
+        color: var(--color-primary);
+        font-weight: 700;
+    }
 `;
 
-export const ContentArea = styled.div`
-    display:flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 8px;
-    min-block-size: var(--spacing-8);
-    padding: 5px 5px;
+export const ScheduleList = styled.ul`
+    list-style: none;
 `;
 
-export const HorizontalWrapper = styled.div`
-    display: flex;
-    justify-content: ${({$justify}) => $justify || "flex-start"};
-    align-items: ${({$align}) => $align || "center"};
-    gap: var(--spacing-2);
-    width: 100%;
-`;
-
-export const LeftDays = styled.div`
-    display: flex;
-    justify-content: center;
+export const ScheduleAction = styled.button.attrs({ type: "button" })`
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
     align-items: center;
-    font-size: 12px;
-    border-radius: 25px;
-    color: white;
-    background-color: ${({$bg}) => $bg};
-    flex: 0 0 45px;
-    height: 25px;
+    gap: var(--spacing-2);
+    inline-size: 100%;
+    min-block-size: var(--control-target);
+    padding: var(--spacing-2);
+    border: 0;
+    border-block-end: 1px solid var(--color-divider);
+    background: transparent;
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover { background: var(--color-surface-hover); }
 `;
-export const Action = styled.button`
-    ${sectionAction}
-    font: var(--font-label);
-    &[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+
+export const ScheduleDate = styled.span`
+    display: grid;
+    color: var(--color-text-secondary);
+    font: var(--font-caption);
+    font-variant-numeric: tabular-nums;
+
+    span { color: var(--color-link); }
+    [data-today="true"] { font-weight: 700; }
+`;
+
+export const ScheduleTitle = styled.span`
+    border-inline-start: 2px solid ${({ $accent }) => $accent || "var(--color-divider)"};
+    padding-inline-start: var(--spacing-2);
+    color: var(--color-text-primary);
+    font: var(--font-content-2);
+    overflow-wrap: anywhere;
 `;

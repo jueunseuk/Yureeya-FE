@@ -1,3 +1,6 @@
+import { useRecoilValue } from "recoil";
+import { userSidebarState } from "@/recoil/atom";
+import useUserInfo, { useRefreshUserSidebar } from "@/hooks/localStorage";
 import { Table, TableCell, TableHeadCell, TableRow, TableAction } from "@/common/basic/TableStyles";
 import * as S from "./styles";
 import * as U from "@/apis/user";
@@ -11,26 +14,20 @@ import { useNavigate } from "react-router-dom";
 
 const Craft = () => {
     const navigate = useNavigate();
-    const [userData, setUserData] = useState({
+    const refreshUserSidebar = useRefreshUserSidebar();
+    const user = useUserInfo();
+    const sidebar = useRecoilValue(userSidebarState);
+    const userData = sidebar && sidebar.userId === user?.userId ? sidebar : {
         glass: 0,
         sand: 0,
         temperature: 0,
         role: "GUEST"
-    });
+    };
     const [sort, setSort] = useState("createdAt");
     const [direction, setDirection] = useState("DESC");
     const [page, setPage] = useState(0);
     const [size, setSize] = useState(30);
     const [logData, setLogData] = useState([]);
-
-    const fetchUserData = async () => {
-        try {
-            const response = await U.getUserSidebar();
-            setUserData(response.data);
-        } catch (error) {
-
-        }
-    };
 
     const fetchLogData = async () => {
         try {
@@ -42,7 +39,7 @@ const Craft = () => {
     };
     
     useEffect(() => {
-        fetchUserData();
+        refreshUserSidebar();
         fetchLogData();
     }, []);
 
@@ -50,7 +47,7 @@ const Craft = () => {
         try {
             await U.postConvertGlass();
             alert("유리 조각 하나 제작 완료!");
-            await fetchUserData();
+            await refreshUserSidebar({ afterChange: true });
             await fetchLogData();
         } catch (error) {
 

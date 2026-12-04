@@ -47,3 +47,9 @@
 - 홈은 원본 배너 사진 위에 아티스트명과 게시글·앨범 바로가기를 둔다. 공지 아래의 커뮤니티 피드는 넓은 화면에서 최신 글과 일정·응원으로 나뉜다. 갤러리는 첫 사진을 넓게 사용하는 모자이크를, 음악 영역은 영상과 앨범·아티스트 링크를 사용한다.
 - 사이드바 계정은 이름과 권한·가입 정보, 두 열의 활동 수치, 역할별 동작으로 구성한다. 모바일의 바로가기 토글은 같은 콘텐츠를 써서 높이를 줄이고, 데스크톱에서는 활동과 둘러보기 그룹을 상시 표시한다.
 - 표는 기존 의미 색상을 사용하고 `--table-cell-block`, `--table-cell-inline`, `--table-row-height`를 공유한다. 셀 기본 간격은 가로·세로 8px, 행 기본 높이는 40px다. Compact 변형은 세로 4px·행 32px를 사용한다. [테이블 인벤토리](TABLE_INVENTORY.md)
+
+## 전수 검수 적용 규칙
+
+- 화면 폭을 공유하는 입력과 버튼은 `FormControls.js`의 `FormRow`에 배치한다. 모바일은 한 열이고 태블릿부터 입력의 `minmax(0, 1fr)` 영역과 버튼의 고유 너비를 사용한다.
+- 이미지 목록은 `MediaGrid.jsx`의 `MediaGrid` 또는 `MerchandiseGrid`와 정사각형 `MediaPreview`를 활용한다. 자동 열은 적은 결과도 동일한 너비를 유지한다. 사진은 `cover`, 상품과 앨범 표지는 `contain`을 사용한다.
+- 목록 빈 상태는 `contentStyles.js`의 `ContentState`, 확인 대화상자 하단은 `Modal.jsx`의 `ModalActions`를 사용한다. 자세한 확인 범위는 [UI/UX 전수 검수](UI_AUDIT.md)에 기록한다.

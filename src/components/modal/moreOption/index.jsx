@@ -84,6 +84,8 @@ const MoreOption = ({formData, type}) => {
         }
     }
 
+    if (!user?.userId) return null;
+
     return (
         <>
             {isComplaintModalOpen && <ComplaintUpload onClose={() => setIsComplaintModalOpen(false)} resourceUrl={location.pathname} resourceType={type} />}

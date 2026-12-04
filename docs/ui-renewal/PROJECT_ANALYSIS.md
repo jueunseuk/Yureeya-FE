@@ -41,8 +41,12 @@
 ## 상태, API, 인증과 권한
 
 - `src/recoil/atom.jsx`의 `signupState`가 인증 단계의 `method`, `email`을 연결한다. 대다수 UI는 지역 `useState`와 `useEffect`를 사용한다. 목록·검색의 쿼리, 상세 이동의 `location.state`, 가입 양식의 진입 상태도 기능 상태다.
-- `src/hooks/localStorage.js`는 `userInfo` 스냅샷으로 초기화하고 스냅샷이 있을 때 마운트 후 `user.getLocalInfo`로 갱신한다. 훅 호출자가 각자 지역 상태를 가진다. 인증 성공 시 캐시를 쓰고 로그아웃·갱신 실패 경로에서 캐시를 제거한다. 헤더나 내비게이션 마운트 방식을 바꾸면 인증 정보 갱신 횟수가 달라질 수 있다.
-- `src/apis/instance.js`는 `VITE_BACKEND_BASE_URL`과 `withCredentials`를 사용한다. 401/403에 대해 토큰 갱신을 한 번 시도하고, 동시 실패 요청을 큐에 두었다가 재요청한다. `src/apis/authentication.js`는 별도 인증 요청도 다룬다. 대부분 화면은 도메인 래퍼의 `response.data`를 직접 소비한다. 실시간 메시지 연결은 `src/components/chat/chatPage/index.jsx`의 STOMP/SockJS 흐름이다.
+- 이전에는 `useUserInfo`를 쓰는 각 화면에서 `/user/me/basic`을 따로 요청했다. StrictMode의 Effect 재실행과 화면 재마운트도 같은 요청을 반복했다. 재발급 전후의 사용자 조회는 원래 실패한 요청의 재시도에서 발생했다.
+- 현재 `src/App.jsx`의 인증 초기화 컴포넌트가 사용자 캐시가 있는 세션에서 첫 조회를 시작한다. `src/recoil/atom.jsx`의 `authState`는 초기 확인 중, 로그인, 비로그인을 구분하고 `src/hooks/localStorage.js`의 기존 훅은 공유 프로필을 반환한다. 로그인 성공과 닉네임 색상·본인 권한 변경은 명시적으로 조회한다. 출석과 프로필 수정은 기존 새로고침을 통해 갱신된다. 모래알·유리 조각·활동 온도는 별도의 `/user/sidebar` 응답을 사용한다.
+- `src/apis/instance.js`는 인증 오류를 분류하고 같은 요청을 최대 한 번 재전송한다. `src/apis/authSession.js`는 쿠키가 갱신될 때까지 단일 Promise를 공유한다. 재발급 완료 후 늦게 도착한 401은 이미 갱신된 쿠키를 사용한다. 네트워크 오류는 해당 요청들을 실패 처리하고 캐시를 보존한다. 재발급과 사용자 기본 정보 확인에 10초 타임아웃을 적용한다.
+- 백엔드의 `JwtAuthenticationFilter`, `CookieUtil`, `ReissueAccessTokenFlow`를 읽기 전용으로 확인했다. 액세스와 리프레시 토큰은 `HttpOnly; Secure; SameSite=None` 쿠키로 전송된다. 재발급은 `POST /auth/token/refresh`와 빈 JSON 본문을 사용하고 성공 시 응답의 `Set-Cookie`로 액세스 쿠키를 교체한다. 브라우저가 재요청에 쿠키를 넣으며 `userInfo`에는 표시용 필드만 저장한다.
+- `SecurityConfig`의 401 `UNAUTHORIZED`는 인증 없는 요청과 액세스 쿠키 누락을 함께 표현한다. 기존 사용자 캐시가 있는 세션에서만 복구한다. 필터의 401 `INVALID_ACCESS_TOKEN`(만료 포함), 정의된 401 `AUTH_002`·`AUTH_013`을 복구 대상으로 삼는다. 재발급의 401 `AUTH_003`, 404 `AUTH_004`, 400 `USER_001`은 세션을 끝낸다. 403 권한 거부와 그 밖의 오류는 원래 요청 오류로 전달한다.
+- 로그인·로그아웃은 진행 중인 재발급이 끝난 뒤 인증 쿠키를 받거나 지운다. 서버가 로그아웃에도 유효한 액세스 쿠키를 요구하므로, 쿠키 거부 응답을 받은 명시적인 로그아웃만 전용 전송 계층에서 한 번 복구를 시도한다. 실시간 연결은 `src/components/chat/chatPage/index.jsx`의 STOMP/SockJS를 사용한다. [인증 검증 결과](TEST_REPORT.md#인증-초기화와-쿠키-재발급)
 - `src/pages/auth/`, `src/pages/callback/`은 이메일 로그인·가입·비밀번호 재설정과 OAuth 콜백을 담당한다. UI 권한은 중앙 라우트 가드 없이 각 기능에 분산되어 있다. `home/loginInfo`는 관리자 진입 링크, `components/manage/index.jsx`는 ADMIN 전용 섹션, `components/board/calendarBoard`와 `pollBoard`는 관리자·매니저 액션, `components/post/basicPost`와 옵션 모달은 로그인·작성자·역할 조건을 사용한다. 서버 권한 적용은 이번 정적 분석 범위 밖이다.
 
 ## 기존 기능 보호 경계

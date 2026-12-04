@@ -11,19 +11,18 @@ export const Wrapper = styled.nav`
 export const BoardBox = styled.div`
     display: grid;
     gap: var(--spacing-1);
+    & + & { border-block-start: 1px solid var(--color-divider); padding-block-start: var(--spacing-1); }
 `;
 
 export const Title = styled.h2`
-    display: flex;
-    gap: var(--spacing-2);
-    align-items: center;
+    padding-inline: var(--spacing-2);
     color: var(--color-text-secondary);
     font: var(--font-label);
 `;
 
 export const DesktopTitle = styled(Title)`
     display: none;
-    ${media.desktop} { display: flex; }
+    ${media.desktop} { display: block; }
 `;
 
 export const GroupToggle = styled.button`
@@ -32,10 +31,11 @@ export const GroupToggle = styled.button`
     gap: var(--spacing-2);
     min-block-size: var(--control-target);
     border: 0;
-    border-block-end: 1px solid var(--color-divider);
-    background: var(--color-surface);
-    color: var(--color-text-primary);
-    font: var(--font-title-2);
+    padding-inline: var(--spacing-2);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: var(--font-label);
+    text-align: start;
     cursor: pointer;
 
     &[data-active="true"] { color: var(--color-primary); }
@@ -62,7 +62,6 @@ export const BoardLink = styled(NavLink)`
     min-block-size: var(--control-target);
     display: flex;
     align-items: center;
-    gap: var(--spacing-1);
     border-radius: var(--radius-sm);
     padding: var(--spacing-1) var(--spacing-2);
     color: var(--color-text-primary);
@@ -79,17 +78,4 @@ export const BoardLink = styled(NavLink)`
     }
 
     ${media.desktop} { min-block-size: var(--control-small); }
-`;
-
-export const Contour = styled.hr`
-    border: none;
-    border-block-start: 1px solid var(--color-divider);
-    margin-block: var(--spacing-1);
-`;
-
-export const IconArea = styled.img`
-    inline-size: 15px;
-    block-size: 15px;
-    flex: none;
-    object-fit: contain;
 `;

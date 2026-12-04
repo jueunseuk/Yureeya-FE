@@ -1,10 +1,11 @@
 import * as C from "@/apis/cheer";
 import * as S from "./styles";
-import * as BC from "@/common/basic/BasicComponent";
 import information from "@/assets/icon/etc/information.svg";
 import { useEffect, useState } from "react";
+import { useRefreshUserSidebar } from "@/hooks/localStorage";
 
 const Cheer = () => {
+    const refreshUserSidebar = useRefreshUserSidebar();
     const [totalCheer, setTotalCheer] = useState("");
     const [animate, setAnimate] = useState(false);
 
@@ -14,6 +15,7 @@ const Cheer = () => {
             setTotalCheer(response.data);
 
             setAnimate(true);
+            refreshUserSidebar({ afterChange: true });
         } catch(error) {
 
         }
@@ -40,30 +42,23 @@ const Cheer = () => {
     }, [totalCheer]);
 
     return (
-        <>
-            <S.Wrapper>
-                <S.TitleArea>
-                    <S.Text as="h2">응원하기</S.Text>
-                    <S.TooltipWrapper tabIndex={0} aria-label="응원 안내">
-                        <BC.Icon src={information} />
-                        <S.TooltipText>
-                            <p style={{fontSize: "16px", fontWeight:"700", marginBottom:"5px"}}>응원이란?</p>
-                            <p style={{fontSize:"14px"}}>아래의 응원을 눌러서 유리를 응원해보세요!</p>
-                            <p style={{fontSize:"14px"}}>응원은 1분에 1번씩만 가능합니다.</p>
-                        </S.TooltipText>
-                    </S.TooltipWrapper>
-                </S.TitleArea>
-                <S.ContentArea>
-                    <S.Content>
-                        <S.Text $size={"12px"} $color={"white"}>응원합계</S.Text>
-                        <S.Text $size={"12px"} $color={"white"}>ㅡ</S.Text>
-                        <S.CountText $animate={animate}>{totalCheer} 회</S.CountText>
-                        <S.CheerButton onClick={handleRequestCheer}>응원</S.CheerButton>
-                    </S.Content>
-                </S.ContentArea>
-            </S.Wrapper>
-        </>
+        <S.Wrapper aria-labelledby="home-cheer">
+            <S.TitleArea>
+                <h2 id="home-cheer">응원하기</h2>
+                <S.TooltipWrapper>
+                    <S.InfoButton aria-label="응원 안내" aria-describedby="home-cheer-help"><img src={information} alt="" /></S.InfoButton>
+                    <S.TooltipText id="home-cheer-help" role="tooltip">응원은 1분에 한 번 보낼 수 있어요.</S.TooltipText>
+                </S.TooltipWrapper>
+            </S.TitleArea>
+            <S.Content>
+                <S.Count aria-live="polite">
+                    <span>응원 합계</span>
+                    <S.CountText $animate={animate}>{totalCheer === "" ? "—" : `${totalCheer} 회`}</S.CountText>
+                </S.Count>
+                <S.CheerButton onClick={handleRequestCheer}>응원 보내기</S.CheerButton>
+            </S.Content>
+        </S.Wrapper>
     );
-}
+};
 
 export default Cheer;

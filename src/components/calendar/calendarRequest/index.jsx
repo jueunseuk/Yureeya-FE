@@ -64,10 +64,10 @@ const CalendarRequest = () => {
             {isProfileModalOpen && <ImageFullScreen onClose={handleCloseModal} profile={selectProfileImage}/>}
             <S.Wrapper>
                 <S.RequestArea>
-                    <S.HorizontalWrapper $justify={"space-between"} style={{marginBottom: "5px"}}>
-                        <S.InputField value={content} onChange={(e) => setContent(e.target.value)}/>
+                    <S.RequestForm>
+                        <S.InputField aria-label="일정 요청 내용" value={content} onChange={(e) => setContent(e.target.value)}/>
                         <S.RequestButton onClick={handleUploadRequest}>요청하기</S.RequestButton>
-                    </S.HorizontalWrapper>
+                    </S.RequestForm>
                     <S.Text $color={"var(--color-text-secondary)"} $size={"11px"}>캘린더에 등록되지 않거나 수정해야할 스케줄이 있다면 알려주세요!</S.Text>
                     <S.Text $color={"var(--color-text-secondary)"} $size={"11px"}>확인된 요청은 별도의 통지없이 삭제됩니다.</S.Text>
                 </S.RequestArea>
@@ -80,7 +80,7 @@ const CalendarRequest = () => {
                                 <S.HorizontalWrapper $justify={"flex-start"} $gap={"5px"}>
                                     <S.IconArea src={pencil} />
                                     <S.Text $weight={"700"} onClick={() => navigate(`/users/${request.userId}`)} style={{cursor: "pointer"}}>{request.userNickname}</S.Text>
-                                    <S.Text $size={"11px"} $color={"#666666ff"}>{formatDate(request.createdAt, 5)}</S.Text>
+                                    <S.Text $size={"11px"} $color="var(--color-text-secondary)">{formatDate(request.createdAt, 5)}</S.Text>
                                 </S.HorizontalWrapper>
                                 {(user?.role === "MANAGER" || user?.role === "ADMIN") && <S.IconArea title="요청 확인함" src={unchecked} style={{cursor: "pointer", width: "13px", height: "13px"}} onClick={() => handleRequestProcess(request.calendarRequestId)} />}
                             </S.HorizontalWrapper>

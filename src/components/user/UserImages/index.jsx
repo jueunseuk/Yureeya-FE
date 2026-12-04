@@ -1,3 +1,4 @@
+import { MediaPreview, PhotoTile } from "@/common/basic/MediaGrid";
 import * as U from "@/apis/user";
 import * as S from "./styles";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -82,7 +83,6 @@ const UserImages = () => {
                         <S.Sort title="사용자의 최근 업로드 순으로 정렬" onClick={() => handleClickSort("picturedAt")} $weight={sort === "picturedAt" ? 700 : ""}>History</S.Sort>
                     </S.SortArea>
                 </S.Header>
-                <S.Contour />
                 <S.GalleryArea>
                     {images?.length === 0 ? 
                         (
@@ -90,10 +90,11 @@ const UserImages = () => {
                         ) :
                         (
                             images.map((image) => (
-                                <S.GalleryItem key={image.galleryImageId} $imageUrl={image.imageUrl} onClick={() => handleNavigateGallery(image.galleryId)}>
-                                    <S.OverlayText $size={"15px"} $weight={"600"} style={{borderBottom: "1px solid #dadadaff", borderTop: "1px solid #dadadaff", padding: "7px 0"}}>{image.title}</S.OverlayText>
-                                    <S.OverlayText $size={"12px"} $weight={"300"} style={{color: "#dadadaff"}}>{formatDate(image.pictureAt, 2)}</S.OverlayText>
-                                </S.GalleryItem>
+                                <PhotoTile key={image.galleryImageId} onClick={() => handleNavigateGallery(image.galleryId)}>
+                                    <MediaPreview src={image.imageUrl && encodeURI(image.imageUrl)} />
+                                    <strong>{image.title}</strong>
+                                    <small>{formatDate(image.pictureAt, 2)}</small>
+                                </PhotoTile>
                             ))
                         )
                     }
