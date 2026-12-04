@@ -34,6 +34,7 @@ const YoutubeComponent = () => {
             <S.TitleArea>
                 <h2>유튜브 최신 영상</h2>
                 <BC.Icon src={information} title="공식 유튜브 채널에서 가장 최신 영상을 가져옵니다."/>
+                <S.ChannelLink href={"https://www.youtube.com/channel/" + CHANNEL_ID} target="_blank" rel="noreferrer">공식 채널 <span aria-hidden="true">↗</span></S.ChannelLink>
             </S.TitleArea>
             <BC.HorizontalWrapper>
                 {videoId && (

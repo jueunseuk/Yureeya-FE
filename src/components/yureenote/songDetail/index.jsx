@@ -1,3 +1,4 @@
+import { Table, TableCell, TableHeadCell, TableRow } from "@/common/basic/TableStyles";
 import * as S from "./styles";
 import * as BC from "@/common/basic/BasicComponent";
 import * as SO from "@/apis/song";
@@ -173,23 +174,23 @@ const SongDetail = () => {
                 </BC.HorizontalWrapper>
 
                 {Object.keys(groupedCreators).length > 0 ?
-                    <S.CreditBox>
-                        {Object.entries(groupedCreators).map(([role, creators]) => (
-                            <S.CreditRow key={role}>
-                                <BC.Text $size={"13px"} $weight={"600"} $color={"var(--color-text-secondary)"}>
-                                    {CREATOR_ROLE_NAME[role] ?? role}
-                                </BC.Text>
-
-                                <S.CreatorBox>
-                                    {creators.map((creator) => (
-                                        <S.CreatorName key={creator.creatorId}>
-                                            {creator.name}
-                                        </S.CreatorName>
-                                    ))}
-                                </S.CreatorBox>
-                            </S.CreditRow>
-                        ))}
-                    </S.CreditBox>
+                    <Table data-table-density="compact" aria-label="곡 크레딧">
+                        <thead>
+                            <TableRow><TableHeadCell scope="col">역할</TableHeadCell><TableHeadCell scope="col">참여자</TableHeadCell></TableRow>
+                        </thead>
+                        <tbody>
+                            {Object.entries(groupedCreators).map(([role, creators]) => (
+                                <TableRow key={role}>
+                                    <S.CreditRole scope="row">{CREATOR_ROLE_NAME[role] ?? role}</S.CreditRole>
+                                    <TableCell>
+                                        <S.CreatorBox>
+                                            {creators.map((creator) => <S.CreatorName key={creator.creatorId}>{creator.name}</S.CreatorName>)}
+                                        </S.CreatorBox>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </tbody>
+                    </Table>
                     :
                     <S.EmptySection>
                         등록된 크레딧 정보가 없어요.

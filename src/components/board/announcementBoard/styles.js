@@ -1,3 +1,4 @@
+import { Table as SharedTable, TableRow, TableHeadCell, TableCell } from "@/common/basic/TableStyles";
 import { contentSurface } from "@/common/basic/contentStyles";
 import { Pagination } from "@/common/basic/NavigationControls";
 import { PageButton as SharedPageButton } from "@/common/basic/NavigationControls";
@@ -48,10 +49,7 @@ export const Text = styled.div`
     color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
-export const Table = styled.table`
-    width: 100%;
-    border-collapse: collapse;
-`;
+export const Table = SharedTable;
 
 export const Comment = styled.span`
     padding: 1px 4px;
@@ -62,36 +60,16 @@ export const Comment = styled.span`
     border-radius: var(--radius-sm);
 `;
 
-export const FirstRow = styled.tr`
-    border-top: 1px solid var(--color-border-strong);
-    border-bottom: 1px solid var(--color-border-strong);
+export const FirstRow = TableRow;
+
+export const Row = styled(TableRow)`
+    background-color: ${({$fixed}) => $fixed ? "var(--color-primary-subtle)" : "var(--color-surface)"};
 `;
 
-export const Row = styled.tr`
-    border-bottom: 1px solid var(--color-divider);
-    width: 100%;
-    background-color: ${({$fixed}) => $fixed ? "#fff9f9" : "var(--color-surface)"};
+export const Field = TableHeadCell;
 
-    &:hover {
-        background-color: rgb(250, 250, 250);;
-    }
-`;
-
-export const Field = styled.th`
-    font-size: 14px;
-    padding: 8px;
-    text-align: ${({$align}) => $align || "center"};
-`;
-
-export const Column = styled.td`
-    font-size: ${({$size}) => $size || "13px"};
+export const Column = styled(TableCell)`
     max-width: 350px;
-    padding: 8px;
-    text-align: ${({$align}) => $align || "center"};
-    color: ${({$color}) => $color || "var(--color-text-primary)"};
-    overflow-x: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 `;
 
 export const PaginationArea = Pagination;

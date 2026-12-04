@@ -72,21 +72,21 @@ const FreeBoard = () => {
                 <p className="typo-content-1">{boardInfo.description}</p>
                 <p className="typo-label">전체 {totalElements}개</p>
             </S.Heading>
-            <S.Table role="table" aria-labelledby="board-title">
+            <S.Table data-table-interactive="" role="table" aria-labelledby="board-title">
                 <thead role="rowgroup">
                     <tr role="row">
-                        <S.Field scope="col">번호</S.Field>
+                        <S.Field data-numeric="" scope="col">번호</S.Field>
                         <S.Field scope="col">제목</S.Field>
                         <S.Field scope="col">작성자</S.Field>
                         <S.Field scope="col">작성일</S.Field>
-                        <S.Field scope="col">조회</S.Field>
-                        <S.Field scope="col">추천</S.Field>
+                        <S.Field data-numeric="" scope="col">조회</S.Field>
+                        <S.Field data-numeric="" scope="col">추천</S.Field>
                     </tr>
                 </thead>
                 <tbody role="rowgroup">
                     {posts.map((post, idx) => (
                         <S.Row key={post.postId} role="row">
-                            <S.Column data-field="number" role="cell">{totalElements - ((page - 1) * 20 + idx)}</S.Column>
+                            <S.Column data-numeric="" data-field="number" role="cell">{totalElements - ((page - 1) * 20 + idx)}</S.Column>
                             <S.Column data-field="title" role="cell">
                                 <S.Action type="button" data-title onClick={() => handleNavigatePost(post.postId)}>
                                     {post.title}
@@ -97,8 +97,8 @@ const FreeBoard = () => {
                                 <S.Action type="button" onClick={() => navigate(`/users/${post.userId}`)}>{post.userNickname}</S.Action>
                             </S.Column>
                             <S.Column data-field="date" role="cell">{formatDate(post.createdAt, 3)}</S.Column>
-                            <S.Column data-field="views" role="cell">{post.viewCnt}</S.Column>
-                            <S.Column data-field="empathy" data-emphasis={getEmpathyColor(post.empathyCnt)} role="cell">{post.empathyCnt}</S.Column>
+                            <S.Column data-numeric="" data-field="views" role="cell">{post.viewCnt}</S.Column>
+                            <S.Column data-numeric="" data-field="empathy" data-emphasis={getEmpathyColor(post.empathyCnt)} role="cell">{post.empathyCnt}</S.Column>
                         </S.Row>
                     ))}
                 </tbody>

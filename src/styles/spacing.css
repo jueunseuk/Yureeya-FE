@@ -22,4 +22,7 @@
     --control-medium: 36px;
     --control-large: 44px;
     --control-target: 44px;
+    --table-cell-block: var(--spacing-2);
+    --table-cell-inline: var(--spacing-2);
+    --table-row-height: 2.5rem;
 }

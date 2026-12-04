@@ -1,5 +1,6 @@
+import { stackedTable, Table as SharedTable, TableRow, TableCell } from "@/common/basic/TableStyles";
 import styled from "styled-components";
-import { sectionHeading, sectionAction, summaryTable, summaryRow } from "../sectionStyles";
+import { sectionHeading, sectionAction, summaryRow } from "../sectionStyles";
 
 export const Wrapper = styled.div`
     display: flex;
@@ -18,36 +19,21 @@ export const Text = styled.div`
     color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
-export const Table = styled.table`
-    ${summaryTable}
-    table-layout: fixed;
-    font: var(--font-content-2);
-    width: 100%;
-    min-height: 32.5px;
-    border-collapse: collapse;
-    border-top: 1px solid var(--color-border);
+export const Table = styled(SharedTable)`
+    ${stackedTable}
 `;
 
-export const Row = styled.tr`
+export const Row = styled(TableRow)`
     ${summaryRow}
-    border-top: 1px solid var(--color-divider);
     background-color: var(--color-primary-subtle);
-
-    &:hover {
-        background-color: var(--color-surface);
-    }
 `;
 
-export const FirstColumn = styled.td`
+export const FirstColumn = styled(TableCell)`
     overflow-wrap: anywhere;
-    padding: 8px;
-    text-align: ${({$align}) => $align || "center"};
 `;
     
-export const Column = styled.td`
+export const Column = styled(TableCell)`
     overflow-wrap: anywhere;
-    padding: 8px;
-    text-align: ${({$align}) => $align || "center"};
 `;
 
 export const Action = styled.button`

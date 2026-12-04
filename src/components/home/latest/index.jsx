@@ -37,45 +37,37 @@ const LatestPost = () => {
     }, []);
 
     return (
-        <>
-            <S.Wrapper>
-                <S.TitleArea>
-                    <S.Text as="h2">최신글</S.Text>
-                    <S.Action type="button" onClick={() => navigate("/new")}>더보기</S.Action>
-                </S.TitleArea>
-                    <S.Table role="table">
-                        <colgroup>
-                            <col style={{width: "15%"}}/>
-                            <col style={{width: "41%"}}/>
-                            <col style={{width: "12%"}}/>
-                            <col style={{width: "12%"}}/>
-                            <col style={{width: "15%"}}/>
-                        </colgroup>
-                        <tbody role="rowgroup">
-                            {skeleton ?
-                                Array.from({ length: 15 }).map((_, index) => (
-                                    <S.Row role="row" key={index}>
-                                        <S.FirstColumn role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.FirstColumn>
-                                        <S.Column role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
-                                        <S.Column role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
-                                        <S.Column role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
-                                        <S.Column role="cell"><SkeletonItem $width="100%" $height="15px" $radius={"5px"} /></S.Column>
-                                    </S.Row>
-                                ))
-                                : posts.slice(0, 15).map((post) => (
-                                <S.Row role="row" key={post.postId}>
-                                    <S.FirstColumn role="cell"><S.RowAction type="button" onClick={() => navigate(`/${post.boardName}`)}>[{post.boardKorean}]</S.RowAction></S.FirstColumn>
-                                    <S.Column role="cell" $align={"left"}><S.RowAction type="button" onClick={() => handleNavigatePost(post.boardName, post.postId, post.boardId)}>{post.title}{post.commentCnt > 0 ? (<S.Comment>{post.commentCnt}</S.Comment>) : ""}</S.RowAction></S.Column>
-                                    <S.Column role="cell" $align={"left"}><S.RowAction type="button" onClick={() => navigate(`/users/${post.userId}`)}>{post.userNickname}</S.RowAction></S.Column>
-                                    <S.Column role="cell"><S.Text $color={"var(--color-text-secondary)"}>{formatDate(post.createdAt, 3)}</S.Text></S.Column>
-                                    <S.Column role="cell"><S.Text $color={"var(--color-text-secondary)"}>{post.viewCnt}</S.Text></S.Column>
-                                </S.Row>
-                            ))}
-                        </tbody>
-                    </S.Table>
-            </S.Wrapper>
-        </>
-    )
-}
+        <S.Wrapper aria-labelledby="home-latest">
+            <S.TitleArea>
+                <h2 id="home-latest">최신글</h2>
+                <S.Action type="button" onClick={() => navigate("/new")}>전체 게시글 <span aria-hidden="true">↗</span></S.Action>
+            </S.TitleArea>
+            {skeleton ? (
+                <S.Loading role="status" aria-label="최신글 불러오는 중">
+                    {Array.from({ length: 15 }).map((_, index) => (
+                        <SkeletonItem key={index} $width={index === 0 ? "90%" : "70%"} $height="20px" />
+                    ))}
+                </S.Loading>
+            ) : (
+                <S.Items>
+                    {posts.slice(0, 15).map((post) => (
+                        <S.Item key={post.postId}>
+                            <S.PostTitle type="button" onClick={() => handleNavigatePost(post.boardName, post.postId, post.boardId)}>
+                                {post.title}
+                                {post.commentCnt > 0 && <S.Comment aria-label={`댓글 ${post.commentCnt}개`}>{post.commentCnt}</S.Comment>}
+                            </S.PostTitle>
+                            <S.Metadata>
+                                <button type="button" onClick={() => navigate(`/${post.boardName}`)}>{post.boardKorean}</button>
+                                <button type="button" onClick={() => navigate(`/users/${post.userId}`)}>{post.userNickname}</button>
+                                <span>{formatDate(post.createdAt, 3)}</span>
+                                <span>조회 {post.viewCnt}</span>
+                            </S.Metadata>
+                        </S.Item>
+                    ))}
+                </S.Items>
+            )}
+        </S.Wrapper>
+    );
+};
 
 export default LatestPost;

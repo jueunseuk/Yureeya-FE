@@ -1,5 +1,6 @@
+import { stackedTable, Table as SharedTable, TableRow, TableCell } from "@/common/basic/TableStyles";
 import styled from "styled-components";
-import { sectionHeading, sectionAction, summaryTable, summaryRow } from "../sectionStyles";
+import { sectionHeading, sectionAction, summaryRow } from "../sectionStyles";
 
 export const Wrapper = styled.div`
     display: flex;
@@ -18,44 +19,29 @@ export const Text = styled.div`
     color: ${({$color}) => $color || "var(--color-text-primary)"};
 `;
 
-export const Table = styled.table`
-    ${summaryTable}
-    table-layout: fixed;
-    font: var(--font-content-2);
-    width: 100%;
-    border-collapse: collapse;
-    border-top: 1px solid var(--color-border);
+export const Table = styled(SharedTable)`
+    ${stackedTable}
 `;
 
-export const Row = styled.tr`
+export const Row = styled(TableRow)`
     ${summaryRow}
-    border-top: 1px solid var(--color-divider);
-
-    &:hover {
-        background-color:var(--color-surface-hover);
-    }
 `;
 
-export const FirstColumn = styled.td`
+export const FirstColumn = styled(TableCell)`
     overflow-wrap: anywhere;
-    padding: 8px;
-    text-align: ${({$align}) => $align || "center"};
 `;
 
-export const Column = styled.td`
+export const Column = styled(TableCell)`
     overflow-wrap: anywhere;
-    padding: 8px;
-    font-size: 13px;
-    text-align: ${({$align}) => $align || "center"};
 `;
 
-export const Comment = styled.span`
-    padding: 1px 4px;
-    margin-left: 5px;
-    font-size: 10px;
-    color: red;
-    border: 1px solid var(--color-border);
-    border-radius: 5px;
+export const Status = styled.span`
+    display: inline-block;
+    padding: var(--spacing-1) var(--spacing-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-information-bg);
+    color: var(--color-information-fg);
+    font: var(--font-caption);
 `;
 
 export const EmptyArea = styled.div`

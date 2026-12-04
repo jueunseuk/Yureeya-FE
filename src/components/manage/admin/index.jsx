@@ -83,7 +83,7 @@ const AdminManagement = () => {
     };
 
     return (
-        <BC.VerticalWrapper $jc={"flex-start"} style={{maxHeight: "500px", border: "1px solid #878787", marginTop: "10px", overflow: "auto"}}>
+        <BC.VerticalWrapper $jc={"flex-start"} style={{maxHeight: "500px", border: "1px solid var(--color-divider)", marginTop: "10px", overflow: "auto"}}>
             <BC.HorizontalWrapper $gap={"15px"} style={{width: "50%", padding: "5px 0"}}>
                 <BC.Icon src={search}/>
                 <BC.Input type="search" $w={"70%"} style={{padding: "5px", border: "none", borderBottom: "1px solid var(--color-border-strong)", background: "linear-gradient(0deg, var(--color-background), var(--color-surface) 30%)"}}
@@ -91,8 +91,8 @@ const AdminManagement = () => {
                     onChange={handleSearch}
                 />
             </BC.HorizontalWrapper>
-            <TableRegion>
-                <S.Table>
+            <TableRegion aria-label="관리자 회원 목록" $minWidth="37rem">
+                <S.Table data-table-interactive="">
                     <colgroup>
                         <col style={{ width: "10%" }} />
                         <col style={{ width: "15%" }} />
@@ -102,11 +102,11 @@ const AdminManagement = () => {
                     </colgroup>
                     <thead>
                         <S.FirstRow>
-                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>프로필</S.Column>
-                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>닉네임</S.Column>
-                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>가입일</S.Column>
-                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>권한</S.Column>
-                            <S.Column style={{fontWeight: "600", fontSize: "14px"}}>계정 상태</S.Column>
+                            <S.Column as="th" scope="col" style={{fontWeight: "600", fontSize: "14px"}}>프로필</S.Column>
+                            <S.Column as="th" scope="col" style={{fontWeight: "600", fontSize: "14px"}}>닉네임</S.Column>
+                            <S.Column as="th" scope="col" style={{fontWeight: "600", fontSize: "14px"}}>가입일</S.Column>
+                            <S.Column as="th" scope="col" style={{fontWeight: "600", fontSize: "14px"}}>권한</S.Column>
+                            <S.Column as="th" scope="col" style={{fontWeight: "600", fontSize: "14px"}}>계정 상태</S.Column>
                         </S.FirstRow>
                     </thead>
                     <tbody>
@@ -124,7 +124,7 @@ const AdminManagement = () => {
                                 <S.Column>
                                     <BC.HorizontalWrapper $gap={"10px"}>
                                         <BC.Text $color={getUserStatusColor(user.status)} $weight={"600"}>{getUserStatus(user.status)}</BC.Text>
-                                        <S.Button $size={"12px"} onClick={() => handleUserInActive(user)}>{user.status === "ACTIVE" ? "차단" : "해제"}</S.Button>
+                                        <S.Button onClick={() => handleUserInActive(user)}>{user.status === "ACTIVE" ? "차단" : "해제"}</S.Button>
                                     </BC.HorizontalWrapper>
                                 </S.Column>
                             </S.Row>

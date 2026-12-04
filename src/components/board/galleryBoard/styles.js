@@ -96,10 +96,13 @@ export const Contour = styled.hr`
 `;
 
 export const GalleryArea = styled.div`
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-content: space-between;
+    align-items: center;
     width: 100%;
-    gap: 7px;
+    grid-wrap: wrap;
+    gap: 12px;
 `;
 
 export const GalleryItem = styled.div`

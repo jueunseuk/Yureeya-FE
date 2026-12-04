@@ -106,7 +106,7 @@ const AttendanceBoard = () => {
                         <S.TextBox>#전주 대비 상승 : <S.Text $weight={"700"} $color={cntData.thisWeekCnt > cntData.beforeWeekCnt ? "blue" : "red"}>{cntData.thisWeekCnt > cntData.beforeWeekCnt ? `+${cntData.thisWeekCnt-cntData.beforeWeekCnt}명` : `${cntData.thisWeekCnt-cntData.beforeWeekCnt}명`}</S.Text></S.TextBox>
                     </S.HorizontalWrapper>
 
-                    <TableRegion>
+                    <TableRegion aria-label="주간 출석 현황" $minWidth="35rem">
                         <S.Table>
                             <colgroup>
                                 <col style={{ width: "14.28%" }} />
@@ -119,13 +119,13 @@ const AttendanceBoard = () => {
                             </colgroup>
                             <thead>
                                 <S.Row style={{fontWeight: "700"}}>
-                                    <S.Column $isToday={day === 0} $color={"var(--color-danger-fg)"}>일</S.Column>
-                                    <S.Column $isToday={day === 1}>월</S.Column>
-                                    <S.Column $isToday={day === 2}>화</S.Column>
-                                    <S.Column $isToday={day === 3}>수</S.Column>
-                                    <S.Column $isToday={day === 4}>목</S.Column>
-                                    <S.Column $isToday={day === 5}>금</S.Column>
-                                    <S.Column $isToday={day === 6} $color={"blue"}>토</S.Column>
+                                    <S.Column as="th" scope="col" $isToday={day === 0} $color={"var(--color-danger-fg)"}>일</S.Column>
+                                    <S.Column as="th" scope="col" $isToday={day === 1}>월</S.Column>
+                                    <S.Column as="th" scope="col" $isToday={day === 2}>화</S.Column>
+                                    <S.Column as="th" scope="col" $isToday={day === 3}>수</S.Column>
+                                    <S.Column as="th" scope="col" $isToday={day === 4}>목</S.Column>
+                                    <S.Column as="th" scope="col" $isToday={day === 5}>금</S.Column>
+                                    <S.Column as="th" scope="col" $isToday={day === 6} $color={"blue"}>토</S.Column>
                                 </S.Row>
                             </thead>
                             <tbody>

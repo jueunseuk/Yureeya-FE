@@ -1,3 +1,4 @@
+import { Table as SharedTable, TableRow, TableCell, TableHeadCell } from "@/common/basic/TableStyles";
 import styled from "styled-components";
 import { documentSurface } from "@/common/basic/contentStyles";
 
@@ -81,30 +82,14 @@ export const Link = styled.a`
     }
 `;
 
-export const Table = styled.table`
-    border-collapse: collapse;
+export const Table = styled(SharedTable)`
     margin-bottom: 7px;
-    margin-left: 25px;
 `;
 
-export const Row = styled.tr`
-    border: 1px solid var(--color-border-strong);
-    font-size: 15px;
-    text-align: center;
-`;
+export const Row = TableRow;
 
-export const HRow = styled.tr`
-    border: 1px solid var(--color-border-strong);
-    border-bottom: 3px double var(--color-border-strong);
-    background-color: var(--color-secondary-subtle);
-`;
+export const HRow = TableRow;
 
-export const Column = styled.td`
-    border: 1px solid var(--color-border-strong);
-    padding: 5px 10px;
-`;
+export const Column = TableCell;
 
-export const HColumn = styled.th`
-    border: 1px solid var(--color-border-strong);
-    padding: 7px 10px;
-`;
+export const HColumn = TableHeadCell;

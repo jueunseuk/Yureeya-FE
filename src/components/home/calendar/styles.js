@@ -24,7 +24,7 @@ export const ContentArea = styled.div`
     flex-direction: column;
     justify-content: flex-start;
     gap: 8px;
-    min-block-size: 150px;
+    min-block-size: var(--spacing-8);
     padding: 5px 5px;
 `;
 

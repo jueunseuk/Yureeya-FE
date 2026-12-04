@@ -1,8 +1,10 @@
-import { Widgets } from "./styles";
+import * as S from "./styles";
+import { Link } from "react-router-dom";
+import portrait from "@/assets/image/cyr.png";
 import AnnouncementSummary from "@/components/home/announcement";
 import Cheer from "@/components/home/cheer";
 import CalendarSummary from "@/components/home/calendar";
-import Link from "@/components/home/link";
+import ArtistLinks from "@/components/home/link";
 import LatestPost from "@/components/home/latest";
 import GallerySummary from "@/components/home/gallery";
 import useUserInfo from "@/hooks/localStorage";
@@ -10,28 +12,45 @@ import RankingSummary from "@/components/home/ranking";
 import InProgressPoll from "@/components/poll/inProgressPoll";
 import YoutubeComponent from "@/components/home/youtube";
 import LoudSpeakerPost from "@/components/home/loudSpeaker";
-import UnresolvedQna from "@/components/home/qna"
+import UnresolvedQna from "@/components/home/qna";
 
 const Home = () => {
     const user = useUserInfo();
 
     return (
-        <>
+        <S.Journal>
             <AnnouncementSummary />
-            <LatestPost />
-            <Widgets>
-                <Cheer />
-                <CalendarSummary />
-                <Link />
-            </Widgets>
-            <LoudSpeakerPost />
-            <UnresolvedQna />
+            <S.Feed>
+                <LatestPost />
+                <S.CommunityRail aria-label="일정과 응원">
+                    <CalendarSummary />
+                    <Cheer />
+                </S.CommunityRail>
+            </S.Feed>
+
             <GallerySummary />
-            {(user && user.userId) && <InProgressPoll />}
+            <S.Music aria-labelledby="home-music">
+                <S.MusicSpread>
+                    <YoutubeComponent />
+                    <S.ArchiveRail>
+                        <S.ArchiveLink as={Link} to="/yureenote/albums">
+                            <img src={portrait} alt="" width="64" height="64" loading="lazy" />
+                            <span><strong>유리노트</strong><small>앨범과 수록곡</small></span>
+                            <span aria-hidden="true">↗</span>
+                        </S.ArchiveLink>
+                        <ArtistLinks />
+                    </S.ArchiveRail>
+                </S.MusicSpread>
+            </S.Music>
+
+            <S.Conversation>
+                <LoudSpeakerPost />
+                <UnresolvedQna />
+            </S.Conversation>
+            {(user && user.userId) && <S.Polls><InProgressPoll /></S.Polls>}
             <RankingSummary />
-            <YoutubeComponent />
-        </>
+        </S.Journal>
     );
-}
+};
 
 export default Home;
